@@ -2,7 +2,7 @@
 slug: route-guards
 title: "Route guards"
 topic: routing
-kind: task
+kind: concept
 summary: "Decide whether a navigation may happen: canActivate to enter, canDeactivate to leave, canMatch to choose a route, and why guards are not security."
 goal: "Write functional guards that redirect, ask before leaving, or switch routes, and explain what guards cannot protect."
 requires: [nested-and-lazy-routes]

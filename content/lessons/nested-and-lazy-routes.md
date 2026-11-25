@@ -2,7 +2,7 @@
 slug: nested-and-lazy-routes
 title: "Nested routes and lazy loading"
 topic: routing
-kind: task
+kind: concept
 summary: "Group pages under a shared frame with child routes and a nested outlet, and load a page's code only when someone opens it."
 goal: "Build a section with child routes and its own outlet, and lazy-load a page with loadComponent."
 requires: [route-parameters]
