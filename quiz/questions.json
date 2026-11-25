@@ -2644,5 +2644,279 @@
     ],
     "answer": "a",
     "explanation": "Components can read the state but only the service's methods can change it, so there is one place to look when something goes wrong."
+  },
+  {
+    "id": "routing-01",
+    "topic": "routing",
+    "lesson": "routes",
+    "type": "single-choice",
+    "prompt": "What is the difference between `<a href=\"/orders\">` and `<a routerLink=\"/orders\">` in the café app?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`href` reloads the whole app from the server; `routerLink` only swaps the page in the outlet"
+      },
+      {
+        "id": "b",
+        "text": "There is no difference"
+      },
+      {
+        "id": "c",
+        "text": "`routerLink` opens the page in a new tab"
+      },
+      {
+        "id": "d",
+        "text": "`href` keeps the cart; `routerLink` empties it"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`routerLink` navigates inside the single-page app, so services such as the cart keep their data."
+  },
+  {
+    "id": "routing-02",
+    "topic": "routing",
+    "lesson": "routes",
+    "type": "single-choice",
+    "prompt": "Every address shows *Page not found*. What is the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The `**` route is first in the list"
+      },
+      {
+        "id": "b",
+        "text": "`<router-outlet />` is missing"
+      },
+      {
+        "id": "c",
+        "text": "`routerLinkActive` is not imported"
+      },
+      {
+        "id": "d",
+        "text": "The app has no `title` on its routes"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The router uses the first route that matches, and `**` matches everything, so it must be last."
+  },
+  {
+    "id": "routing-03",
+    "topic": "routing",
+    "lesson": "route-parameters",
+    "type": "single-choice",
+    "prompt": "With `withComponentInputBinding()`, what is the type of `id` for `/drinks/2`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The text `'2'`; convert it with `Number()`"
+      },
+      {
+        "id": "b",
+        "text": "The number `2`"
+      },
+      {
+        "id": "c",
+        "text": "A `Drink` object"
+      },
+      {
+        "id": "d",
+        "text": "`undefined` until `ngOnInit`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Route parameters are always text."
+  },
+  {
+    "id": "routing-04",
+    "topic": "routing",
+    "lesson": "route-parameters",
+    "type": "single-choice",
+    "prompt": "A detail page reads its id once from `route.snapshot` in `ngOnInit`. The user clicks from `/drinks/1` to `/drinks/2`. What does the page show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Still drink 1: the component was reused and `ngOnInit` did not run again"
+      },
+      {
+        "id": "b",
+        "text": "Drink 2"
+      },
+      {
+        "id": "c",
+        "text": "An error"
+      },
+      {
+        "id": "d",
+        "text": "A blank page"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Both addresses match one route, so Angular keeps the component. Inputs follow the address; a snapshot does not."
+  },
+  {
+    "id": "routing-05",
+    "topic": "routing",
+    "lesson": "route-parameters",
+    "type": "match-pair",
+    "prompt": "Match each piece of information to where it belongs in the address.",
+    "pairs": [
+      {
+        "left": "Which drink the page is about",
+        "right": "Route parameter: `/drinks/2`"
+      },
+      {
+        "left": "How the menu is sorted",
+        "right": "Query parameter: `?sort=price`"
+      },
+      {
+        "left": "The page number of the menu",
+        "right": "Query parameter: `?page=2`"
+      },
+      {
+        "left": "The staff area's Stock tab",
+        "right": "Child route: `/staff/stock`"
+      }
+    ],
+    "explanation": "The path says which page or thing; the query string holds optional settings."
+  },
+  {
+    "id": "routing-06",
+    "topic": "routing",
+    "lesson": "nested-and-lazy-routes",
+    "type": "single-choice",
+    "prompt": "What does `loadComponent: () => import('./order-history/order-history').then((m) => m.OrderHistory)` change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The page's code is downloaded the first time someone opens it, not at start"
+      },
+      {
+        "id": "b",
+        "text": "The page loads its data from the server"
+      },
+      {
+        "id": "c",
+        "text": "The page is created again on every visit"
+      },
+      {
+        "id": "d",
+        "text": "Nothing; it is the same as `component:`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Lazy loading splits the code into its own file, which makes the first load smaller."
+  },
+  {
+    "id": "routing-07",
+    "topic": "routing",
+    "lesson": "route-guards",
+    "type": "single-choice",
+    "prompt": "A `canActivate` guard for the staff area returns `false` when nobody is signed in. What is the better answer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A `UrlTree` to the sign-in page, with the return address"
+      },
+      {
+        "id": "b",
+        "text": "`true`, and hide the data with CSS"
+      },
+      {
+        "id": "c",
+        "text": "An error"
+      },
+      {
+        "id": "d",
+        "text": "`undefined`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "With `false` the click does nothing; a redirect tells the user what to do."
+  },
+  {
+    "id": "routing-08",
+    "topic": "routing",
+    "lesson": "route-guards",
+    "type": "single-choice",
+    "prompt": "Does `staffGuard` keep customers from reading staff data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No: it runs in the browser; only the server can protect data"
+      },
+      {
+        "id": "b",
+        "text": "Yes, completely"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if it returns a `UrlTree`"
+      },
+      {
+        "id": "d",
+        "text": "Yes, if it is a `canMatch` guard"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Guards improve the experience for honest users; the server must check every request."
+  },
+  {
+    "id": "routing-09",
+    "topic": "routing",
+    "lesson": "resolvers",
+    "type": "ordering",
+    "prompt": "Put the steps of a navigation in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Find the matching route"
+      },
+      {
+        "id": "s2",
+        "text": "Run the guards"
+      },
+      {
+        "id": "s3",
+        "text": "Run the resolvers"
+      },
+      {
+        "id": "s4",
+        "text": "Create and show the page"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Guards can stop a navigation before any data is loaded; the page is created last."
+  },
+  {
+    "id": "routing-10",
+    "topic": "routing",
+    "lesson": "resolvers",
+    "type": "single-choice",
+    "prompt": "A resolver throws an error because the server is down. What does the customer see?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing changes: the navigation is cancelled and they stay on the old page"
+      },
+      {
+        "id": "b",
+        "text": "The new page with empty data"
+      },
+      {
+        "id": "c",
+        "text": "The not-found page"
+      },
+      {
+        "id": "d",
+        "text": "A browser error page"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An error in a resolver cancels the navigation; handle it and redirect, or load the data in the page."
   }
 ]

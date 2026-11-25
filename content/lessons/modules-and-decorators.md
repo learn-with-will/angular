@@ -90,7 +90,7 @@ export class App {
 On its own, `App` is a plain class. `@Component({ … })` tells Angular that this class is a
 component, and passes its settings: the tag it takes over, its template file and its styles file.
 Lesson 3.1 explains each setting. Later you will meet other decorators that work the same way, such
-as `@Injectable` (chapter 11) and `@Pipe` (chapter 9).
+as `@Pipe` (chapter 9) and `@Service` (chapter 11).
 
 Before you go on, delete the experiments from `app.ts`: the `latte`, `menu`, `Order` and `order`
 lines, and the `Drink` import. Keep `drink.ts`; the menu uses it in chapter 5.
