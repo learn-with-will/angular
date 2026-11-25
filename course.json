@@ -3,7 +3,54 @@
   "id": "angular",
   "name": "Angular Learn",
   "subject": "Angular",
-  "description": "Learn Angular in five-minute bites: 212 short lessons, quizzes and progress tracking.",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From install to a working menu page with a cart.",
+      "level": "beginner"
+    },
+    {
+      "id": "real-apps",
+      "title": "Building real apps",
+      "blurb": "Pages, services, forms and data from a server.",
+      "level": "intermediate"
+    },
+    {
+      "id": "professional",
+      "title": "Professional Angular",
+      "blurb": "Deep dives, picked as you need them.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Build it",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Angular step by step: short lessons in a clear order, quizzes and progress tracking.",
   "brand": {
     "color": "#DD0031",
     "scale": {
@@ -19,14 +66,25 @@
       "900": "#820726",
       "950": "#48000f"
     },
-    "gradient": ["#E40035", "#F20089", "#6002EE"],
-    "gradientDark": ["#ff4d6d", "#ff5bb8", "#a77bff"],
+    "gradient": [
+      "#E40035",
+      "#F20089",
+      "#6002EE"
+    ],
+    "gradientDark": [
+      "#ff4d6d",
+      "#ff5bb8",
+      "#a77bff"
+    ],
     "favicon": "assets/favicon.ico"
   },
   "home": {
-    "badge": "Rebuilt for Angular 20: signals first",
-    "headline": ["Learn Angular one ", "five‑minute bite", " at a time."],
-    "searchExamples": ["computed", "guards", "forms"],
+    "badge": "Rebuilt for Angular 22: a clear path for beginners",
+    "searchExamples": [
+      "computed",
+      "guards",
+      "forms"
+    ],
     "featuredLesson": "computed",
     "featuredCode": {
       "lang": "typescript",
@@ -35,9 +93,19 @@
     "quizPreview": {
       "topic": "Signals",
       "prompt": "Which function creates a read-only value derived from other signals?",
-      "options": ["effect()", "computed()", "linkedSignal()"],
+      "options": [
+        "effect()",
+        "computed()",
+        "linkedSignal()"
+      ],
       "selected": 1
     }
   },
-  "codeLanguages": ["typescript", "html", "css", "bash", "json"]
+  "codeLanguages": [
+    "typescript",
+    "html",
+    "css",
+    "bash",
+    "json"
+  ]
 }
