@@ -13,7 +13,7 @@ related: [ng-new]
 ## Why you need it
 
 Before you can build the café's order page, your computer needs three tools. One runs JavaScript
-outside the browser. One creates and runs Angular projects. One is the editor where you write code.
+outside the browser. One creates and runs Angular apps. One is the editor where you write code.
 
 You type most commands in a *terminal*: a window where you type a command and press Enter. On
 Windows, open **PowerShell**. On macOS, open **Terminal**.
@@ -35,7 +35,7 @@ course (version 22.3) needs Node.js 22.22.3 or later, 24.15.0 or later, or 26.0.
 
 **Step 2. Install the Angular CLI.**
 
-> **Angular CLI:** a command-line tool, called `ng`, that creates Angular projects and runs them.
+> **Angular CLI:** a command-line tool, called `ng`, that creates Angular apps and runs them.
 
 ```bash
 npm install -g @angular/cli
@@ -72,14 +72,14 @@ Each tool sits on top of the one before it:
 node: Node.js | runs JavaScript on your computer @neutral
 npm: npm | downloads packages @blue
 cli: Angular CLI | the ng command @primary
-app: Your project | created and run by ng @green
+app: Your app | created and run by ng @green
 node -> npm
 npm -> cli: npm install -g
 cli -> app: ng new, ng serve
 ```
 
 You installed Node.js and npm once. npm then installed the Angular CLI. In the next lesson, the CLI
-creates your first project.
+creates your first app.
 
 ## Common mistakes
 

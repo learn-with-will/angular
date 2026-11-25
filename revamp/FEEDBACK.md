@@ -5,6 +5,7 @@ Góp ý của chủ khóa ở các cổng duyệt, và cách đã xử lý (mụ
 | Ngày | Cổng / bài | Góp ý | Cách xử lý |
 |---|---|---|---|
 | 2026-11-25 | R3 · OUTLINE.md | Chủ khóa cho làm tiếp ("do next step"), không có góp ý về outline | Coi là đã duyệt; bắt đầu R4 (13 bài thí điểm, 16 câu quiz) |
+| 2026-11-25 | R4 · 13 bài thí điểm | "Approved, continue": đồng ý giọng văn và khuôn bài, không góp ý thêm | Thí điểm qua cổng duyệt. Bốn bài học rút ra khi viết đã thêm vào mục 4 của `REVAMP_PLAN.md`; tiếp theo là Đợt 2 của shell rồi R5 |
 
 ## Ghi chú khi viết R4 (2026-11-25)
 

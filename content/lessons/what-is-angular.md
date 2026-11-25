@@ -58,8 +58,8 @@ server. The third track, *Professional Angular*, holds deeper topics that you pi
 - **A tutorial talks about "AngularJS", `ng-app` or `$scope`.** AngularJS is the first version of
   Angular, from 2010. It works in a different way and is no longer maintained. Look for material
   about Angular without the "JS".
-- **Code from a tutorial has `@NgModule` or `*ngIf`, and nothing like it is in your project.**
-  Older Angular versions used these. They are not used by the projects you create in this course.
+- **Code from a tutorial has `@NgModule` or `*ngIf`, and nothing like it is in your app.**
+  Older Angular versions used these. They are not used by the apps you create in this course.
   When you see them, the tutorial was written for an older version.
 
 ## Recap
