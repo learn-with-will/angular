@@ -17,7 +17,7 @@ Bản outline mới, 2026-11-25. Thay cho outline cũ (chương đặt theo hàn
   chép nguyên văn; điều gì chưa kiểm chứng được thì không đưa vào bài.
 - Slug cũ vẫn mở được: mỗi bài mới khai báo `aliases` là các slug cũ nó đã gộp.
 
-**Tổng: 22 chương, 92 bài** (bản live có 14 chương, 212 bài; pilot có 17 bài).
+**Tổng: 22 chương, 93 bài** (bản live có 14 chương, 212 bài; pilot có 17 bài).
 
 ## Track: Foundations
 
@@ -166,7 +166,8 @@ _Collect and validate user input with template-driven and reactive forms._
 | 13.3 | **Reactive forms** | How-to | FormControl, FormGroup, FormBuilder, typed forms, nested groups, value vs getRawValue, reset, valueChanges. | `reactive-form-model`, `form-builder`, `nested-groups`, `form-reset-and-raw-value`, `form-value-changes`, `pitfall-reactive-form-recreated` |
 | 13.4 | **Validators** | How-to | Validators in reactive forms, error messages, custom and cross-field validators, async validators, PENDING, updateOn. | `reactive-validation-errors`, `custom-validator`, `cross-field-validator`, `async-validator`, `pitfall-async-validator-pending`, `update-on` |
 | 13.5 | **Dynamic forms with FormArray** | How-to | A list of controls that grows and shrinks. | `form-array` |
-| 13.6 | **Custom form controls: ControlValueAccessor** | How-to | The four methods, NG_VALUE_ACCESSOR, a toggle switch, a control that validates itself, common breakages. | `control-value-accessor`, `cva-methods`, `cva-register`, `cva-toggle-example`, `cva-validator`, `pitfall-cva` |
+| 13.6 | **Signal forms** | How-to | form() around a model signal, [formField], schema rules (required, email, min, validate), field state as signals, submit(); stable since Angular 22. | (mới) |
+| 13.7 | **Custom form controls: ControlValueAccessor** | How-to | The four methods, NG_VALUE_ACCESSOR, a toggle switch; FormValueControl for signal forms; common breakages. | `control-value-accessor`, `cva-methods`, `cva-register`, `cva-toggle-example`, `cva-validator`, `pitfall-cva` |
 
 ### 14. HTTP communication
 

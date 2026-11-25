@@ -167,6 +167,7 @@
       "reactive-forms",
       "validators",
       "form-arrays",
+      "signal-forms",
       "custom-form-controls"
     ]
   },

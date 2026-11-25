@@ -2918,5 +2918,285 @@
     ],
     "answer": "a",
     "explanation": "An error in a resolver cancels the navigation; handle it and redirect, or load the data in the page."
+  },
+  {
+    "id": "forms-01",
+    "topic": "forms",
+    "lesson": "template-driven-forms",
+    "type": "single-choice",
+    "prompt": "A field inside `<form>` has `[(ngModel)]=\"name\"` and the console shows `NG01352`. What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A `name` attribute on the field"
+      },
+      {
+        "id": "b",
+        "text": "`ReactiveFormsModule`"
+      },
+      {
+        "id": "c",
+        "text": "A submit button"
+      },
+      {
+        "id": "d",
+        "text": "`#f=\"ngForm\"` on the form"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Inside a form, each `ngModel` needs a `name`: it is the key under which the form stores the value."
+  },
+  {
+    "id": "forms-02",
+    "topic": "forms",
+    "lesson": "template-driven-forms",
+    "type": "single-choice",
+    "prompt": "After `form.resetForm()` in a template-driven form, what is the value of each field?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`null`"
+      },
+      {
+        "id": "b",
+        "text": "An empty string"
+      },
+      {
+        "id": "c",
+        "text": "The value before the last change"
+      },
+      {
+        "id": "d",
+        "text": "`undefined`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`resetForm()` sets fields to `null` unless you pass new values, such as `resetForm({ name: '' })`."
+  },
+  {
+    "id": "forms-03",
+    "topic": "forms",
+    "lesson": "form-validation",
+    "type": "single-choice",
+    "prompt": "When should a field's error message usually appear?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When the field is `invalid && touched`"
+      },
+      {
+        "id": "b",
+        "text": "As soon as the page opens"
+      },
+      {
+        "id": "c",
+        "text": "Only after the form is sent"
+      },
+      {
+        "id": "d",
+        "text": "When the field is `pristine`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Waiting until the user has left the field avoids a page full of red before anyone typed."
+  },
+  {
+    "id": "forms-04",
+    "topic": "forms",
+    "lesson": "reactive-forms",
+    "type": "single-choice",
+    "prompt": "`drink` is disabled. Which call includes it in the result?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`order.getRawValue()`"
+      },
+      {
+        "id": "b",
+        "text": "`order.value`"
+      },
+      {
+        "id": "c",
+        "text": "`order.status`"
+      },
+      {
+        "id": "d",
+        "text": "`order.reset()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`value` leaves disabled controls out; `getRawValue()` includes every control."
+  },
+  {
+    "id": "forms-05",
+    "topic": "forms",
+    "lesson": "reactive-forms",
+    "type": "fill-blank",
+    "prompt": "Complete the line so `reset()` returns fields to their starting values, not `null`: `private readonly fb = inject(FormBuilder).____;`",
+    "answer": [
+      "nonNullable"
+    ],
+    "explanation": "A non-nullable form builder creates controls that reset to their initial values."
+  },
+  {
+    "id": "forms-06",
+    "topic": "forms",
+    "lesson": "validators",
+    "type": "single-choice",
+    "prompt": "An async validator is still checking the name. The button uses `[disabled]=\"order.invalid\"`. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The button is enabled: a PENDING form is not invalid"
+      },
+      {
+        "id": "b",
+        "text": "The button is disabled until the check ends"
+      },
+      {
+        "id": "c",
+        "text": "The form is VALID"
+      },
+      {
+        "id": "d",
+        "text": "The async validator is skipped"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use `[disabled]=\"!order.valid\"`, which is true for both INVALID and PENDING."
+  },
+  {
+    "id": "forms-07",
+    "topic": "forms",
+    "lesson": "validators",
+    "type": "single-choice",
+    "prompt": "Where does a rule that compares the order time and the pickup time belong?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On the group that contains both fields"
+      },
+      {
+        "id": "b",
+        "text": "On the pickup field only"
+      },
+      {
+        "id": "c",
+        "text": "In the template"
+      },
+      {
+        "id": "d",
+        "text": "In `updateOn`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A cross-field validator receives the group and can read both values; its error lives on the group."
+  },
+  {
+    "id": "forms-08",
+    "topic": "forms",
+    "lesson": "form-arrays",
+    "type": "single-choice",
+    "prompt": "After an order, `order.reset()` runs, but the extras fields are still there. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`reset()` resets values but keeps the controls; call `extras.clear()`"
+      },
+      {
+        "id": "b",
+        "text": "FormArray cannot be reset"
+      },
+      {
+        "id": "c",
+        "text": "The array was not tracked"
+      },
+      {
+        "id": "d",
+        "text": "`reset()` only works on template-driven forms"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A FormArray keeps its controls on reset; `clear()` removes them."
+  },
+  {
+    "id": "forms-09",
+    "topic": "forms",
+    "lesson": "signal-forms",
+    "type": "single-choice",
+    "prompt": "In a signal form built with `form(this.model)`, what happens to `model()` when the user types in a field?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It changes at once: the form writes into the model signal"
+      },
+      {
+        "id": "b",
+        "text": "Nothing until `getRawValue()` is called"
+      },
+      {
+        "id": "c",
+        "text": "It changes only after `submit()`"
+      },
+      {
+        "id": "d",
+        "text": "A copy is created"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A signal form keeps no copy of the data; the model signal is the source of truth."
+  },
+  {
+    "id": "forms-10",
+    "topic": "forms",
+    "lesson": "signal-forms",
+    "type": "single-choice",
+    "prompt": "Clicking Send on an empty signal form does nothing, and the browser shows *Please fill out this field*. What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add `novalidate` to the `<form>`"
+      },
+      {
+        "id": "b",
+        "text": "Remove `required` from the schema"
+      },
+      {
+        "id": "c",
+        "text": "Import `FormsModule`"
+      },
+      {
+        "id": "d",
+        "text": "Call `submit()` twice"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`[formField]` adds native `required` and `min` attributes, so the browser blocks the submit unless the form has `novalidate`."
+  },
+  {
+    "id": "forms-11",
+    "topic": "forms",
+    "lesson": "custom-form-controls",
+    "type": "match-pair",
+    "prompt": "Match each ControlValueAccessor method to its job.",
+    "pairs": [
+      {
+        "left": "`writeValue`",
+        "right": "The form sets the control's value"
+      },
+      {
+        "left": "`registerOnChange`",
+        "right": "Gives the function to call when the user changes the value"
+      },
+      {
+        "left": "`registerOnTouched`",
+        "right": "Gives the function to call when the user leaves"
+      },
+      {
+        "left": "`setDisabledState`",
+        "right": "The form disables or enables the control"
+      }
+    ],
+    "explanation": "These four methods let any component act as a form field."
   }
 ]
