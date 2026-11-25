@@ -2018,5 +2018,631 @@
     ],
     "answer": "a",
     "explanation": "Content queries search projected content; view queries search the component's own template."
+  },
+  {
+    "id": "pipes-01",
+    "topic": "pipes",
+    "lesson": "built-in-pipes",
+    "type": "single-choice",
+    "prompt": "`price` is `4.5`. After `{{ price | currency }}` shows $4.50, what does the field `price` hold?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`4.5`"
+      },
+      {
+        "id": "b",
+        "text": "`'$4.50'`"
+      },
+      {
+        "id": "c",
+        "text": "`4.50`, as text"
+      },
+      {
+        "id": "d",
+        "text": "`450`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A pipe only changes how the value looks on the page; the data stays the same."
+  },
+  {
+    "id": "pipes-02",
+    "topic": "pipes",
+    "lesson": "built-in-pipes",
+    "type": "single-choice",
+    "prompt": "The build fails with `NG8004: No pipe found with name 'currency'.` What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Import `CurrencyPipe` from `@angular/common` and add it to the component's `imports`"
+      },
+      {
+        "id": "b",
+        "text": "Install a currency package with npm"
+      },
+      {
+        "id": "c",
+        "text": "Rename the pipe to `Currency`"
+      },
+      {
+        "id": "d",
+        "text": "Add `currency` to `app.config.ts`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Each pipe is a class that the component imports, just like a child component."
+  },
+  {
+    "id": "pipes-03",
+    "topic": "pipes",
+    "lesson": "built-in-pipes",
+    "type": "match-pair",
+    "prompt": "Match each expression to what it shows.",
+    "pairs": [
+      {
+        "left": "`{{ 0.15 | percent }}`",
+        "right": "15%"
+      },
+      {
+        "left": "`{{ 4.5 | currency: 'EUR' }}`",
+        "right": "€4.50"
+      },
+      {
+        "left": "`{{ 4.666 | number: '1.1-1' }}`",
+        "right": "4.7"
+      },
+      {
+        "left": "`{{ 'caramel macchiato' | titlecase }}`",
+        "right": "Caramel Macchiato"
+      }
+    ],
+    "explanation": "Arguments follow colons; `percent` multiplies by 100, and the digits format sets how many decimals appear."
+  },
+  {
+    "id": "pipes-04",
+    "topic": "pipes",
+    "lesson": "built-in-pipes",
+    "type": "single-choice",
+    "prompt": "What does `{{ ordered | date: 'fullDate' | uppercase }}` do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Formats the date as text, then turns that text into capitals"
+      },
+      {
+        "id": "b",
+        "text": "Turns the date into capitals, then formats it"
+      },
+      {
+        "id": "c",
+        "text": "Fails: pipes cannot be chained"
+      },
+      {
+        "id": "d",
+        "text": "Shows the date twice"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Chained pipes run left to right; each gets the previous pipe's result."
+  },
+  {
+    "id": "pipes-05",
+    "topic": "pipes",
+    "lesson": "built-in-pipes",
+    "type": "single-choice",
+    "prompt": "What does `currency: 'EUR'` do to the amount `4.5`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Shows it with the euro symbol and format; the amount is not converted"
+      },
+      {
+        "id": "b",
+        "text": "Converts 4.5 dollars into euros"
+      },
+      {
+        "id": "c",
+        "text": "Rounds it to 5"
+      },
+      {
+        "id": "d",
+        "text": "Changes the field to a string"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Pipes format values; they never convert money."
+  },
+  {
+    "id": "pipes-06",
+    "topic": "pipes",
+    "lesson": "custom-pipes",
+    "type": "fill-blank",
+    "prompt": "In a custom pipe, which method receives the value and returns the text to show? (`____(value, ...args)`)",
+    "answer": [
+      "transform"
+    ],
+    "explanation": "A pipe class implements `PipeTransform`, whose `transform` method Angular calls."
+  },
+  {
+    "id": "pipes-07",
+    "topic": "pipes",
+    "lesson": "custom-pipes",
+    "type": "single-choice",
+    "prompt": "A pure pipe `drinkCount` keeps showing 1 drinks after a click runs `this.cart.push('Mocha')`. What is the best fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give the field a new list: `this.cart = [...this.cart, 'Mocha']`"
+      },
+      {
+        "id": "b",
+        "text": "Mark the pipe `pure: false`"
+      },
+      {
+        "id": "c",
+        "text": "Call the pipe twice"
+      },
+      {
+        "id": "d",
+        "text": "Restart `ng serve`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A pure pipe runs again only when its input is a new value or object. An impure pipe works too, but runs on every check."
+  },
+  {
+    "id": "pipes-08",
+    "topic": "pipes",
+    "lesson": "custom-pipes",
+    "type": "single-choice",
+    "prompt": "You need a formatted price inside a component's class, for the browser tab title. What do you use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`formatCurrency(value, locale, '$', 'USD')` from `@angular/common`"
+      },
+      {
+        "id": "b",
+        "text": "`value | currency` in the TypeScript code"
+      },
+      {
+        "id": "c",
+        "text": "A template reference variable"
+      },
+      {
+        "id": "d",
+        "text": "`effect()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`|` is a template feature. In TypeScript, the `format…` functions apply the same rules."
+  },
+  {
+    "id": "directives-01",
+    "topic": "directives",
+    "lesson": "directive-types",
+    "type": "match-pair",
+    "prompt": "Match each kind to what it does.",
+    "pairs": [
+      {
+        "left": "Component",
+        "right": "Draws its own template inside its host"
+      },
+      {
+        "left": "Attribute directive",
+        "right": "Changes how its host looks or behaves"
+      },
+      {
+        "left": "Structural directive",
+        "right": "Adds or removes elements from the page"
+      },
+      {
+        "left": "`@if` block",
+        "right": "Built-in control flow, no import needed"
+      }
+    ],
+    "explanation": "Every component is a directive with a template; the other two attach to existing elements."
+  },
+  {
+    "id": "directives-02",
+    "topic": "directives",
+    "lesson": "directive-types",
+    "type": "single-choice",
+    "prompt": "Which selector applies a directive to any element that has an `appHint` attribute?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`'[appHint]'`"
+      },
+      {
+        "id": "b",
+        "text": "`'appHint'`"
+      },
+      {
+        "id": "c",
+        "text": "`'.appHint'`"
+      },
+      {
+        "id": "d",
+        "text": "`'#appHint'`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Square brackets select by attribute. Without them, the selector matches an element named `<appHint>`."
+  },
+  {
+    "id": "directives-03",
+    "topic": "directives",
+    "lesson": "attribute-directives",
+    "type": "single-choice",
+    "prompt": "`<p appHighlight>` does nothing, and there is no error. What is the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The component whose template has the `<p>` does not import `Highlight`"
+      },
+      {
+        "id": "b",
+        "text": "Paragraphs cannot have directives"
+      },
+      {
+        "id": "c",
+        "text": "The directive must be a component"
+      },
+      {
+        "id": "d",
+        "text": "`ng serve` must be restarted"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An unknown attribute is valid HTML, so a missing import fails silently."
+  },
+  {
+    "id": "directives-04",
+    "topic": "directives",
+    "lesson": "attribute-directives",
+    "type": "single-choice",
+    "prompt": "In a directive's `host`, what does `'(mouseenter)': 'active.set(true)'` do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Runs `active.set(true)` when the pointer enters the host element"
+      },
+      {
+        "id": "b",
+        "text": "Binds the `mouseenter` property to `true`"
+      },
+      {
+        "id": "c",
+        "text": "Adds a class named mouseenter"
+      },
+      {
+        "id": "d",
+        "text": "Listens on every element of the page"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`host` uses template syntax: round brackets listen to an event on the host element."
+  },
+  {
+    "id": "directives-05",
+    "topic": "directives",
+    "lesson": "attribute-directives",
+    "type": "fill-blank",
+    "prompt": "Complete the input so the attribute itself carries the colour, as in `appHighlight=\"lightblue\"`: `input('lightyellow', { ____: 'appHighlight' })`",
+    "answer": [
+      "alias"
+    ],
+    "explanation": "`alias` gives the input a public name, here the same as the directive's attribute."
+  },
+  {
+    "id": "directives-06",
+    "topic": "directives",
+    "lesson": "structural-directives",
+    "type": "single-choice",
+    "prompt": "What does Angular turn `<button *appUnless=\"soldOut\">Add</button>` into?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An `<ng-template [appUnless]=\"soldOut\">` that holds the button"
+      },
+      {
+        "id": "b",
+        "text": "A button with `style=\"display: none\"` when sold out"
+      },
+      {
+        "id": "c",
+        "text": "An `@if` block"
+      },
+      {
+        "id": "d",
+        "text": "A component named `app-unless`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The star wraps the element in an `<ng-template>`, which the directive draws or clears."
+  },
+  {
+    "id": "directives-07",
+    "topic": "directives",
+    "lesson": "structural-directives",
+    "type": "match-pair",
+    "prompt": "Match each part of a structural directive to its job.",
+    "pairs": [
+      {
+        "left": "`TemplateRef`",
+        "right": "The template to draw: the recipe"
+      },
+      {
+        "left": "`ViewContainerRef`",
+        "right": "The place where copies appear"
+      },
+      {
+        "left": "`createEmbeddedView()`",
+        "right": "Draws one copy"
+      },
+      {
+        "left": "`clear()`",
+        "right": "Removes every copy"
+      }
+    ],
+    "explanation": "A structural directive draws or removes copies of its template in its container."
+  },
+  {
+    "id": "directives-08",
+    "topic": "directives",
+    "lesson": "directive-composition",
+    "type": "single-choice",
+    "prompt": "A component lists `hostDirectives: [{ directive: Highlight, inputs: ['appHighlight: glow'] }]`. How does a parent set the colour?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`<app-special-card glow=\"orange\" />`"
+      },
+      {
+        "id": "b",
+        "text": "`<app-special-card appHighlight=\"orange\" />`, after importing `Highlight`"
+      },
+      {
+        "id": "c",
+        "text": "It cannot: host directive inputs are always private"
+      },
+      {
+        "id": "d",
+        "text": "Through a `model()` named glow"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Only listed inputs are exposed, under the name after the colon."
+  },
+  {
+    "id": "dependency-injection-01",
+    "topic": "dependency-injection",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "The menu and a header badge both call `inject(Cart)`, and `Cart` has `@Service()`. What do they get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The same cart object"
+      },
+      {
+        "id": "b",
+        "text": "One cart each"
+      },
+      {
+        "id": "c",
+        "text": "A copy of the cart, made when each one asks"
+      },
+      {
+        "id": "d",
+        "text": "Nothing until `Cart` is added to `providers`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`@Service()` makes Angular create the service once, the first time it is asked for, and share it with the whole app."
+  },
+  {
+    "id": "dependency-injection-02",
+    "topic": "dependency-injection",
+    "lesson": "services",
+    "type": "single-choice",
+    "prompt": "Which line does `ng generate service cart` write in Angular 22?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`@Service()`"
+      },
+      {
+        "id": "b",
+        "text": "`@Component({ selector: 'app-cart' })`"
+      },
+      {
+        "id": "c",
+        "text": "`@NgModule({ providers: [Cart] })`"
+      },
+      {
+        "id": "d",
+        "text": "`@Pipe({ name: 'cart' })`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Angular 22 generates services with `@Service()`; older code uses `@Injectable({ providedIn: 'root' })` for the same job."
+  },
+  {
+    "id": "dependency-injection-03",
+    "topic": "dependency-injection",
+    "lesson": "dependency-injection",
+    "type": "multiple-choice",
+    "prompt": "Where may a component call `inject(Cart)`? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "In a field initializer"
+      },
+      {
+        "id": "b",
+        "text": "In the constructor"
+      },
+      {
+        "id": "c",
+        "text": "In a click handler"
+      },
+      {
+        "id": "d",
+        "text": "Inside a `setTimeout` callback"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "`inject()` only works while Angular is creating the object, the injection context; elsewhere it fails with NG0203."
+  },
+  {
+    "id": "dependency-injection-04",
+    "topic": "dependency-injection",
+    "lesson": "dependency-injection",
+    "type": "single-choice",
+    "prompt": "A class with `@Service()` has `constructor(private readonly log: Logger) {}`. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The build fails with NG2028; use `private readonly log = inject(Logger)` instead"
+      },
+      {
+        "id": "b",
+        "text": "It works like in a component"
+      },
+      {
+        "id": "c",
+        "text": "`log` is `undefined` at runtime"
+      },
+      {
+        "id": "d",
+        "text": "Angular creates a new Logger for each call"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`@Service` classes cannot use constructor dependency injection; `inject()` works everywhere."
+  },
+  {
+    "id": "dependency-injection-05",
+    "topic": "dependency-injection",
+    "lesson": "injector-hierarchy",
+    "type": "single-choice",
+    "prompt": "A `TableOrder` component has `providers: [Cart]`. A badge inside it calls `inject(Cart)`. Which cart does the badge get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The table's own cart, created with `TableOrder`"
+      },
+      {
+        "id": "b",
+        "text": "The app-wide cart"
+      },
+      {
+        "id": "c",
+        "text": "A new cart just for the badge"
+      },
+      {
+        "id": "d",
+        "text": "An error: two providers for one service"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`inject()` searches from the component upwards and uses the first provider it finds."
+  },
+  {
+    "id": "dependency-injection-06",
+    "topic": "dependency-injection",
+    "lesson": "injector-hierarchy",
+    "type": "single-choice",
+    "prompt": "A component injects a service declared `@Service({ autoProvided: false })`, and nothing provides it. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "NG0201: No provider found"
+      },
+      {
+        "id": "b",
+        "text": "Angular provides it in the root anyway"
+      },
+      {
+        "id": "c",
+        "text": "The field is `undefined`"
+      },
+      {
+        "id": "d",
+        "text": "The build fails with NG8001"
+      }
+    ],
+    "answer": "a",
+    "explanation": "With `autoProvided: false`, the service exists only where it is listed in `providers`."
+  },
+  {
+    "id": "dependency-injection-07",
+    "topic": "dependency-injection",
+    "lesson": "injection-tokens",
+    "type": "match-pair",
+    "prompt": "Match each provider to what the injector returns.",
+    "pairs": [
+      {
+        "left": "`useValue: 'Corner Café'`",
+        "right": "Exactly that value"
+      },
+      {
+        "left": "`useFactory: () => …`",
+        "right": "What the function returns"
+      },
+      {
+        "left": "`useClass: FakePayment`",
+        "right": "A FakePayment the injector creates"
+      },
+      {
+        "left": "`useExisting: Payment`",
+        "right": "What it already has for Payment"
+      }
+    ],
+    "explanation": "A provider names a token and says how to get its value."
+  },
+  {
+    "id": "dependency-injection-08",
+    "topic": "dependency-injection",
+    "lesson": "injection-tokens",
+    "type": "fill-blank",
+    "prompt": "Complete the line that creates a typed token for the café's name: `export const CAFE_NAME = new ____<string>('CAFE_NAME');`",
+    "answer": [
+      "InjectionToken"
+    ],
+    "explanation": "An `InjectionToken` is a key for values that are not classes."
+  },
+  {
+    "id": "dependency-injection-09",
+    "topic": "dependency-injection",
+    "lesson": "state-services",
+    "type": "single-choice",
+    "prompt": "Why does a state service keep `items` private and expose `drinks = this.items.asReadonly()`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So every change goes through the service's methods"
+      },
+      {
+        "id": "b",
+        "text": "To make a copy of the list for each component"
+      },
+      {
+        "id": "c",
+        "text": "Because templates cannot read writable signals"
+      },
+      {
+        "id": "d",
+        "text": "To make the list load faster"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Components can read the state but only the service's methods can change it, so there is one place to look when something goes wrong."
   }
 ]
