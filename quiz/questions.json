@@ -3198,5 +3198,258 @@
       }
     ],
     "explanation": "These four methods let any component act as a form field."
+  },
+  {
+    "id": "http-01",
+    "topic": "http",
+    "lesson": "http-client",
+    "type": "single-choice",
+    "prompt": "A component calls `this.api.list()` but never subscribes. What reaches the server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: requests are cold and start on subscribe"
+      },
+      {
+        "id": "b",
+        "text": "One GET request"
+      },
+      {
+        "id": "c",
+        "text": "One request, sent when the page closes"
+      },
+      {
+        "id": "d",
+        "text": "An OPTIONS request"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`http.get()` returns an Observable that sends the request only when something subscribes."
+  },
+  {
+    "id": "http-02",
+    "topic": "http",
+    "lesson": "http-client",
+    "type": "single-choice",
+    "prompt": "In Angular 22, what must you add before injecting `HttpClient` in a service?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: it is provided in the root by default"
+      },
+      {
+        "id": "b",
+        "text": "`provideHttpClient(withFetch())`"
+      },
+      {
+        "id": "c",
+        "text": "`HttpClientModule` in `imports`"
+      },
+      {
+        "id": "d",
+        "text": "A proxy config"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`provideHttpClient(...)` is needed only to add features such as interceptors; `withFetch()` is deprecated because fetch is the default."
+  },
+  {
+    "id": "http-03",
+    "topic": "http",
+    "lesson": "http-errors",
+    "type": "match-pair",
+    "prompt": "Match each status to what it usually means.",
+    "pairs": [
+      {
+        "left": "`0`",
+        "right": "No answer reached the app (offline or CORS)"
+      },
+      {
+        "left": "`404`",
+        "right": "The thing asked for does not exist"
+      },
+      {
+        "left": "`500`",
+        "right": "The server failed"
+      },
+      {
+        "left": "`201`",
+        "right": "Created, for example a new order"
+      }
+    ],
+    "explanation": "4xx means the request was wrong, 5xx that the server failed, 0 that the browser got no usable answer."
+  },
+  {
+    "id": "http-04",
+    "topic": "http",
+    "lesson": "http-errors",
+    "type": "single-choice",
+    "prompt": "In development, every request to the API on another port fails with status 0. What is a good fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A dev-server proxy so `/api` is on the same origin"
+      },
+      {
+        "id": "b",
+        "text": "Retry each request three times"
+      },
+      {
+        "id": "c",
+        "text": "Use `httpResource` instead"
+      },
+      {
+        "id": "d",
+        "text": "Add an Authorization header"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The browser blocked the cross-origin answer (CORS). A proxy, or CORS headers on the server, fixes it."
+  },
+  {
+    "id": "http-05",
+    "topic": "http",
+    "lesson": "interceptors",
+    "type": "single-choice",
+    "prompt": "With `withInterceptors([logInterceptor, authInterceptor])`, in which order do they see the request and the response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Request: log, then auth. Response: auth, then log"
+      },
+      {
+        "id": "b",
+        "text": "Request: auth, then log"
+      },
+      {
+        "id": "c",
+        "text": "Both at the same time"
+      },
+      {
+        "id": "d",
+        "text": "Only the first one runs"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Requests go through in list order; responses come back in reverse."
+  },
+  {
+    "id": "http-06",
+    "topic": "http",
+    "lesson": "interceptors",
+    "type": "fill-blank",
+    "prompt": "Complete the interceptor line that adds a header to a copy of the request: `next(req.____({ setHeaders: { Authorization: token } }))`",
+    "answer": [
+      "clone"
+    ],
+    "explanation": "Requests are read-only; `clone` makes a changed copy."
+  },
+  {
+    "id": "http-07",
+    "topic": "http",
+    "lesson": "interceptor-recipes",
+    "type": "single-choice",
+    "prompt": "Why should the auth interceptor check `req.url.startsWith('/api/')`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So the token is never sent to outside services"
+      },
+      {
+        "id": "b",
+        "text": "Because other requests cannot have headers"
+      },
+      {
+        "id": "c",
+        "text": "To make requests faster"
+      },
+      {
+        "id": "d",
+        "text": "Because interceptors only work for /api"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A token belongs to one server; sending it everywhere leaks it."
+  },
+  {
+    "id": "http-08",
+    "topic": "http",
+    "lesson": "interceptor-recipes",
+    "type": "single-choice",
+    "prompt": "Which requests should a simple retry interceptor repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GET requests that failed with 5xx or no answer"
+      },
+      {
+        "id": "b",
+        "text": "Every failed request"
+      },
+      {
+        "id": "c",
+        "text": "POST requests, so orders are not lost"
+      },
+      {
+        "id": "d",
+        "text": "Requests that failed with 404"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Retrying a POST may place an order twice, and a 404 will not change."
+  },
+  {
+    "id": "http-09",
+    "topic": "http",
+    "lesson": "http-resource",
+    "type": "single-choice",
+    "prompt": "`drink = httpResource<Drink>(...)` failed with 404. What does `drink.value()` do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It throws: the resource is in the error state"
+      },
+      {
+        "id": "b",
+        "text": "It returns `undefined`"
+      },
+      {
+        "id": "c",
+        "text": "It returns the last drink"
+      },
+      {
+        "id": "d",
+        "text": "It sends the request again"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Check `hasValue()` or `error()` before reading `value()`."
+  },
+  {
+    "id": "http-10",
+    "topic": "http",
+    "lesson": "http-resource",
+    "type": "single-choice",
+    "prompt": "Why does `httpResource(() => `/api/drinks/${this.id()}`)` load a new drink when `id` changes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The function reads the `id` signal, so the resource tracks it"
+      },
+      {
+        "id": "b",
+        "text": "It polls the server every second"
+      },
+      {
+        "id": "c",
+        "text": "The router reloads the page"
+      },
+      {
+        "id": "d",
+        "text": "It does not; you must call reload()"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Like `computed`, the resource re-runs its function when a signal it read changes."
   }
 ]
