@@ -1,103 +1,156 @@
 ---
 slug: event-binding
-title: "Run code when the user clicks"
-topic: interactive
+title: "Event binding"
+topic: templates
 kind: task
-summary: "Put an Add button next to every drink and make it call your own code."
-goal: "Call a method of your component when the user clicks a button."
-requires: [for-block]
-api: ["(click)"]
-tags: [events, templates]
-related: [signal, event-object]
+summary: "Run your own code when the user clicks, types or presses a key, and read what happened from $event."
+goal: "Call a method on click, read typed text from $event, and react only to the Enter key."
+requires: [property-binding]
+aliases: [event-object, key-event-modifiers]
+api: ["(event)", "$event", "(keyup.enter)"]
+tags: [templates, events]
+related: [template-reference-variables, signals]
 ---
 ## Why you need it
 
-Your café menu lists four drinks, but customers can only look at them. Each drink needs an **Add**
-button, and pressing it should run some of your code. Later that code will put the drink in a cart.
-In this lesson it writes a message, so you can see that the click arrived.
+> **Key idea:** round brackets **listen** to the page; your method **answers**.
+
+So far, data flows one way: from the class to the page. A café page also has to listen. When a
+customer clicks **Add**, types a note for the barista, or enters a promo code, your code must run.
 
 > **Event:** something that happens in the page, such as a click, a key press or typing in a field.
 
+> **Event binding:** `(event)="code"` on an element. When that event happens on the element, Angular
+> runs the code.
+
 ## Try it
 
-**Step 1. Add a method to the component.** A method is a function that belongs to a class.
-Open `src/app/menu/menu.ts` and add `add()` below the list of drinks:
+**Step 1. Count the drinks.** In the drink card's class, add a field and a method:
 
 ```typescript
-// src/app/menu/menu.ts
-import { Component } from '@angular/core';
-import { Drink } from '../drink';
+// src/app/drink-card/drink-card.ts (inside the class)
+protected count = 0;
 
-@Component({
-  selector: 'app-menu',
-  templateUrl: './menu.html',
-})
-export class Menu {
-  protected readonly drinks: Drink[] = [
-    { id: 1, name: 'Espresso', price: 3 },
-    { id: 2, name: 'Cappuccino', price: 4 },
-    { id: 3, name: 'Latte', price: 4 },
-    { id: 4, name: 'Mocha', price: 5 },
-  ];
-
-  add(drink: Drink): void {                 // ①
-    console.log('Added', drink.name);       // ②
-  }
+add(): void {
+  this.count = this.count + 1;
 }
 ```
 
-① `add` receives the drink that was clicked.
-② `console.log` writes a message to the browser's console.
+`count` is not `readonly`, because `add()` replaces its value.
 
-**Step 2. Connect a button to the method.** In the template, add a button inside the `@for` loop:
+**Step 2. Connect a button to the method.**
 
 ```html
-<!-- src/app/menu/menu.html -->
-<ul>
-  @for (drink of drinks; track drink.id) {
-    <li>
-      {{ drink.name }} ${{ drink.price }}
-      <button (click)="add(drink)">Add</button>
-    </li>
-  }
-</ul>
+<!-- src/app/drink-card/drink-card.html (replace the Add button) -->
+<button (click)="add()">Add</button>
+<p>In your order: {{ count }}</p>
 ```
 
-**Step 3. Open the console and click.** Open the browser's developer tools with **F12** (on a Mac,
-**Cmd+Option+I**) and choose the **Console** tab. Then click **Add** next to Latte.
+**Result:** the card shows *In your order: 0*. Click **Add** twice: *In your order: 2*.
 
-**Result:** the console shows `Added Latte`.
+## What happens on a click
 
-## How it works
-
-`(click)="add(drink)"` is an event binding.
-
-> **Event binding:** an instruction in the template that says "when this event happens on this
-> element, run this code". The event name goes in round brackets.
-
-Each button sits inside the `@for` loop, so each one knows its own `drink`. That is why the Latte
-button passes the Latte object.
+> **Key idea:** after an event in a template, Angular **checks that component again** and updates
+> the page.
 
 ```sequence
+@steps
 actor user: Customer
-actor button: Add button | next to Latte
-actor menu: Menu component | menu.ts @primary
-user -> button: clicks
-button -> menu: add(drink)
-menu --> user: console shows "Added Latte"
+actor card: DrinkCard | the component @primary
+actor page: The page @green
+user -> card: Clicks Add
+= The browser reports a click on the button. Angular finds `(click)="add()"` on it.
+note card: Runs add() | count becomes 1 @amber
+= Angular runs the code in the quotes. The method changes the field `count`.
+card -> page: Shows the new count
+= Because the event came from this component's template, Angular checks the component again and updates "In your order: 1".
 ```
 
-Keep the code inside `(click)="…"` short: one method call. Put the real work in the method, where it
-is easier to read and to change.
+Keep the code in the quotes short, usually one method call, and put the real work in the method.
+
+> **You might think:** `(click)="add"` is enough to call the method.
+>
+> **Actually:** that only names the method. Angular warns
+> `NG8111: Function in event binding should be invoked: add()`, and nothing happens on a click.
+> Write the round brackets: `(click)="add()"`.
+
+## The $event object
+
+> **Key idea:** `$event` carries the **details** of what happened.
+
+The barista wants a note with each drink, such as *extra hot*. The card must read the text while the
+customer types it:
+
+```typescript
+// src/app/drink-card/drink-card.ts (inside the class)
+protected note = '';
+
+setNote(event: Event): void {
+  const input = event.target as HTMLInputElement;   // ①
+  this.note = input.value;                          // ②
+}
+```
+
+```html
+<!-- src/app/drink-card/drink-card.html -->
+<input (input)="setNote($event)" />
+<p>Note: {{ note }}</p>
+```
+
+① `event.target` is the element where the event happened. `as HTMLInputElement` tells TypeScript it
+is an input field, so it allows `.value`.
+② `input.value` is the text in the field.
+
+**Result:** type *extra hot*, and the page shows *Note: extra hot* while you type.
+
+> **$event:** in an event binding, the object that describes the event that has happened.
+
+The `input` event fires on every change to the field's text.
+
+## Key event filters
+
+> **Key idea:** `(keyup.enter)` reacts to **one key** and ignores the others.
+
+The café offers a promo code, *SPRING*. The code should count only when the customer presses
+**Enter**, not while they are still typing *SPR…*. In the menu:
+
+```typescript
+// src/app/menu/menu.ts (inside the class)
+protected promo = '';
+
+applyPromo(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  this.promo = input.value.trim().toUpperCase();
+}
+```
+
+```html
+<!-- src/app/menu/menu.html (below the heading) -->
+<input placeholder="Promo code" (keyup.enter)="applyPromo($event)" />
+<p>Code: {{ promo }}</p>
+```
+
+**Result:** type *spring*: nothing happens. Press **Enter**: the page shows *Code: SPRING*.
+
+`keyup` fires when the user lets go of a key; `.enter` is a filter that lets only the Enter key
+through. `trim()` removes spaces at the ends, and `toUpperCase()` turns *spring* into *SPRING*.
 
 ## Common mistakes
 
-- **Clicking does nothing, and the terminal warns `NG8111: Function in event binding should be invoked: add()`.**
-  You wrote `(click)="add"`. That names the method but does not call it. Add the round brackets and
-  the argument: `(click)="add(drink)"`.
+- **`TS18047: 'event.target' is possibly 'null'` and `TS2339: Property 'value' does not exist on type 'EventTarget'`.**
+  The code reads `event.target.value` directly. Store the element first:
+  `const input = event.target as HTMLInputElement;`.
+- **The page shows `Code: S` after the first letter.** The binding is `(keyup)` without `.enter`, so
+  the method runs on every key. Write `(keyup.enter)`.
+- **Clicking does nothing, with the warning `NG8111`.** The binding names the method without calling
+  it. Add the round brackets.
 
 ## Recap
 
-- An event binding, `(click)="…"`, runs code when the user clicks an element.
-- Call a method of your component, such as `add(drink)`, and keep the logic in that method.
-- Inside `@for`, each button can pass its own item to the method.
+- `(event)="method()"` runs a method of the component when the event happens.
+- After an event in its template, Angular checks the component and updates the page.
+- `$event` describes the event; `event.target as HTMLInputElement` gives you the field and its value.
+- `(keyup.enter)` runs your code only for the Enter key.
+
+**You can now make the page react to the user.** Next, lesson 4.4 shows a shorter way to read one
+element from another.

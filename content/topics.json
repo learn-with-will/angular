@@ -1,479 +1,292 @@
 [
   {
-    "id": "start-here",
-    "title": "Start here: your first Angular app",
-    "blurb": "Install the tools, create your first app, and make your first change.",
+    "id": "angular",
+    "title": "Angular and the Angular CLI",
+    "blurb": "What Angular is, the tools you need, and how a new app is put together.",
     "order": 1,
     "track": "foundations",
     "lessons": [
       "what-is-angular",
-      "install-the-tools",
-      "ng-new",
+      "angular-cli",
       "project-structure",
-      "how-your-app-starts",
-      "first-change"
+      "application-startup"
     ]
   },
   {
-    "id": "typescript-basics",
-    "title": "Just enough TypeScript",
-    "blurb": "Read the TypeScript you will see in every Angular file.",
+    "id": "typescript",
+    "title": "TypeScript essentials",
+    "blurb": "The TypeScript you read in every Angular file: types, classes, modules and decorators.",
     "order": 2,
     "track": "foundations",
     "lessons": [
-      "types-erased-at-runtime",
-      "describe-your-data",
-      "classes-and-this",
-      "imports-and-decorators"
+      "types-and-interfaces",
+      "classes",
+      "modules-and-decorators"
     ]
   },
   {
     "id": "components",
-    "title": "Components: the building blocks",
-    "blurb": "Create components, put them inside each other, and style them.",
+    "title": "Components",
+    "blurb": "The building block of every Angular page: what a component is, how to create one and style it.",
     "order": 3,
     "track": "foundations",
     "lessons": [
-      "component-decorator",
-      "ng-generate",
-      "using-components",
+      "component-anatomy",
+      "component-composition",
       "component-styles",
-      "build-drink-card"
+      "project-drink-card"
     ]
   },
   {
-    "id": "show-data",
-    "title": "Show data on the page",
-    "blurb": "Put values on the page, show or hide parts, and repeat lists.",
+    "id": "templates",
+    "title": "Templates and data binding",
+    "blurb": "How a template shows values from the class and reacts to what the user does.",
     "order": 4,
     "track": "foundations",
     "lessons": [
       "interpolation",
-      "template-expressions",
       "property-binding",
-      "class-and-style-binding",
-      "if-block",
-      "for-block",
-      "switch-block",
-      "build-menu-page"
+      "event-binding",
+      "template-reference-variables"
     ]
   },
   {
-    "id": "interactive",
-    "title": "Make the page interactive",
-    "blurb": "Store data that changes and respond to clicks and typing.",
+    "id": "control-flow",
+    "title": "Control flow blocks",
+    "blurb": "Show parts of a template only when needed, and repeat them for every item in a list.",
     "order": 5,
     "track": "foundations",
     "lessons": [
-      "event-binding",
-      "signal",
-      "event-object",
-      "key-event-modifiers",
-      "signal-lists",
-      "computed",
-      "build-cart-total"
+      "conditional-blocks",
+      "for-block",
+      "project-menu-page"
     ]
   },
   {
-    "id": "components-together",
-    "title": "Components working together",
-    "blurb": "Pass data into a component and send events back out.",
+    "id": "signals",
+    "title": "Signals",
+    "blurb": "Angular's reactivity model: values that change, values computed from them, and side effects.",
     "order": 6,
     "track": "foundations",
     "lessons": [
-      "input",
-      "output",
+      "signals",
+      "immutable-updates",
+      "computed-signals",
+      "effects",
+      "project-cart-total"
+    ]
+  },
+  {
+    "id": "component-communication",
+    "title": "Component communication",
+    "blurb": "Pass data into a component, send events out, and pass whole pieces of HTML.",
+    "order": 7,
+    "track": "foundations",
+    "lessons": [
+      "inputs",
+      "outputs",
       "two-way-binding",
       "content-projection",
-      "component-communication",
-      "build-cart-panel"
-    ]
-  },
-  {
-    "id": "pipes",
-    "title": "Format values with pipes",
-    "blurb": "Show prices, dates and text the way people expect to read them.",
-    "order": 7,
-    "track": "real-apps",
-    "lessons": [
-      "pipe-basics",
-      "builtin-pipes",
-      "pipe-arguments-chaining",
-      "locale-pipes",
-      "custom-pipe",
-      "pipes-in-typescript"
-    ]
-  },
-  {
-    "id": "template-tools",
-    "title": "More template tools",
-    "blurb": "Name elements, track list items and set HTML attributes.",
-    "order": 8,
-    "track": "real-apps",
-    "lessons": [
-      "template-reference-variables",
-      "track-expressions",
-      "for-context-variables",
-      "attribute-binding"
-    ]
-  },
-  {
-    "id": "services",
-    "title": "Share data with services",
-    "blurb": "Keep shared data in one place and hand it to any component.",
-    "order": 9,
-    "track": "real-apps",
-    "lessons": [
-      "why-services",
-      "injectable-service",
-      "signal-state-service",
-      "provider-scopes",
-      "injector-tree",
-      "injection-token",
-      "build-cart-service"
-    ]
-  },
-  {
-    "id": "routing",
-    "title": "Pages and navigation",
-    "blurb": "Add pages, link between them, and read values from the URL.",
-    "order": 10,
-    "track": "real-apps",
-    "lessons": [
-      "route-basics",
-      "router-link",
-      "route-params",
-      "query-params",
-      "child-routes",
-      "lazy-routes",
-      "build-drink-pages"
+      "smart-and-presentational",
+      "project-cart-panel"
     ]
   },
   {
     "id": "lifecycle",
-    "title": "A component's life",
-    "blurb": "Run code when a component starts, changes and goes away.",
+    "title": "Component lifecycle",
+    "blurb": "What happens between a component's creation and its removal, and how to hook into it.",
+    "order": 8,
+    "track": "foundations",
+    "lessons": [
+      "lifecycle-hooks",
+      "cleanup",
+      "view-queries"
+    ]
+  },
+  {
+    "id": "pipes",
+    "title": "Pipes",
+    "blurb": "Format values in the template: prices, dates, text, and your own formats.",
+    "order": 9,
+    "track": "real-apps",
+    "lessons": [
+      "built-in-pipes",
+      "custom-pipes"
+    ]
+  },
+  {
+    "id": "directives",
+    "title": "Directives",
+    "blurb": "Add behaviour to existing elements and reshape the DOM.",
+    "order": 10,
+    "track": "real-apps",
+    "lessons": [
+      "directive-types",
+      "attribute-directives",
+      "structural-directives",
+      "directive-composition"
+    ]
+  },
+  {
+    "id": "dependency-injection",
+    "title": "Services and dependency injection",
+    "blurb": "Share data and logic between components, and let Angular create and hand out the objects you need.",
     "order": 11,
     "track": "real-apps",
     "lessons": [
-      "lifecycle-overview",
-      "ng-on-init",
-      "ng-on-destroy",
-      "ng-on-changes",
-      "view-child",
-      "after-next-render"
+      "services",
+      "dependency-injection",
+      "injector-hierarchy",
+      "injection-tokens",
+      "state-services"
+    ]
+  },
+  {
+    "id": "routing",
+    "title": "Routing and navigation",
+    "blurb": "Turn one page into an app with several pages, links, parameters and protected areas.",
+    "order": 12,
+    "track": "real-apps",
+    "lessons": [
+      "routes",
+      "route-parameters",
+      "nested-and-lazy-routes",
+      "route-guards",
+      "resolvers"
     ]
   },
   {
     "id": "forms",
     "title": "Forms",
-    "blurb": "Collect what people type, check it, and show helpful errors.",
-    "order": 12,
-    "track": "real-apps",
-    "lessons": [
-      "forms-two-approaches",
-      "ngmodel-two-way",
-      "template-validation",
-      "reactive-form-model",
-      "form-builder",
-      "control-state",
-      "nested-groups",
-      "build-checkout-form"
-    ]
-  },
-  {
-    "id": "observables",
-    "title": "Observables: just enough RxJS",
-    "blurb": "Work with values that arrive over time, such as server replies.",
+    "blurb": "Collect and validate user input with template-driven and reactive forms.",
     "order": 13,
     "track": "real-apps",
     "lessons": [
-      "what-is-observable",
-      "observable-vs-promise",
-      "pipe-and-operators",
-      "async-pipe",
-      "unsubscribe-cleanup"
+      "template-driven-forms",
+      "form-validation",
+      "reactive-forms",
+      "validators",
+      "form-arrays",
+      "custom-form-controls"
     ]
   },
   {
     "id": "http",
-    "title": "Get data from a server",
-    "blurb": "Load, send and update data over HTTP, and handle failures.",
+    "title": "HTTP communication",
+    "blurb": "Read and write data on a server with HttpClient, interceptors and httpResource.",
     "order": 14,
     "track": "real-apps",
     "lessons": [
-      "http-client-setup",
-      "http-verbs",
-      "http-resource",
-      "http-create-update-delete",
-      "http-params-headers",
-      "http-error-response",
-      "data-service",
-      "cors-dev-proxy",
-      "build-menu-from-api"
+      "http-client",
+      "http-errors",
+      "interceptors",
+      "interceptor-recipes",
+      "http-resource"
     ]
   },
   {
-    "id": "signals-more",
-    "title": "More about signals",
-    "blurb": "Side effects, editable derived values, and how signals update.",
+    "id": "rxjs",
+    "title": "RxJS and observables",
+    "blurb": "Streams of values over time: observables, operators, and how they work with signals.",
     "order": 15,
     "track": "real-apps",
     "lessons": [
-      "fine-grained-reactivity",
-      "effect",
-      "pitfall-effect-derived-state",
-      "linked-signal",
-      "untracked"
+      "observables",
+      "operators",
+      "higher-order-operators",
+      "combining-observables",
+      "subscriptions-and-errors",
+      "rxjs-interop"
     ]
   },
   {
-    "id": "reusable-ui",
-    "title": "Reusable UI components",
-    "blurb": "Build flexible components that other people can fill with content.",
+    "id": "state-management",
+    "title": "State management",
+    "blurb": "Where application state lives, and the patterns and libraries that keep it under control.",
     "order": 16,
     "track": "professional",
     "lessons": [
-      "multi-slot-projection",
-      "projection-fallback-content",
-      "projected-content-scope",
-      "content-child",
-      "smart-and-presentational",
-      "cdk-drag-drop"
+      "application-state",
+      "facade-pattern",
+      "advanced-signals",
+      "ngrx-signal-store",
+      "ngrx-store"
     ]
   },
   {
-    "id": "directives",
-    "title": "Write your own directives",
-    "blurb": "Add behaviour to existing elements and templates.",
+    "id": "change-detection",
+    "title": "Change detection and performance",
+    "blurb": "How Angular keeps the page in sync, and how to make it do less work.",
     "order": 17,
     "track": "professional",
     "lessons": [
-      "directives-overview",
-      "attribute-directive",
-      "host-bindings",
-      "structural-directive",
-      "host-directives"
+      "change-detection",
+      "zoneless",
+      "deferrable-views",
+      "rendering-performance"
     ]
   },
   {
-    "id": "custom-controls",
-    "title": "Custom form controls",
-    "blurb": "Make your own widgets work with Angular forms.",
+    "id": "cdk",
+    "title": "Angular CDK",
+    "blurb": "Behaviour building blocks from the Component Dev Kit.",
     "order": 18,
     "track": "professional",
     "lessons": [
-      "control-value-accessor",
-      "cva-register",
-      "cva-validator",
-      "pitfall-cva"
-    ]
-  },
-  {
-    "id": "forms-advanced",
-    "title": "Forms in depth",
-    "blurb": "Custom and server-side validation, and reading form values safely.",
-    "order": 19,
-    "track": "professional",
-    "lessons": [
-      "custom-validator",
-      "cross-field-validator",
-      "async-validator",
-      "update-on",
-      "form-reset-and-raw-value",
-      "form-value-changes",
-      "validator-directive",
-      "pitfall-reactive-form-recreated"
-    ]
-  },
-  {
-    "id": "rxjs-advanced",
-    "title": "RxJS in depth",
-    "blurb": "Combine, time, share and recover streams of values.",
-    "order": 20,
-    "track": "professional",
-    "lessons": [
-      "creation-functions",
-      "timing-operators",
-      "flattening-operators",
-      "switchmap-typeahead",
-      "exhaustmap-submit",
-      "combination-operators",
-      "catch-error-placement",
-      "share-replay",
-      "custom-operator",
-      "pitfall-rxjs-misuse"
-    ]
-  },
-  {
-    "id": "routing-advanced",
-    "title": "Routing in depth",
-    "blurb": "Protect pages, load data before a page opens, and follow navigation.",
-    "order": 21,
-    "track": "professional",
-    "lessons": [
-      "navigation-lifecycle",
-      "activated-route",
-      "can-activate",
-      "can-deactivate",
-      "can-match",
-      "guard-factories",
-      "resolvers",
-      "pitfall-guards-are-not-security"
-    ]
-  },
-  {
-    "id": "interceptors",
-    "title": "HTTP interceptors",
-    "blurb": "Handle tokens, loading and errors for every request in one place.",
-    "order": 22,
-    "track": "professional",
-    "lessons": [
-      "interceptor-pipeline",
-      "functional-interceptor",
-      "auth-token-interceptor",
-      "interceptor-order",
-      "http-context",
-      "loading-error-interceptors",
-      "retry-interceptor"
-    ]
-  },
-  {
-    "id": "di-advanced",
-    "title": "Dependency injection in depth",
-    "blurb": "Where inject() works and every way to provide a value.",
-    "order": 23,
-    "track": "professional",
-    "lessons": [
-      "injection-context",
-      "provider-recipes",
-      "route-providers",
-      "pitfall-token-override-below-root"
-    ]
-  },
-  {
-    "id": "state",
-    "title": "Managing app state",
-    "blurb": "Give shared state one owner, from services to SignalStore.",
-    "order": 24,
-    "track": "professional",
-    "lessons": [
-      "why-state-management",
-      "facade-pattern",
-      "optimistic-update",
-      "signal-store-basics",
-      "rx-method",
-      "store-scope"
-    ]
-  },
-  {
-    "id": "ngrx",
-    "title": "NgRx Store",
-    "blurb": "Actions, reducers, selectors and effects for large shared state.",
-    "order": 25,
-    "track": "professional",
-    "lessons": [
-      "store-redux-flow",
-      "store-setup",
-      "action-groups",
-      "reducer-feature",
-      "selectors-signals",
-      "store-effects",
-      "choosing-state-tool"
-    ]
-  },
-  {
-    "id": "performance",
-    "title": "Performance",
-    "blurb": "Make Angular do less work, load less code, and draw lists fast.",
-    "order": 26,
-    "track": "professional",
-    "lessons": [
-      "change-detection-strategies",
-      "onpush-triggers",
-      "mark-for-check",
-      "zoneless-and-signals",
-      "defer-blocks",
-      "ng-optimized-image",
-      "cdk-virtual-scroll",
-      "heavy-work-tools",
-      "web-worker-basics"
+      "virtual-scrolling",
+      "drag-and-drop"
     ]
   },
   {
     "id": "ssr",
     "title": "Server-side rendering",
-    "blurb": "Send ready-made HTML from the server and reuse it in the browser.",
-    "order": 27,
+    "blurb": "Render pages on the server or at build time, then hydrate them in the browser.",
+    "order": 19,
     "track": "professional",
     "lessons": [
-      "ssr-render-modes",
-      "ssr-browser-only-code",
+      "rendering-modes",
       "hydration",
-      "http-transfer-cache",
-      "ssr-build-deploy"
+      "browser-only-code"
     ]
   },
   {
     "id": "testing",
     "title": "Testing",
-    "blurb": "Unit tests, component tests with harnesses, and end-to-end tests.",
-    "order": 28,
+    "blurb": "Unit, component and end-to-end tests for an Angular app.",
+    "order": 20,
     "track": "professional",
     "lessons": [
-      "test-pyramid",
-      "testbed-component",
-      "vitest-mocking",
-      "testing-http",
+      "testing-strategy",
+      "unit-tests",
       "component-harnesses",
-      "custom-harness",
-      "cypress-basics",
-      "cypress-retry-and-intercept",
-      "pitfall-unit-test-mistakes"
+      "http-testing",
+      "e2e-tests"
     ]
   },
   {
     "id": "architecture",
-    "title": "Architecture for larger apps",
-    "blurb": "Organise code by feature and keep the parts independent.",
-    "order": 29,
+    "title": "Application architecture",
+    "blurb": "Organise a growing app: folders, layers, boundaries and micro frontends.",
+    "order": 21,
     "track": "professional",
     "lessons": [
       "feature-folders",
-      "dependency-rules",
-      "lazy-boundaries",
-      "pitfall-architecture-smells",
-      "micro-frontends-when",
+      "layers",
+      "route-providers",
+      "micro-frontends",
       "angular-elements",
-      "mfe-integration-contract"
+      "cli-maintenance"
     ]
   },
   {
     "id": "typescript-advanced",
-    "title": "TypeScript in depth",
-    "blurb": "Model real data safely with unions, narrowing and utility types.",
-    "order": 30,
+    "title": "Advanced TypeScript",
+    "blurb": "Type tools that make large Angular code bases safer.",
+    "order": 22,
     "track": "professional",
     "lessons": [
-      "interface-type-class",
-      "inference-boundaries",
-      "narrowing-unknown",
-      "discriminated-unions",
-      "utility-types-and-satisfies"
-    ]
-  },
-  {
-    "id": "ship",
-    "title": "Ship and maintain your app",
-    "blurb": "Build for production, deploy, add libraries and update Angular.",
-    "order": 31,
-    "track": "professional",
-    "lessons": [
-      "ng-build",
-      "deploy-your-app",
-      "ng-add",
-      "ng-update",
-      "older-angular-code"
+      "unions-and-narrowing",
+      "utility-types"
     ]
   }
 ]

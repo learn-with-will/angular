@@ -1,7 +1,7 @@
 [
   {
-    "id": "start-here-01",
-    "topic": "start-here",
+    "id": "angular-01",
+    "topic": "angular",
     "lesson": "what-is-angular",
     "type": "single-choice",
     "prompt": "What does Angular do for the café's order page?",
@@ -27,8 +27,8 @@
     "explanation": "Angular is a framework: you describe what the page shows for your data, and Angular updates the page when the data changes."
   },
   {
-    "id": "start-here-02",
-    "topic": "start-here",
+    "id": "angular-02",
+    "topic": "angular",
     "lesson": "what-is-angular",
     "type": "single-choice",
     "prompt": "A tutorial's code uses `ng-app` and `$scope`. What does that tell you?",
@@ -54,9 +54,9 @@
     "explanation": "`ng-app` and `$scope` belong to AngularJS, the first version from 2010. It works differently and is no longer maintained."
   },
   {
-    "id": "start-here-03",
-    "topic": "start-here",
-    "lesson": "install-the-tools",
+    "id": "angular-03",
+    "topic": "angular",
+    "lesson": "angular-cli",
     "type": "ordering",
     "prompt": "Put the setup steps in order.",
     "items": [
@@ -86,9 +86,9 @@
     "explanation": "npm comes with Node.js and installs the Angular CLI; the CLI then creates your project."
   },
   {
-    "id": "start-here-04",
-    "topic": "start-here",
-    "lesson": "ng-new",
+    "id": "angular-04",
+    "topic": "angular",
+    "lesson": "angular-cli",
     "type": "single-choice",
     "prompt": "You run `ng serve` and see `This command is not available when running the Angular CLI outside a workspace.` What do you do?",
     "options": [
@@ -113,9 +113,9 @@
     "explanation": "`ng serve` must run inside a project folder. The terminal was in the wrong folder."
   },
   {
-    "id": "start-here-05",
-    "topic": "start-here",
-    "lesson": "ng-new",
+    "id": "angular-05",
+    "topic": "angular",
+    "lesson": "angular-cli",
     "type": "fill-blank",
     "prompt": "Which address opens the app while `ng serve` is running? (`http://localhost:____/`)",
     "answer": [
@@ -124,8 +124,8 @@
     "explanation": "The dev server prints `Local: http://localhost:4200/` when the app is ready."
   },
   {
-    "id": "start-here-06",
-    "topic": "start-here",
+    "id": "angular-06",
+    "topic": "angular",
     "lesson": "project-structure",
     "type": "match-pair",
     "prompt": "Match each file to what it is for.",
@@ -150,9 +150,9 @@
     "explanation": "Your own code lives in `src/`; `node_modules/` belongs to npm."
   },
   {
-    "id": "start-here-07",
-    "topic": "start-here",
-    "lesson": "how-your-app-starts",
+    "id": "angular-07",
+    "topic": "angular",
+    "lesson": "application-startup",
     "type": "ordering",
     "prompt": "Put the steps in the order they happen when the browser opens your app.",
     "items": [
@@ -182,9 +182,9 @@
     "explanation": "`index.html` loads `main.ts`, which starts the App component; its selector decides where `app.html` appears."
   },
   {
-    "id": "start-here-08",
-    "topic": "start-here",
-    "lesson": "first-change",
+    "id": "angular-08",
+    "topic": "angular",
+    "lesson": "application-startup",
     "type": "multiple-choice",
     "prompt": "The terminal shows `NG5002: Unexpected closing tag \"h2\"` and `src/app/app.html:1:16`. Which statements are true? (Select all that apply.)",
     "options": [
@@ -212,9 +212,90 @@
     "explanation": "An error names a code, a reason and a place. It stops the page from updating, and it disappears by itself once you fix the file and save."
   },
   {
-    "id": "typescript-basics-01",
-    "topic": "typescript-basics",
-    "lesson": "types-erased-at-runtime",
+    "id": "angular-09",
+    "topic": "angular",
+    "lesson": "what-is-angular",
+    "type": "single-choice",
+    "prompt": "A customer moves from the menu to the cart in the café's Angular app. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Angular changes what is on the screen; the browser does not load a new page"
+      },
+      {
+        "id": "b",
+        "text": "The browser asks the server for a new HTML page"
+      },
+      {
+        "id": "c",
+        "text": "The whole app is downloaded again"
+      },
+      {
+        "id": "d",
+        "text": "The page reloads, and the cart is emptied"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An Angular app is a single-page app: the server sends one page once, and Angular changes the content after that."
+  },
+  {
+    "id": "angular-10",
+    "topic": "angular",
+    "lesson": "angular-cli",
+    "type": "single-choice",
+    "prompt": "You want to put the café app on a real website. Which command makes the files you upload?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`ng build`"
+      },
+      {
+        "id": "b",
+        "text": "`ng serve`"
+      },
+      {
+        "id": "c",
+        "text": "`ng new`"
+      },
+      {
+        "id": "d",
+        "text": "`npm install -g @angular/cli`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`ng serve` runs the app only on your computer while you work; `ng build` writes the optimized files to `dist/`."
+  },
+  {
+    "id": "angular-11",
+    "topic": "angular",
+    "lesson": "application-startup",
+    "type": "single-choice",
+    "prompt": "After a change, the terminal shows `▲ [WARNING] NG8113: All imports are unused`. What is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The page still runs; the message points to something you probably did not mean"
+      },
+      {
+        "id": "b",
+        "text": "The page stops updating until you fix it"
+      },
+      {
+        "id": "c",
+        "text": "You must restart `ng serve`"
+      },
+      {
+        "id": "d",
+        "text": "The project is broken and must be created again"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A warning lets the page run. An error, such as `NG5002`, stops it until you fix the file."
+  },
+  {
+    "id": "typescript-01",
+    "topic": "typescript",
+    "lesson": "types-and-interfaces",
     "type": "single-choice",
     "prompt": "Where do you see the error `TS2322: Type 'string' is not assignable to type 'number'`?",
     "options": [
@@ -239,9 +320,9 @@
     "explanation": "TypeScript checks your code before it runs. The browser only receives plain JavaScript, so type errors never reach its console."
   },
   {
-    "id": "typescript-basics-02",
-    "topic": "typescript-basics",
-    "lesson": "types-erased-at-runtime",
+    "id": "typescript-02",
+    "topic": "typescript",
+    "lesson": "types-and-interfaces",
     "type": "multiple-choice",
     "prompt": "Which statements about types are true? (Select all that apply.)",
     "options": [
@@ -269,9 +350,9 @@
     "explanation": "Types exist only until the code is compiled. They check your code, not data that arrives at runtime."
   },
   {
-    "id": "typescript-basics-03",
-    "topic": "typescript-basics",
-    "lesson": "describe-your-data",
+    "id": "typescript-03",
+    "topic": "typescript",
+    "lesson": "types-and-interfaces",
     "type": "single-choice",
     "prompt": "TypeScript says `Property 'price' is missing in type '{ id: number; name: string; }' but required in type 'Drink'`. What do you do?",
     "options": [
@@ -296,9 +377,9 @@
     "explanation": "The interface says every drink has a price. The object must have all the properties the interface lists."
   },
   {
-    "id": "typescript-basics-04",
-    "topic": "typescript-basics",
-    "lesson": "describe-your-data",
+    "id": "typescript-04",
+    "topic": "typescript",
+    "lesson": "types-and-interfaces",
     "type": "fill-blank",
     "prompt": "Complete the type for a list of drinks: `const menu: Drink__ = [...]`",
     "answer": [
@@ -307,9 +388,9 @@
     "explanation": "`Drink[]` means a list in which every item is a `Drink`."
   },
   {
-    "id": "typescript-basics-05",
-    "topic": "typescript-basics",
-    "lesson": "describe-your-data",
+    "id": "typescript-05",
+    "topic": "typescript",
+    "lesson": "types-and-interfaces",
     "type": "single-choice",
     "prompt": "You write `let count = 0;` and later `count = 'two';`. What happens?",
     "options": [
@@ -334,9 +415,9 @@
     "explanation": "TypeScript works out the type from the first value. `count` is a number, so a string cannot go in it."
   },
   {
-    "id": "typescript-basics-06",
-    "topic": "typescript-basics",
-    "lesson": "classes-and-this",
+    "id": "typescript-06",
+    "topic": "typescript",
+    "lesson": "classes",
     "type": "single-choice",
     "prompt": "Inside a method of `Order`, you write `return drinks.length;` and get TS2663. What is the fix?",
     "options": [
@@ -361,9 +442,9 @@
     "explanation": "Inside a method, a field of the object is reached with `this.`."
   },
   {
-    "id": "typescript-basics-07",
-    "topic": "typescript-basics",
-    "lesson": "classes-and-this",
+    "id": "typescript-07",
+    "topic": "typescript",
+    "lesson": "classes",
     "type": "match-pair",
     "prompt": "Match each word to what it means for a field.",
     "pairs": [
@@ -383,9 +464,9 @@
     "explanation": "`private` and `protected` decide who may use a field; `readonly` stops it being replaced."
   },
   {
-    "id": "typescript-basics-08",
-    "topic": "typescript-basics",
-    "lesson": "imports-and-decorators",
+    "id": "typescript-08",
+    "topic": "typescript",
+    "lesson": "modules-and-decorators",
     "type": "ordering",
     "prompt": "Put the steps in order to move `Drink` into its own file.",
     "items": [
@@ -415,8 +496,375 @@
     "explanation": "`export` makes `Drink` available; `import` borrows it where it is needed."
   },
   {
-    "id": "interactive-01",
-    "topic": "interactive",
+    "id": "typescript-09",
+    "topic": "typescript",
+    "lesson": "classes",
+    "type": "single-choice",
+    "prompt": "When does the `constructor` of a class run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Once, when an object is created from the class"
+      },
+      {
+        "id": "b",
+        "text": "Every time a method of the class is called"
+      },
+      {
+        "id": "c",
+        "text": "Only when you call `this.constructor()`"
+      },
+      {
+        "id": "d",
+        "text": "When the class is exported"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The constructor runs inside `new Order()`. For components, Angular creates the object, so the constructor runs then."
+  },
+  {
+    "id": "typescript-10",
+    "topic": "typescript",
+    "lesson": "modules-and-decorators",
+    "type": "single-choice",
+    "prompt": "What does `@Component({ … })` above a class do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It attaches information that tells Angular the class is a component, and how to use it"
+      },
+      {
+        "id": "b",
+        "text": "It copies the template into the class"
+      },
+      {
+        "id": "c",
+        "text": "It exports the class to other files"
+      },
+      {
+        "id": "d",
+        "text": "It creates an object from the class"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A decorator attaches extra information to the class below it. Without `@Component`, `App` is a plain class."
+  },
+  {
+    "id": "components-01",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "single-choice",
+    "prompt": "Which three parts make up every component?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A class, a template and styles"
+      },
+      {
+        "id": "b",
+        "text": "A module, a route and a service"
+      },
+      {
+        "id": "c",
+        "text": "An HTML file, a JSON file and a test"
+      },
+      {
+        "id": "d",
+        "text": "A selector, a constructor and a decorator"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The class holds the data and code, the template is the HTML, and the styles say how it looks. The `@Component` decorator ties them together."
+  },
+  {
+    "id": "components-02",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "match-pair",
+    "prompt": "Match each metadata field to what it tells Angular.",
+    "pairs": [
+      {
+        "left": "selector",
+        "right": "Which HTML tag places the component"
+      },
+      {
+        "left": "templateUrl",
+        "right": "The HTML file to show"
+      },
+      {
+        "left": "styleUrl",
+        "right": "The CSS file for this component"
+      },
+      {
+        "left": "imports",
+        "right": "The other components its template uses"
+      }
+    ],
+    "explanation": "The object passed to `@Component` is the component's metadata: Angular reads it to know how to use the class."
+  },
+  {
+    "id": "components-03",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "single-choice",
+    "prompt": "The build fails with `NG8001: 'app-menu' is not a known element` in `app.html`. What is the most likely fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add `Menu` to the `imports` of the `App` component"
+      },
+      {
+        "id": "b",
+        "text": "Restart `ng serve`"
+      },
+      {
+        "id": "c",
+        "text": "Rename the class `Menu` to `AppMenu`"
+      },
+      {
+        "id": "d",
+        "text": "Add `standalone: true` to `Menu`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A template can use another component only when that component is listed in its own `imports`."
+  },
+  {
+    "id": "components-04",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "fill-blank",
+    "prompt": "A component has `selector: 'app-cart'`. Which tag places it in a template? (`<____ />`)",
+    "answer": [
+      "app-cart"
+    ],
+    "explanation": "The selector is the tag name. Angular draws the component wherever a template uses `<app-cart />`."
+  },
+  {
+    "id": "components-05",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "multiple-choice",
+    "prompt": "What happens when Angular meets `<app-menu />` in a template? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "It creates an instance of the class `Menu`"
+      },
+      {
+        "id": "b",
+        "text": "It draws the menu's template inside the `<app-menu>` tag"
+      },
+      {
+        "id": "c",
+        "text": "It removes the `<app-menu>` tag from the page"
+      },
+      {
+        "id": "d",
+        "text": "It copies the menu's CSS into `styles.css`"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "The `<app-menu>` tag stays in the page as the host element, and the menu's template is drawn inside it."
+  },
+  {
+    "id": "components-06",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "single-choice",
+    "prompt": "What is the host element of a component?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The element that matches its selector, which holds everything the component draws"
+      },
+      {
+        "id": "b",
+        "text": "The `index.html` file"
+      },
+      {
+        "id": "c",
+        "text": "The first element of its template"
+      },
+      {
+        "id": "d",
+        "text": "The server that hosts the app"
+      }
+    ],
+    "answer": "a",
+    "explanation": "For `selector: 'app-menu'`, the host element is the `<app-menu>` tag. Angular draws the component's template inside it."
+  },
+  {
+    "id": "components-07",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "single-choice",
+    "prompt": "When is `template` a better choice than `templateUrl`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "For a very small component whose HTML is a few lines"
+      },
+      {
+        "id": "b",
+        "text": "When the component needs styles"
+      },
+      {
+        "id": "c",
+        "text": "When the component is used in many places"
+      },
+      {
+        "id": "d",
+        "text": "Never: `template` is deprecated"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Both work the same. Inline HTML suits a tiny component; a separate file is easier to read once the template grows."
+  },
+  {
+    "id": "components-08",
+    "topic": "components",
+    "lesson": "component-anatomy",
+    "type": "single-choice",
+    "prompt": "In Angular 22, what do you need to write to make a component standalone?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: components are standalone by default"
+      },
+      {
+        "id": "b",
+        "text": "`standalone: true` in the metadata"
+      },
+      {
+        "id": "c",
+        "text": "An `NgModule` that declares it"
+      },
+      {
+        "id": "d",
+        "text": "`export default` in front of the class"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Since Angular 19, every component is standalone by default and lists what its template uses in its own `imports`."
+  },
+  {
+    "id": "components-09",
+    "topic": "components",
+    "lesson": "component-composition",
+    "type": "single-choice",
+    "prompt": "`App` shows `<app-menu>`, and `Menu` shows `<app-drink-card>`. Which component must list `DrinkCard` in its `imports`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`Menu`"
+      },
+      {
+        "id": "b",
+        "text": "`App`"
+      },
+      {
+        "id": "c",
+        "text": "Both `App` and `Menu`"
+      },
+      {
+        "id": "d",
+        "text": "Neither: the CLI registers it"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Each component imports only what its own template uses. `Menu`'s template writes the tag, so `Menu` imports `DrinkCard`."
+  },
+  {
+    "id": "components-10",
+    "topic": "components",
+    "lesson": "component-composition",
+    "type": "match-pair",
+    "prompt": "You run `ng g c drink-card`. Match each item to what the CLI creates.",
+    "pairs": [
+      {
+        "left": "Folder",
+        "right": "`src/app/drink-card/`"
+      },
+      {
+        "left": "Selector",
+        "right": "`app-drink-card`"
+      },
+      {
+        "left": "Class",
+        "right": "`DrinkCard`"
+      },
+      {
+        "left": "Test file",
+        "right": "`drink-card.spec.ts`"
+      }
+    ],
+    "explanation": "You choose one name in lowercase with dashes; the CLI derives the folder, selector and class name from it."
+  },
+  {
+    "id": "components-11",
+    "topic": "components",
+    "lesson": "component-styles",
+    "type": "single-choice",
+    "prompt": "`menu.css` says `p { color: red; }`. What happens to a paragraph inside `<app-drink-card>` in the menu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: the rule applies only to the menu's own template"
+      },
+      {
+        "id": "b",
+        "text": "It turns red, like every paragraph on the page"
+      },
+      {
+        "id": "c",
+        "text": "It turns red only if `DrinkCard` is in the menu's `imports`"
+      },
+      {
+        "id": "d",
+        "text": "The build fails with an error"
+      }
+    ],
+    "answer": "a",
+    "explanation": "View encapsulation scopes a component's CSS to its own template. The card has its own scope."
+  },
+  {
+    "id": "components-12",
+    "topic": "components",
+    "lesson": "component-styles",
+    "type": "multiple-choice",
+    "prompt": "Which statements about component styles are true? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "`:host` selects the component's own tag"
+      },
+      {
+        "id": "b",
+        "text": "A component tag is inline by default, so `:host { display: block; }` is often needed"
+      },
+      {
+        "id": "c",
+        "text": "Rules for the whole site belong in `src/styles.css`"
+      },
+      {
+        "id": "d",
+        "text": "A parent's CSS can style any element inside its child components"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "A parent's rules stop at a child component's tag; global rules go in `styles.css`."
+  },
+  {
+    "id": "templates-01",
+    "topic": "templates",
     "lesson": "event-binding",
     "type": "single-choice",
     "prompt": "Clicking **Add** does nothing, and the terminal warns `NG8111: Function in event binding should be invoked`. Which binding did you write?",
@@ -442,9 +890,391 @@
     "explanation": "`add` without round brackets names the method but never calls it. Write `(click)=\"add(drink)\"`."
   },
   {
-    "id": "interactive-02",
-    "topic": "interactive",
-    "lesson": "signal",
+    "id": "templates-02",
+    "topic": "templates",
+    "lesson": "event-binding",
+    "type": "single-choice",
+    "prompt": "Inside `setNote(event: Event)`, how do you read the text the customer typed in the note field?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`const input = event.target as HTMLInputElement;` then `input.value`"
+      },
+      {
+        "id": "b",
+        "text": "`event.target.value`"
+      },
+      {
+        "id": "c",
+        "text": "`event.value`"
+      },
+      {
+        "id": "d",
+        "text": "`this.customer()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`event.target` is the input field; `as HTMLInputElement` tells TypeScript so, and then it lets you read `.value`."
+  },
+  {
+    "id": "templates-03",
+    "topic": "templates",
+    "lesson": "event-binding",
+    "type": "fill-blank",
+    "prompt": "Complete the binding so `applyPromo($event)` runs only when the user presses Enter: `(keyup.____)`",
+    "answer": [
+      "enter"
+    ],
+    "explanation": "`(keyup.enter)` filters the `keyup` event to the Enter key; plain `(keyup)` runs on every key."
+  },
+  {
+    "id": "templates-04",
+    "topic": "templates",
+    "lesson": "interpolation",
+    "type": "single-choice",
+    "prompt": "The template says `{{ Math.max(1, price) }}` and the build fails with `TS2339: Property 'Math' does not exist on type 'DrinkCard'`. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Angular looks up every name in a template expression on the component's class"
+      },
+      {
+        "id": "b",
+        "text": "`Math` must be imported from `@angular/core`"
+      },
+      {
+        "id": "c",
+        "text": "Templates cannot do arithmetic"
+      },
+      {
+        "id": "d",
+        "text": "`price` must be a signal"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Template expressions are evaluated against the component. Compute the value in the class and show the field."
+  },
+  {
+    "id": "templates-05",
+    "topic": "templates",
+    "lesson": "interpolation",
+    "type": "single-choice",
+    "prompt": "A field holds `'<b>hot</b>'`. What does `{{ html }}` show on the page?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The characters `<b>hot</b>`, as text"
+      },
+      {
+        "id": "b",
+        "text": "The word hot in bold"
+      },
+      {
+        "id": "c",
+        "text": "Nothing"
+      },
+      {
+        "id": "d",
+        "text": "An error in the console"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Interpolation always produces text and escapes HTML, so typed text can never run as code in the page."
+  },
+  {
+    "id": "templates-06",
+    "topic": "templates",
+    "lesson": "property-binding",
+    "type": "single-choice",
+    "prompt": "`soldOut` is `false`. Which line leaves the button clickable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`<button [disabled]=\"soldOut\">Add</button>`"
+      },
+      {
+        "id": "b",
+        "text": "`<button disabled=\"{{ soldOut }}\">Add</button>`"
+      },
+      {
+        "id": "c",
+        "text": "`<button disabled=\"soldOut\">Add</button>`"
+      },
+      {
+        "id": "d",
+        "text": "`<button [disabled]=\"{{ soldOut }}\">Add</button>`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Property binding passes the real boolean. With interpolation or a plain attribute, the attribute is present, so the button stays disabled; the last line does not even build."
+  },
+  {
+    "id": "templates-07",
+    "topic": "templates",
+    "lesson": "property-binding",
+    "type": "match-pair",
+    "prompt": "Match each goal to the binding.",
+    "pairs": [
+      {
+        "left": "Show the name as text",
+        "right": "`{{ name }}`"
+      },
+      {
+        "left": "Switch a button off",
+        "right": "`[disabled]=\"soldOut\"`"
+      },
+      {
+        "left": "Span two table columns",
+        "right": "`[attr.colspan]=\"2\"`"
+      },
+      {
+        "left": "Add a class while popular",
+        "right": "`[class.popular]=\"price > 3\"`"
+      }
+    ],
+    "explanation": "Text uses interpolation, properties use square brackets, attributes without a property use `attr.`, and classes use `class.`."
+  },
+  {
+    "id": "templates-08",
+    "topic": "templates",
+    "lesson": "template-reference-variables",
+    "type": "fill-blank",
+    "prompt": "Complete the button so it applies the code typed in `<input #code />`: `<button (click)=\"applyPromo(code.____)\">Apply</button>`",
+    "answer": [
+      "value"
+    ],
+    "explanation": "`#code` refers to the input element, and `code.value` is the text in it at the moment of the click."
+  },
+  {
+    "id": "templates-09",
+    "topic": "templates",
+    "lesson": "template-reference-variables",
+    "type": "single-choice",
+    "prompt": "Where can you use the name `code` declared with `<input #code />` in the menu's template?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In other bindings of the same template"
+      },
+      {
+        "id": "b",
+        "text": "In the menu's class, as `this.code`"
+      },
+      {
+        "id": "c",
+        "text": "In any component of the app"
+      },
+      {
+        "id": "d",
+        "text": "Only on the input itself"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A template reference variable exists only in its template. Pass `code.value` to a method when the class needs it."
+  },
+  {
+    "id": "control-flow-01",
+    "topic": "control-flow",
+    "lesson": "conditional-blocks",
+    "type": "single-choice",
+    "prompt": "`hour` is `10`. What does `@if (hour < 8) { A } @else if (hour < 18) { B } @else { C }` show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "B"
+      },
+      {
+        "id": "b",
+        "text": "A"
+      },
+      {
+        "id": "c",
+        "text": "C"
+      },
+      {
+        "id": "d",
+        "text": "B and C"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Angular checks the conditions in order and shows the first branch whose condition is true."
+  },
+  {
+    "id": "control-flow-02",
+    "topic": "control-flow",
+    "lesson": "conditional-blocks",
+    "type": "single-choice",
+    "prompt": "What happens to a component inside an `@if` block whose condition is false?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is not created until the condition becomes true"
+      },
+      {
+        "id": "b",
+        "text": "It is created but hidden with CSS"
+      },
+      {
+        "id": "c",
+        "text": "It is created and shown greyed out"
+      },
+      {
+        "id": "d",
+        "text": "The build fails"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A false branch does not exist in the page at all, with everything inside it."
+  },
+  {
+    "id": "control-flow-03",
+    "topic": "control-flow",
+    "lesson": "conditional-blocks",
+    "type": "fill-blank",
+    "prompt": "Complete the block so the special drink gets the short name `s`: `@if (special; ____ s) { {{ s.name }} }`",
+    "answer": [
+      "as"
+    ],
+    "explanation": "`as` saves the tested value under a short name that you can use inside the block."
+  },
+  {
+    "id": "control-flow-04",
+    "topic": "control-flow",
+    "lesson": "conditional-blocks",
+    "type": "single-choice",
+    "prompt": "You keep testing the same `status` field against `'open'`, `'closing-soon'` and `'closed'`. Which block fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`@switch` with `@case` and `@default`"
+      },
+      {
+        "id": "b",
+        "text": "Three separate `@if` blocks"
+      },
+      {
+        "id": "c",
+        "text": "`@for` over the states"
+      },
+      {
+        "id": "d",
+        "text": "`@empty`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`@switch` compares one value with several cases and shows exactly one branch."
+  },
+  {
+    "id": "control-flow-05",
+    "topic": "control-flow",
+    "lesson": "for-block",
+    "type": "single-choice",
+    "prompt": "The build fails with `NG5002: @for loop must have a \"track\" expression`. Which line fixes it for drinks with ids?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`@for (drink of drinks; track drink.id)`"
+      },
+      {
+        "id": "b",
+        "text": "`@for (drink of drinks; let i = $index)`"
+      },
+      {
+        "id": "c",
+        "text": "`@for (drink in drinks)`"
+      },
+      {
+        "id": "d",
+        "text": "`@for (drink of drinks) track`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`track` is required. A unique, stable id lets Angular match rows with items when the list changes."
+  },
+  {
+    "id": "control-flow-06",
+    "topic": "control-flow",
+    "lesson": "for-block",
+    "type": "single-choice",
+    "prompt": "Each row has a note field. With `track $index`, you type a note next to Espresso and then remove Espresso. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The note now appears next to Cappuccino, the new first row"
+      },
+      {
+        "id": "b",
+        "text": "The note disappears with Espresso's row"
+      },
+      {
+        "id": "c",
+        "text": "The list stops updating"
+      },
+      {
+        "id": "d",
+        "text": "The build fails"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`$index` identifies rows by position, so the first row is reused for the next drink. Track by `drink.id` instead."
+  },
+  {
+    "id": "control-flow-07",
+    "topic": "control-flow",
+    "lesson": "for-block",
+    "type": "match-pair",
+    "prompt": "Match each loop variable to its value for the first of three items.",
+    "pairs": [
+      {
+        "left": "`$index`",
+        "right": "0"
+      },
+      {
+        "left": "`$count`",
+        "right": "3"
+      },
+      {
+        "left": "`$first`",
+        "right": "true"
+      },
+      {
+        "left": "`$last`",
+        "right": "false"
+      }
+    ],
+    "explanation": "Positions start at 0; `$count` is the number of items."
+  },
+  {
+    "id": "control-flow-08",
+    "topic": "control-flow",
+    "lesson": "for-block",
+    "type": "single-choice",
+    "prompt": "The drinks array is empty and the page shows nothing where the list should be. What should you add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An `@empty` block after the `@for` block"
+      },
+      {
+        "id": "b",
+        "text": "`@default` inside the loop"
+      },
+      {
+        "id": "c",
+        "text": "`track $index`"
+      },
+      {
+        "id": "d",
+        "text": "An `@else` inside the loop"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`@empty` shows its content when the list has no items."
+  },
+  {
+    "id": "signals-01",
+    "topic": "signals",
+    "lesson": "signals",
     "type": "single-choice",
     "prompt": "The page shows `[Signal (count): 0]` instead of `0`. How do you fix the template?",
     "options": [
@@ -469,9 +1299,9 @@
     "explanation": "`count` is the box; `count()` reads the value inside it."
   },
   {
-    "id": "interactive-03",
-    "topic": "interactive",
-    "lesson": "signal",
+    "id": "signals-02",
+    "topic": "signals",
+    "lesson": "signals",
     "type": "match-pair",
     "prompt": "Match what you want to do with a signal to the code.",
     "pairs": [
@@ -491,47 +1321,9 @@
     "explanation": "Call the signal to read it; use `set()` or `update()` to change it, and the page follows."
   },
   {
-    "id": "interactive-04",
-    "topic": "interactive",
-    "lesson": "event-object",
-    "type": "single-choice",
-    "prompt": "Inside `setCustomer(event: Event)`, how do you read the text the customer typed?",
-    "options": [
-      {
-        "id": "a",
-        "text": "`const input = event.target as HTMLInputElement;` then `input.value`"
-      },
-      {
-        "id": "b",
-        "text": "`event.target.value`"
-      },
-      {
-        "id": "c",
-        "text": "`event.value`"
-      },
-      {
-        "id": "d",
-        "text": "`this.customer()`"
-      }
-    ],
-    "answer": "a",
-    "explanation": "`event.target` is the input field; `as HTMLInputElement` tells TypeScript so, and then it lets you read `.value`."
-  },
-  {
-    "id": "interactive-05",
-    "topic": "interactive",
-    "lesson": "key-event-modifiers",
-    "type": "fill-blank",
-    "prompt": "Complete the binding so `applyPromo($event)` runs only when the user presses Enter: `(keyup.____)`",
-    "answer": [
-      "enter"
-    ],
-    "explanation": "`(keyup.enter)` filters the `keyup` event to the Enter key; plain `(keyup)` runs on every key."
-  },
-  {
-    "id": "interactive-06",
-    "topic": "interactive",
-    "lesson": "signal-lists",
+    "id": "signals-03",
+    "topic": "signals",
+    "lesson": "immutable-updates",
     "type": "single-choice",
     "prompt": "Which line adds a drink to the `cart` signal so that everything that depends on the cart updates?",
     "options": [
@@ -556,9 +1348,9 @@
     "explanation": "A signal only knows it changed when you call `set()` or `update()`. `update()` with a new list does that."
   },
   {
-    "id": "interactive-07",
-    "topic": "interactive",
-    "lesson": "computed",
+    "id": "signals-04",
+    "topic": "signals",
+    "lesson": "computed-signals",
     "type": "single-choice",
     "prompt": "The drinks appear in the list, but the page still says *Drinks in your order: 0* and *Total $0*. What is the most likely cause?",
     "options": [
@@ -583,9 +1375,9 @@
     "explanation": "`push()` changes the list inside the box without telling the signal, so the computed values keep their old results."
   },
   {
-    "id": "interactive-08",
-    "topic": "interactive",
-    "lesson": "computed",
+    "id": "signals-05",
+    "topic": "signals",
+    "lesson": "computed-signals",
     "type": "multiple-choice",
     "prompt": "Which statements about `total = computed(() => …)` are true? (Select all that apply.)",
     "options": [
@@ -611,5 +1403,620 @@
       "b"
     ],
     "explanation": "A computed signal is read like any signal and recalculates by itself. It has no `set()`: change the signal it comes from instead."
+  },
+  {
+    "id": "signals-06",
+    "topic": "signals",
+    "lesson": "signals",
+    "type": "single-choice",
+    "prompt": "A timer sets the plain field `happyHour = true`, but the banner does not appear until the user clicks a button. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing tells Angular that the field changed; the click makes Angular check the component again"
+      },
+      {
+        "id": "b",
+        "text": "`setTimeout` does not work inside a component"
+      },
+      {
+        "id": "c",
+        "text": "`@if` only reads signals"
+      },
+      {
+        "id": "d",
+        "text": "The field must be `public`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A plain assignment does not notify Angular. A template event causes a check, and the check happens to read the new value."
+  },
+  {
+    "id": "signals-07",
+    "topic": "signals",
+    "lesson": "signals",
+    "type": "fill-blank",
+    "prompt": "Complete the method so that it adds one to the `count` signal: `this.count.____((n) => n + 1);`",
+    "answer": [
+      "update"
+    ],
+    "explanation": "`update()` passes the current value to your function and stores what it returns."
+  },
+  {
+    "id": "signals-08",
+    "topic": "signals",
+    "lesson": "immutable-updates",
+    "type": "single-choice",
+    "prompt": "The cart starts empty. Which line creates a signal that can later hold drinks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`cart = signal<Drink[]>([])`"
+      },
+      {
+        "id": "b",
+        "text": "`cart = signal([])`"
+      },
+      {
+        "id": "c",
+        "text": "`cart = signal(Drink[])`"
+      },
+      {
+        "id": "d",
+        "text": "`cart: Drink[] = signal()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An empty list does not show its type, so name it in angle brackets. `signal([])` can only ever hold an empty list."
+  },
+  {
+    "id": "signals-09",
+    "topic": "signals",
+    "lesson": "computed-signals",
+    "type": "single-choice",
+    "prompt": "A component declares `unused = computed(() => …)`, and nothing ever reads `unused()`. How often does its function run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Never"
+      },
+      {
+        "id": "b",
+        "text": "Once, when the component is created"
+      },
+      {
+        "id": "c",
+        "text": "Every time any signal changes"
+      },
+      {
+        "id": "d",
+        "text": "On every change detection"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Computed signals are lazy: the function runs only when something reads the value, and then the answer is cached."
+  },
+  {
+    "id": "signals-10",
+    "topic": "signals",
+    "lesson": "effects",
+    "type": "match-pair",
+    "prompt": "Match each job to the right tool.",
+    "pairs": [
+      {
+        "left": "Hold the cart the user fills",
+        "right": "`signal()`"
+      },
+      {
+        "left": "Show the total price",
+        "right": "`computed()`"
+      },
+      {
+        "left": "Put the count in the browser tab",
+        "right": "`effect()` with document.title"
+      },
+      {
+        "left": "Save the cart to localStorage",
+        "right": "`effect()` with localStorage"
+      }
+    ],
+    "explanation": "Store what changes in signals, derive values with computed, and use effects only for side effects outside the page's data."
+  },
+  {
+    "id": "signals-11",
+    "topic": "signals",
+    "lesson": "effects",
+    "type": "single-choice",
+    "prompt": "An effect starts a `setInterval` on every run, and after a few changes the console logs several times every 5 seconds. What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`onCleanup(() => clearInterval(id))`, so the previous timer stops before the next run"
+      },
+      {
+        "id": "b",
+        "text": "A `computed()` around the timer"
+      },
+      {
+        "id": "c",
+        "text": "Moving the effect into a click handler"
+      },
+      {
+        "id": "d",
+        "text": "Calling `effect()` twice"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The function passed to `onCleanup` runs right before the effect runs again, and when the component is removed."
+  },
+  {
+    "id": "signals-12",
+    "topic": "signals",
+    "lesson": "effects",
+    "type": "single-choice",
+    "prompt": "Clicking a button throws `NG0203: effect() can only be used within an injection context…`. Where should the effect be created?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the constructor, or as a field initializer"
+      },
+      {
+        "id": "b",
+        "text": "In the click handler, inside a `try` block"
+      },
+      {
+        "id": "c",
+        "text": "In the template"
+      },
+      {
+        "id": "d",
+        "text": "Inside a `computed()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Effects need an injection context, which the constructor and field initializers provide; a click handler does not."
+  },
+  {
+    "id": "component-communication-01",
+    "topic": "component-communication",
+    "lesson": "inputs",
+    "type": "single-choice",
+    "prompt": "The build fails with `NG8008: Required input 'drink' from component DrinkCard must be specified.` What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The parent uses `<app-drink-card />` without `[drink]=\"…\"`"
+      },
+      {
+        "id": "b",
+        "text": "`DrinkCard` is missing from the parent's `imports`"
+      },
+      {
+        "id": "c",
+        "text": "The card's template does not read `drink()`"
+      },
+      {
+        "id": "d",
+        "text": "The input should be called `drinks`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`input.required()` makes the parent set the input; leaving it out fails the build."
+  },
+  {
+    "id": "component-communication-02",
+    "topic": "component-communication",
+    "lesson": "inputs",
+    "type": "single-choice",
+    "prompt": "Inside `DrinkCard`, how do you read the price of the drink passed in through `drink = input.required<Drink>()`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`this.drink().price`"
+      },
+      {
+        "id": "b",
+        "text": "`this.drink.price`"
+      },
+      {
+        "id": "c",
+        "text": "`this.drink.get().price`"
+      },
+      {
+        "id": "d",
+        "text": "`input.drink.price`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An input is a read-only signal, so you call it to get its value."
+  },
+  {
+    "id": "component-communication-03",
+    "topic": "component-communication",
+    "lesson": "inputs",
+    "type": "single-choice",
+    "prompt": "A card writes `this.drink().price = 5`. What is wrong with that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It changes the parent's object behind its back, and no signal is told"
+      },
+      {
+        "id": "b",
+        "text": "Nothing: inputs are meant to be changed by the child"
+      },
+      {
+        "id": "c",
+        "text": "It fails the build with NG8008"
+      },
+      {
+        "id": "d",
+        "text": "It creates a copy of the drink"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The child reads its inputs and never changes them. It asks the owner with an output instead."
+  },
+  {
+    "id": "component-communication-04",
+    "topic": "component-communication",
+    "lesson": "outputs",
+    "type": "fill-blank",
+    "prompt": "Complete the card's button so it sends its drink to the parent: `<button (click)=\"added.____(drink())\">Add</button>`",
+    "answer": [
+      "emit"
+    ],
+    "explanation": "An output is not called like a function; its `emit()` method sends the value to the listeners."
+  },
+  {
+    "id": "component-communication-05",
+    "topic": "component-communication",
+    "lesson": "outputs",
+    "type": "match-pair",
+    "prompt": "Match each piece to its direction and syntax.",
+    "pairs": [
+      {
+        "left": "Data from parent to child",
+        "right": "`[drink]=\"drink\"`"
+      },
+      {
+        "left": "Event from child to parent",
+        "right": "`(added)=\"add($event)\"`"
+      },
+      {
+        "left": "Declare data a child receives",
+        "right": "`input()`"
+      },
+      {
+        "left": "Declare an event a child sends",
+        "right": "`output()`"
+      }
+    ],
+    "explanation": "Data flows down through inputs; events flow up through outputs."
+  },
+  {
+    "id": "component-communication-06",
+    "topic": "component-communication",
+    "lesson": "two-way-binding",
+    "type": "single-choice",
+    "prompt": "The child declares `value = model(1)`. Which parent binding keeps the parent's `quantity` signal and the child in step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`<app-qty-stepper [(value)]=\"quantity\" />`"
+      },
+      {
+        "id": "b",
+        "text": "`<app-qty-stepper [(value)]=\"quantity()\" />`"
+      },
+      {
+        "id": "c",
+        "text": "`<app-qty-stepper [value]=\"quantity\" />`"
+      },
+      {
+        "id": "d",
+        "text": "`<app-qty-stepper (value)=\"quantity\" />`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Two-way binding needs the signal itself so Angular can read and write it; `quantity()` fails with NG5002."
+  },
+  {
+    "id": "component-communication-07",
+    "topic": "component-communication",
+    "lesson": "content-projection",
+    "type": "single-choice",
+    "prompt": "A panel's template has `<ng-content select=\"[panel-title]\" />` and a plain `<ng-content />`. Where does a projected `<p>` without attributes go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Into the plain `<ng-content />`"
+      },
+      {
+        "id": "b",
+        "text": "Into the title slot"
+      },
+      {
+        "id": "c",
+        "text": "Nowhere: it is dropped"
+      },
+      {
+        "id": "d",
+        "text": "The build fails"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Elements that match no `select` go to the `<ng-content>` without one."
+  },
+  {
+    "id": "component-communication-08",
+    "topic": "component-communication",
+    "lesson": "content-projection",
+    "type": "single-choice",
+    "prompt": "The menu projects `<button (click)=\"order()\">` into `<app-panel>`. Whose `order()` method runs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The menu's, because projected HTML belongs to the parent that wrote it"
+      },
+      {
+        "id": "b",
+        "text": "The panel's, because the button is drawn inside it"
+      },
+      {
+        "id": "c",
+        "text": "Both"
+      },
+      {
+        "id": "d",
+        "text": "Neither; projected buttons cannot have event bindings"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Projected content is compiled with the parent's template, so its bindings use the parent's class."
+  },
+  {
+    "id": "component-communication-09",
+    "topic": "component-communication",
+    "lesson": "smart-and-presentational",
+    "type": "multiple-choice",
+    "prompt": "Which statements describe a presentational component? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "It gets its data through inputs"
+      },
+      {
+        "id": "b",
+        "text": "It reports user actions with outputs"
+      },
+      {
+        "id": "c",
+        "text": "It may derive values from its inputs with `computed()`"
+      },
+      {
+        "id": "d",
+        "text": "It owns the app's data and changes it"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Owning and changing data is the smart component's job."
+  },
+  {
+    "id": "lifecycle-01",
+    "topic": "lifecycle",
+    "lesson": "lifecycle-hooks",
+    "type": "ordering",
+    "prompt": "Put these moments of a component's life in the order Angular runs them.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "`constructor`"
+      },
+      {
+        "id": "s2",
+        "text": "`ngOnChanges`"
+      },
+      {
+        "id": "s3",
+        "text": "`ngOnInit`"
+      },
+      {
+        "id": "s4",
+        "text": "`ngAfterViewInit`"
+      },
+      {
+        "id": "s5",
+        "text": "`ngOnDestroy`"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "The object is created, its inputs arrive, it is initialised, its view is built, and finally it is removed."
+  },
+  {
+    "id": "lifecycle-02",
+    "topic": "lifecycle",
+    "lesson": "lifecycle-hooks",
+    "type": "single-choice",
+    "prompt": "The build fails with `NG8118: 'drink' is a required 'input' and does not have a value in this context.` Where was the input read?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the constructor, before Angular sets the inputs"
+      },
+      {
+        "id": "b",
+        "text": "In `ngOnInit`"
+      },
+      {
+        "id": "c",
+        "text": "In the template"
+      },
+      {
+        "id": "d",
+        "text": "In a `computed()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Inputs are set after the object is created. Read them in `ngOnInit`, a `computed()` or the template."
+  },
+  {
+    "id": "lifecycle-03",
+    "topic": "lifecycle",
+    "lesson": "lifecycle-hooks",
+    "type": "single-choice",
+    "prompt": "A field `label` must always match the `drink` input. What is the simplest correct choice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`label = computed(() => …this.drink()…)`"
+      },
+      {
+        "id": "b",
+        "text": "Set it in the constructor"
+      },
+      {
+        "id": "c",
+        "text": "Set it in `ngOnDestroy`"
+      },
+      {
+        "id": "d",
+        "text": "Set it in `afterNextRender`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A computed signal follows the input by itself; no hook is needed."
+  },
+  {
+    "id": "lifecycle-04",
+    "topic": "lifecycle",
+    "lesson": "cleanup",
+    "type": "single-choice",
+    "prompt": "After a countdown component is removed, the console keeps logging `tick` every second. What is the cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its `setInterval` was never stopped"
+      },
+      {
+        "id": "b",
+        "text": "Angular did not remove the component"
+      },
+      {
+        "id": "c",
+        "text": "The `@if` around it is still true"
+      },
+      {
+        "id": "d",
+        "text": "Signals keep running after a component is removed"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Timers belong to the browser. Stop them in `ngOnDestroy` or with `DestroyRef.onDestroy`."
+  },
+  {
+    "id": "lifecycle-05",
+    "topic": "lifecycle",
+    "lesson": "cleanup",
+    "type": "multiple-choice",
+    "prompt": "Which of these must a component stop itself when it is removed? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "A `setInterval` it started"
+      },
+      {
+        "id": "b",
+        "text": "A listener added with `window.addEventListener`"
+      },
+      {
+        "id": "c",
+        "text": "A `(click)` binding in its template"
+      },
+      {
+        "id": "d",
+        "text": "A `computed()` field"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Angular stops its own bindings, effects and computed signals; timers and manual listeners are yours to stop."
+  },
+  {
+    "id": "lifecycle-06",
+    "topic": "lifecycle",
+    "lesson": "cleanup",
+    "type": "fill-blank",
+    "prompt": "Complete the line that stops the timer when the component is removed: `inject(DestroyRef).____(() => clearInterval(id));`",
+    "answer": [
+      "onDestroy"
+    ],
+    "explanation": "`DestroyRef.onDestroy(fn)` registers a function that runs when the component is destroyed."
+  },
+  {
+    "id": "lifecycle-07",
+    "topic": "lifecycle",
+    "lesson": "view-queries",
+    "type": "single-choice",
+    "prompt": "`box = viewChild.required<ElementRef<HTMLInputElement>>('box')`. Where is it safe to call `this.box().nativeElement.focus()` on page load?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside `afterNextRender(() => …)` created in the constructor"
+      },
+      {
+        "id": "b",
+        "text": "Directly in the constructor"
+      },
+      {
+        "id": "c",
+        "text": "In a field initializer"
+      },
+      {
+        "id": "d",
+        "text": "In the template with `{{ }}`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A view query has no value until the template is built; reading a required one in the constructor fails with NG8118."
+  },
+  {
+    "id": "lifecycle-08",
+    "topic": "lifecycle",
+    "lesson": "view-queries",
+    "type": "single-choice",
+    "prompt": "A panel needs to count the drink cards that its parent projects into it. Which query?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`contentChildren(DrinkCard)`"
+      },
+      {
+        "id": "b",
+        "text": "`viewChildren(DrinkCard)`"
+      },
+      {
+        "id": "c",
+        "text": "`viewChild('cards')`"
+      },
+      {
+        "id": "d",
+        "text": "`input(DrinkCard)`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Content queries search projected content; view queries search the component's own template."
   }
 ]

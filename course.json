@@ -39,7 +39,7 @@
     },
     {
       "id": "build",
-      "label": "Build it",
+      "label": "Project",
       "hint": "Put a chapter together in a small project",
       "tone": "orange"
     },
@@ -50,7 +50,7 @@
       "tone": "blue"
     }
   ],
-  "description": "Learn Angular step by step: short lessons in a clear order, quizzes and progress tracking.",
+  "description": "Learn Angular step by step: clear lessons in a sensible order, quizzes and progress tracking.",
   "brand": {
     "color": "#DD0031",
     "scale": {
@@ -85,7 +85,7 @@
       "guards",
       "forms"
     ],
-    "featuredLesson": "computed",
+    "featuredLesson": "signals",
     "featuredCode": {
       "lang": "typescript",
       "code": "const price = signal(25);\nconst quantity = signal(4);\n\nconst total = computed(() => price() * quantity());\n\ntotal(); // 100, cached until a dependency changes"
