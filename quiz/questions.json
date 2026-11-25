@@ -6,10 +6,22 @@
     "type": "single-choice",
     "prompt": "What does Angular do for the café's order page?",
     "options": [
-      { "id": "a", "text": "It keeps the page in step with your data, so you do not update each element by hand" },
-      { "id": "b", "text": "It hosts the page on the internet for you" },
-      { "id": "c", "text": "It replaces HTML with its own language" },
-      { "id": "d", "text": "It turns the page into a phone app" }
+      {
+        "id": "a",
+        "text": "It keeps the page in step with your data, so you do not update each element by hand"
+      },
+      {
+        "id": "b",
+        "text": "It hosts the page on the internet for you"
+      },
+      {
+        "id": "c",
+        "text": "It replaces HTML with its own language"
+      },
+      {
+        "id": "d",
+        "text": "It turns the page into a phone app"
+      }
     ],
     "answer": "a",
     "explanation": "Angular is a framework: you describe what the page shows for your data, and Angular updates the page when the data changes."
@@ -21,10 +33,22 @@
     "type": "single-choice",
     "prompt": "A tutorial's code uses `ng-app` and `$scope`. What does that tell you?",
     "options": [
-      { "id": "a", "text": "It is written for AngularJS, the older framework" },
-      { "id": "b", "text": "It is written for the newest Angular version" },
-      { "id": "c", "text": "It needs an extra npm package" },
-      { "id": "d", "text": "It only works on Windows" }
+      {
+        "id": "a",
+        "text": "It is written for AngularJS, the older framework"
+      },
+      {
+        "id": "b",
+        "text": "It is written for the newest Angular version"
+      },
+      {
+        "id": "c",
+        "text": "It needs an extra npm package"
+      },
+      {
+        "id": "d",
+        "text": "It only works on Windows"
+      }
     ],
     "answer": "a",
     "explanation": "`ng-app` and `$scope` belong to AngularJS, the first version from 2010. It works differently and is no longer maintained."
@@ -36,12 +60,29 @@
     "type": "ordering",
     "prompt": "Put the setup steps in order.",
     "items": [
-      { "id": "s1", "text": "Install Node.js and check it with `node -v`" },
-      { "id": "s2", "text": "Run `npm install -g @angular/cli`" },
-      { "id": "s3", "text": "Check the CLI with `ng version`" },
-      { "id": "s4", "text": "Create a project with `ng new cafe`" }
+      {
+        "id": "s1",
+        "text": "Install Node.js and check it with `node -v`"
+      },
+      {
+        "id": "s2",
+        "text": "Run `npm install -g @angular/cli`"
+      },
+      {
+        "id": "s3",
+        "text": "Check the CLI with `ng version`"
+      },
+      {
+        "id": "s4",
+        "text": "Create a project with `ng new cafe`"
+      }
     ],
-    "answer": ["s1", "s2", "s3", "s4"],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
     "explanation": "npm comes with Node.js and installs the Angular CLI; the CLI then creates your project."
   },
   {
@@ -51,10 +92,22 @@
     "type": "single-choice",
     "prompt": "You run `ng serve` and see `This command is not available when running the Angular CLI outside a workspace.` What do you do?",
     "options": [
-      { "id": "a", "text": "Go into the project folder with `cd cafe`, then run `ng serve` again" },
-      { "id": "b", "text": "Install the Angular CLI again" },
-      { "id": "c", "text": "Run `ng new cafe` again" },
-      { "id": "d", "text": "Change the port to 4300" }
+      {
+        "id": "a",
+        "text": "Go into the project folder with `cd cafe`, then run `ng serve` again"
+      },
+      {
+        "id": "b",
+        "text": "Install the Angular CLI again"
+      },
+      {
+        "id": "c",
+        "text": "Run `ng new cafe` again"
+      },
+      {
+        "id": "d",
+        "text": "Change the port to 4300"
+      }
     ],
     "answer": "a",
     "explanation": "`ng serve` must run inside a project folder. The terminal was in the wrong folder."
@@ -65,7 +118,9 @@
     "lesson": "ng-new",
     "type": "fill-blank",
     "prompt": "Which address opens the app while `ng serve` is running? (`http://localhost:____/`)",
-    "answer": ["4200"],
+    "answer": [
+      "4200"
+    ],
     "explanation": "The dev server prints `Local: http://localhost:4200/` when the app is ready."
   },
   {
@@ -75,10 +130,22 @@
     "type": "match-pair",
     "prompt": "Match each file to what it is for.",
     "pairs": [
-      { "left": "app.html", "right": "The App component's template" },
-      { "left": "app.ts", "right": "The App component's code" },
-      { "left": "main.ts", "right": "Starts the app" },
-      { "left": "node_modules/", "right": "Packages from npm: never edit" }
+      {
+        "left": "app.html",
+        "right": "The App component's template"
+      },
+      {
+        "left": "app.ts",
+        "right": "The App component's code"
+      },
+      {
+        "left": "main.ts",
+        "right": "Starts the app"
+      },
+      {
+        "left": "node_modules/",
+        "right": "Packages from npm: never edit"
+      }
     ],
     "explanation": "Your own code lives in `src/`; `node_modules/` belongs to npm."
   },
@@ -89,12 +156,29 @@
     "type": "ordering",
     "prompt": "Put the steps in the order they happen when the browser opens your app.",
     "items": [
-      { "id": "s1", "text": "The browser loads `index.html`" },
-      { "id": "s2", "text": "`main.ts` calls `bootstrapApplication(App, appConfig)`" },
-      { "id": "s3", "text": "Angular finds `<app-root>` using the App component's selector" },
-      { "id": "s4", "text": "The content of `app.html` appears inside `<app-root>`" }
+      {
+        "id": "s1",
+        "text": "The browser loads `index.html`"
+      },
+      {
+        "id": "s2",
+        "text": "`main.ts` calls `bootstrapApplication(App, appConfig)`"
+      },
+      {
+        "id": "s3",
+        "text": "Angular finds `<app-root>` using the App component's selector"
+      },
+      {
+        "id": "s4",
+        "text": "The content of `app.html` appears inside `<app-root>`"
+      }
     ],
-    "answer": ["s1", "s2", "s3", "s4"],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
     "explanation": "`index.html` loads `main.ts`, which starts the App component; its selector decides where `app.html` appears."
   },
   {
@@ -104,13 +188,231 @@
     "type": "multiple-choice",
     "prompt": "The terminal shows `NG5002: Unexpected closing tag \"h2\"` and `src/app/app.html:1:16`. Which statements are true? (Select all that apply.)",
     "options": [
-      { "id": "a", "text": "The problem is in `app.html`, on line 1" },
-      { "id": "b", "text": "`NG5002` is a code you can search for" },
-      { "id": "c", "text": "It is a warning, so the page still updates" },
-      { "id": "d", "text": "You must restart `ng serve` after fixing it" }
+      {
+        "id": "a",
+        "text": "The problem is in `app.html`, on line 1"
+      },
+      {
+        "id": "b",
+        "text": "`NG5002` is a code you can search for"
+      },
+      {
+        "id": "c",
+        "text": "It is a warning, so the page still updates"
+      },
+      {
+        "id": "d",
+        "text": "You must restart `ng serve` after fixing it"
+      }
     ],
-    "answer": ["a", "b"],
+    "answer": [
+      "a",
+      "b"
+    ],
     "explanation": "An error names a code, a reason and a place. It stops the page from updating, and it disappears by itself once you fix the file and save."
+  },
+  {
+    "id": "typescript-basics-01",
+    "topic": "typescript-basics",
+    "lesson": "types-erased-at-runtime",
+    "type": "single-choice",
+    "prompt": "Where do you see the error `TS2322: Type 'string' is not assignable to type 'number'`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the terminal and the browser's error box, before the page runs"
+      },
+      {
+        "id": "b",
+        "text": "Only in the browser console, while the page runs"
+      },
+      {
+        "id": "c",
+        "text": "Nowhere: TypeScript only checks after you publish"
+      },
+      {
+        "id": "d",
+        "text": "Only when a customer clicks a button"
+      }
+    ],
+    "answer": "a",
+    "explanation": "TypeScript checks your code before it runs. The browser only receives plain JavaScript, so type errors never reach its console."
+  },
+  {
+    "id": "typescript-basics-02",
+    "topic": "typescript-basics",
+    "lesson": "types-erased-at-runtime",
+    "type": "multiple-choice",
+    "prompt": "Which statements about types are true? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are removed before the browser gets the code"
+      },
+      {
+        "id": "b",
+        "text": "They catch mistakes in your own code before it runs"
+      },
+      {
+        "id": "c",
+        "text": "They check data that arrives from a server while the app runs"
+      },
+      {
+        "id": "d",
+        "text": "The browser checks them every time a function is called"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Types exist only until the code is compiled. They check your code, not data that arrives at runtime."
+  },
+  {
+    "id": "typescript-basics-03",
+    "topic": "typescript-basics",
+    "lesson": "describe-your-data",
+    "type": "single-choice",
+    "prompt": "TypeScript says `Property 'price' is missing in type '{ id: number; name: string; }' but required in type 'Drink'`. What do you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add `price` to the object, for example `price: 4`"
+      },
+      {
+        "id": "b",
+        "text": "Delete the `Drink` interface"
+      },
+      {
+        "id": "c",
+        "text": "Rename `price` to `prize` in the interface"
+      },
+      {
+        "id": "d",
+        "text": "Restart `ng serve`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The interface says every drink has a price. The object must have all the properties the interface lists."
+  },
+  {
+    "id": "typescript-basics-04",
+    "topic": "typescript-basics",
+    "lesson": "describe-your-data",
+    "type": "fill-blank",
+    "prompt": "Complete the type for a list of drinks: `const menu: Drink__ = [...]`",
+    "answer": [
+      "[]"
+    ],
+    "explanation": "`Drink[]` means a list in which every item is a `Drink`."
+  },
+  {
+    "id": "typescript-basics-05",
+    "topic": "typescript-basics",
+    "lesson": "describe-your-data",
+    "type": "single-choice",
+    "prompt": "You write `let count = 0;` and later `count = 'two';`. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TS2322: TypeScript inferred `number` from `0`, so text is refused"
+      },
+      {
+        "id": "b",
+        "text": "Nothing: without a written type, anything goes"
+      },
+      {
+        "id": "c",
+        "text": "`count` becomes the text `'two'` with no message"
+      },
+      {
+        "id": "d",
+        "text": "The browser shows `NaN`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "TypeScript works out the type from the first value. `count` is a number, so a string cannot go in it."
+  },
+  {
+    "id": "typescript-basics-06",
+    "topic": "typescript-basics",
+    "lesson": "classes-and-this",
+    "type": "single-choice",
+    "prompt": "Inside a method of `Order`, you write `return drinks.length;` and get TS2663. What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`return this.drinks.length;`"
+      },
+      {
+        "id": "b",
+        "text": "`return Order.drinks.length;`"
+      },
+      {
+        "id": "c",
+        "text": "Make `drinks` `private`"
+      },
+      {
+        "id": "d",
+        "text": "Remove `readonly` from `drinks`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Inside a method, a field of the object is reached with `this.`."
+  },
+  {
+    "id": "typescript-basics-07",
+    "topic": "typescript-basics",
+    "lesson": "classes-and-this",
+    "type": "match-pair",
+    "prompt": "Match each word to what it means for a field.",
+    "pairs": [
+      {
+        "left": "private",
+        "right": "Only this class's own code may use it"
+      },
+      {
+        "left": "protected",
+        "right": "This class and classes built on it may use it"
+      },
+      {
+        "left": "readonly",
+        "right": "It can be set once, never replaced"
+      }
+    ],
+    "explanation": "`private` and `protected` decide who may use a field; `readonly` stops it being replaced."
+  },
+  {
+    "id": "typescript-basics-08",
+    "topic": "typescript-basics",
+    "lesson": "imports-and-decorators",
+    "type": "ordering",
+    "prompt": "Put the steps in order to move `Drink` into its own file.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Create `src/app/drink.ts` with `export interface Drink { … }`"
+      },
+      {
+        "id": "s2",
+        "text": "Delete the `interface Drink` block from `app.ts`"
+      },
+      {
+        "id": "s3",
+        "text": "Add `import { Drink } from './drink';` at the top of `app.ts`"
+      },
+      {
+        "id": "s4",
+        "text": "Save, and check that there is no error"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "`export` makes `Drink` available; `import` borrows it where it is needed."
   },
   {
     "id": "interactive-01",
@@ -119,10 +421,22 @@
     "type": "single-choice",
     "prompt": "Clicking **Add** does nothing, and the terminal warns `NG8111: Function in event binding should be invoked`. Which binding did you write?",
     "options": [
-      { "id": "a", "text": "`(click)=\"add\"`" },
-      { "id": "b", "text": "`(click)=\"add(drink)\"`" },
-      { "id": "c", "text": "`(input)=\"add(drink)\"`" },
-      { "id": "d", "text": "`(keyup.enter)=\"add(drink)\"`" }
+      {
+        "id": "a",
+        "text": "`(click)=\"add\"`"
+      },
+      {
+        "id": "b",
+        "text": "`(click)=\"add(drink)\"`"
+      },
+      {
+        "id": "c",
+        "text": "`(input)=\"add(drink)\"`"
+      },
+      {
+        "id": "d",
+        "text": "`(keyup.enter)=\"add(drink)\"`"
+      }
     ],
     "answer": "a",
     "explanation": "`add` without round brackets names the method but never calls it. Write `(click)=\"add(drink)\"`."
@@ -134,10 +448,22 @@
     "type": "single-choice",
     "prompt": "The page shows `[Signal (count): 0]` instead of `0`. How do you fix the template?",
     "options": [
-      { "id": "a", "text": "Change `{{ count }}` to `{{ count() }}`" },
-      { "id": "b", "text": "Change `signal(0)` to `signal('0')`" },
-      { "id": "c", "text": "Call `count.set(0)` in the class" },
-      { "id": "d", "text": "Restart `ng serve`" }
+      {
+        "id": "a",
+        "text": "Change `{{ count }}` to `{{ count() }}`"
+      },
+      {
+        "id": "b",
+        "text": "Change `signal(0)` to `signal('0')`"
+      },
+      {
+        "id": "c",
+        "text": "Call `count.set(0)` in the class"
+      },
+      {
+        "id": "d",
+        "text": "Restart `ng serve`"
+      }
     ],
     "answer": "a",
     "explanation": "`count` is the box; `count()` reads the value inside it."
@@ -149,9 +475,18 @@
     "type": "match-pair",
     "prompt": "Match what you want to do with a signal to the code.",
     "pairs": [
-      { "left": "Read the value", "right": "count()" },
-      { "left": "Replace the value", "right": "count.set(5)" },
-      { "left": "Change it from the old value", "right": "count.update((n) => n + 1)" }
+      {
+        "left": "Read the value",
+        "right": "count()"
+      },
+      {
+        "left": "Replace the value",
+        "right": "count.set(5)"
+      },
+      {
+        "left": "Change it from the old value",
+        "right": "count.update((n) => n + 1)"
+      }
     ],
     "explanation": "Call the signal to read it; use `set()` or `update()` to change it, and the page follows."
   },
@@ -162,10 +497,22 @@
     "type": "single-choice",
     "prompt": "Inside `setCustomer(event: Event)`, how do you read the text the customer typed?",
     "options": [
-      { "id": "a", "text": "`const input = event.target as HTMLInputElement;` then `input.value`" },
-      { "id": "b", "text": "`event.target.value`" },
-      { "id": "c", "text": "`event.value`" },
-      { "id": "d", "text": "`this.customer()`" }
+      {
+        "id": "a",
+        "text": "`const input = event.target as HTMLInputElement;` then `input.value`"
+      },
+      {
+        "id": "b",
+        "text": "`event.target.value`"
+      },
+      {
+        "id": "c",
+        "text": "`event.value`"
+      },
+      {
+        "id": "d",
+        "text": "`this.customer()`"
+      }
     ],
     "answer": "a",
     "explanation": "`event.target` is the input field; `as HTMLInputElement` tells TypeScript so, and then it lets you read `.value`."
@@ -176,7 +523,9 @@
     "lesson": "key-event-modifiers",
     "type": "fill-blank",
     "prompt": "Complete the binding so `applyPromo($event)` runs only when the user presses Enter: `(keyup.____)`",
-    "answer": ["enter"],
+    "answer": [
+      "enter"
+    ],
     "explanation": "`(keyup.enter)` filters the `keyup` event to the Enter key; plain `(keyup)` runs on every key."
   },
   {
@@ -186,10 +535,22 @@
     "type": "single-choice",
     "prompt": "Which line adds a drink to the `cart` signal so that everything that depends on the cart updates?",
     "options": [
-      { "id": "a", "text": "`this.cart.update((items) => [...items, drink]);`" },
-      { "id": "b", "text": "`this.cart().push(drink);`" },
-      { "id": "c", "text": "`this.cart.push(drink);`" },
-      { "id": "d", "text": "`this.cart = [...this.cart(), drink];`" }
+      {
+        "id": "a",
+        "text": "`this.cart.update((items) => [...items, drink]);`"
+      },
+      {
+        "id": "b",
+        "text": "`this.cart().push(drink);`"
+      },
+      {
+        "id": "c",
+        "text": "`this.cart.push(drink);`"
+      },
+      {
+        "id": "d",
+        "text": "`this.cart = [...this.cart(), drink];`"
+      }
     ],
     "answer": "a",
     "explanation": "A signal only knows it changed when you call `set()` or `update()`. `update()` with a new list does that."
@@ -201,10 +562,22 @@
     "type": "single-choice",
     "prompt": "The drinks appear in the list, but the page still says *Drinks in your order: 0* and *Total $0*. What is the most likely cause?",
     "options": [
-      { "id": "a", "text": "`add()` uses `this.cart().push(drink)` instead of `update()`" },
-      { "id": "b", "text": "`count` and `total` should be plain signals" },
-      { "id": "c", "text": "The template should call `total` without brackets" },
-      { "id": "d", "text": "`reduce` cannot add prices" }
+      {
+        "id": "a",
+        "text": "`add()` uses `this.cart().push(drink)` instead of `update()`"
+      },
+      {
+        "id": "b",
+        "text": "`count` and `total` should be plain signals"
+      },
+      {
+        "id": "c",
+        "text": "The template should call `total` without brackets"
+      },
+      {
+        "id": "d",
+        "text": "`reduce` cannot add prices"
+      }
     ],
     "answer": "a",
     "explanation": "`push()` changes the list inside the box without telling the signal, so the computed values keep their old results."
@@ -216,12 +589,27 @@
     "type": "multiple-choice",
     "prompt": "Which statements about `total = computed(() => …)` are true? (Select all that apply.)",
     "options": [
-      { "id": "a", "text": "You read it with `total()`" },
-      { "id": "b", "text": "Angular calculates it again when `cart` changes" },
-      { "id": "c", "text": "You can change it with `total.set(0)`" },
-      { "id": "d", "text": "You must update it in every method that changes the cart" }
+      {
+        "id": "a",
+        "text": "You read it with `total()`"
+      },
+      {
+        "id": "b",
+        "text": "Angular calculates it again when `cart` changes"
+      },
+      {
+        "id": "c",
+        "text": "You can change it with `total.set(0)`"
+      },
+      {
+        "id": "d",
+        "text": "You must update it in every method that changes the cart"
+      }
     ],
-    "answer": ["a", "b"],
+    "answer": [
+      "a",
+      "b"
+    ],
     "explanation": "A computed signal is read like any signal and recalculates by itself. It has no `set()`: change the signal it comes from instead."
   }
 ]

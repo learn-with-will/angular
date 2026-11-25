@@ -22,3 +22,17 @@ Khác với `BRIEFS.md`, đã chạy thử lại trên Angular CLI 22.3.0, Node 
 - 5.7: "3 drinks $13" đổi thành "Drinks in your order: 3" và "Subtotal $13" (tránh "1 drinks", khớp với 5.2 và 5.5).
 - Tiêu đề giữ đúng OUTLINE nhưng bỏ dấu backtick (giao diện hiện nguyên ký tự); chip `api` chỉ thêm khi tiêu đề chưa có tên API.
 - Không dùng ảnh: hỗ trợ ảnh trong bài là việc S12 (Đợt 2 của shell).
+
+## Ghi chú khi viết chương 2 (R5, 2026-11-25)
+
+Chạy thử trên Angular CLI 22.3.0, TypeScript 6.0.3:
+
+- `ng serve` **không theo dõi** một file `.ts` mới mà chưa file nào import: thêm lỗi vào đó thì không rebuild, trình duyệt
+  không báo gì. Vì vậy bài 2.1–2.3 cho người học thử ngay trong `app.ts`, và bài 2.4 mới tách `Drink` ra `drink.ts`.
+- Bỏ hết `export` ở `drink.ts` thì lỗi là `TS2306: File '…/drink.ts' is not a module.` (không phải `TS2459`; lỗi đó chỉ
+  xuất hiện khi file còn export thứ khác).
+- Gõ sai `prize` thì TypeScript báo `TS2561` kèm "Did you mean to write 'price'?".
+- Template đọc được field `private` mà không báo lỗi, nên bài 2.3 không nói "template không đọc được private"; chỉ nói
+  `protected` là lựa chọn của style guide Angular.
+- `method` chuyển `definedIn` từ bài 5.1 sang 2.3. Hai ghi chú thuật ngữ còn lại (`TypeScript` ở 1.4, `import` ở 1.6) là
+  chỗ đã giải thích ngay trong bài, giữ nguyên.

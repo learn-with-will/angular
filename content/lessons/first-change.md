@@ -43,7 +43,8 @@ below it.
 > still runs.
 
 The deleted template contained a `<router-outlet />` tag. `app.ts` still imports `RouterOutlet` for
-it, so that import is now unused. Open `src/app/app.ts` and remove `RouterOutlet` in two places:
+it, so that import is now unused. (An *import* borrows a name from another file; lesson 2.4 explains
+them.) Open `src/app/app.ts` and remove `RouterOutlet` in two places:
 
 ```typescript
 // src/app/app.ts
