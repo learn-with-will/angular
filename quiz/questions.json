@@ -4589,5 +4589,243 @@
     ],
     "answer": "a",
     "explanation": "When the containers differ, use `transferArrayItem`; when they are the same, use `moveItemInArray`."
+  },
+  {
+    "id": "ssr-01",
+    "topic": "ssr",
+    "lesson": "rendering-modes",
+    "type": "match-pair",
+    "prompt": "Match each page to the best render mode.",
+    "pairs": [
+      {
+        "left": "The home page, the same for everyone",
+        "right": "`RenderMode.Prerender`"
+      },
+      {
+        "left": "A drink page with live stock levels",
+        "right": "`RenderMode.Server`"
+      },
+      {
+        "left": "The account page, behind a sign-in",
+        "right": "`RenderMode.Client`"
+      }
+    ],
+    "explanation": "Prerender what is the same for everyone, render per request what changes, and keep private pages in the browser."
+  },
+  {
+    "id": "ssr-02",
+    "topic": "ssr",
+    "lesson": "rendering-modes",
+    "type": "single-choice",
+    "prompt": "The built SSR server answers every request with \"Header host ... is not allowed\". What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the domain to `security.allowedHosts` in `angular.json`, or set `NG_ALLOWED_HOSTS`"
+      },
+      {
+        "id": "b",
+        "text": "Switch every route to `RenderMode.Client`"
+      },
+      {
+        "id": "c",
+        "text": "Deploy only the `browser` folder"
+      },
+      {
+        "id": "d",
+        "text": "Add `provideClientHydration()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The server only accepts listed hosts, to protect against server-side request forgery."
+  },
+  {
+    "id": "ssr-03",
+    "topic": "ssr",
+    "lesson": "rendering-modes",
+    "type": "single-choice",
+    "prompt": "Every route is prerendered or client-rendered. What must you deploy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the `browser` folder, to any static host"
+      },
+      {
+        "id": "b",
+        "text": "Only the `server` folder"
+      },
+      {
+        "id": "c",
+        "text": "Both, with Node.js running"
+      },
+      {
+        "id": "d",
+        "text": "The `src` folder"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A Node.js server is needed only when at least one route uses `RenderMode.Server`."
+  },
+  {
+    "id": "ssr-04",
+    "topic": "ssr",
+    "lesson": "hydration",
+    "type": "single-choice",
+    "prompt": "What does hydration do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reuses the server-rendered DOM and attaches event listeners"
+      },
+      {
+        "id": "b",
+        "text": "Deletes the server HTML and renders the page again"
+      },
+      {
+        "id": "c",
+        "text": "Sends the page to the server for rendering"
+      },
+      {
+        "id": "d",
+        "text": "Compresses the HTML"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Without hydration, Angular would build the page again, causing a flicker and wasted work."
+  },
+  {
+    "id": "ssr-05",
+    "topic": "ssr",
+    "lesson": "hydration",
+    "type": "single-choice",
+    "prompt": "The console shows NG0500: expected `<tr>` but found `<tbody>`. What is the cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Invalid HTML: a table without `<tbody>` is repaired by the browser"
+      },
+      {
+        "id": "b",
+        "text": "The table is inside `@defer`"
+      },
+      {
+        "id": "c",
+        "text": "The transfer cache is off"
+      },
+      {
+        "id": "d",
+        "text": "The route is prerendered"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Hydration needs the DOM to match the template. Write valid HTML so the browser does not change it."
+  },
+  {
+    "id": "ssr-06",
+    "topic": "ssr",
+    "lesson": "hydration",
+    "type": "single-choice",
+    "prompt": "Why does a server-rendered page not request `/api/drinks` again in the browser?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The HTTP transfer cache put the response in the HTML"
+      },
+      {
+        "id": "b",
+        "text": "The browser cached it from an earlier visit"
+      },
+      {
+        "id": "c",
+        "text": "`HttpClient` never runs in the browser with SSR"
+      },
+      {
+        "id": "d",
+        "text": "The request was cancelled by `switchMap`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`provideClientHydration()` enables the transfer cache for GET, HEAD and QUERY requests during the first load."
+  },
+  {
+    "id": "ssr-07",
+    "topic": "ssr",
+    "lesson": "hydration",
+    "type": "single-choice",
+    "prompt": "Which request is NOT stored in the transfer cache by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A GET request with an `Authorization` header"
+      },
+      {
+        "id": "b",
+        "text": "A plain GET request for the menu"
+      },
+      {
+        "id": "c",
+        "text": "A HEAD request"
+      },
+      {
+        "id": "d",
+        "text": "A GET request with query parameters"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Requests with `Authorization`, `Proxy-Authorization` or `Cookie` headers may return private data, so they are skipped."
+  },
+  {
+    "id": "ssr-08",
+    "topic": "ssr",
+    "lesson": "browser-only-code",
+    "type": "single-choice",
+    "prompt": "A field initializer reads `localStorage` and the server logs a ReferenceError. Where should that code go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside `afterNextRender(() => ...)` in the constructor"
+      },
+      {
+        "id": "b",
+        "text": "In `ngOnInit`"
+      },
+      {
+        "id": "c",
+        "text": "In an `effect`"
+      },
+      {
+        "id": "d",
+        "text": "In the constructor, before `super()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Constructors, `ngOnInit` and effects also run on the server. `afterNextRender` runs only in the browser."
+  },
+  {
+    "id": "ssr-09",
+    "topic": "ssr",
+    "lesson": "browser-only-code",
+    "type": "single-choice",
+    "prompt": "In a service, how do you avoid touching `localStorage` on the server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check `isPlatformBrowser(inject(PLATFORM_ID))` first"
+      },
+      {
+        "id": "b",
+        "text": "Wrap the call in `untracked`"
+      },
+      {
+        "id": "c",
+        "text": "Mark the service `providedIn: 'root'`"
+      },
+      {
+        "id": "d",
+        "text": "Use `RenderMode.Prerender`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Services have no render to wait for, so they check the platform and return a safe value on the server."
   }
 ]
