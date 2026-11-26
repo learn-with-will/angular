@@ -4827,5 +4827,301 @@
     ],
     "answer": "a",
     "explanation": "Services have no render to wait for, so they check the platform and return a safe value on the server."
+  },
+  {
+    "id": "testing-01",
+    "topic": "testing",
+    "lesson": "testing-strategy",
+    "type": "match-pair",
+    "prompt": "Match each check to the kind of test that fits it best.",
+    "pairs": [
+      {
+        "left": "A pipe formats 4 as $4.00",
+        "right": "Unit test"
+      },
+      {
+        "left": "The cart panel shows each item and the total",
+        "right": "Component test"
+      },
+      {
+        "left": "The menu loads drinks through fake HTTP and adds one to the cart",
+        "right": "Integration test"
+      },
+      {
+        "left": "A customer orders a latte on the running site",
+        "right": "End-to-end test"
+      }
+    ],
+    "explanation": "Write many fast tests at the bottom of the pyramid and few slow ones at the top."
+  },
+  {
+    "id": "testing-02",
+    "topic": "testing",
+    "lesson": "testing-strategy",
+    "type": "single-choice",
+    "prompt": "A test suite reaches 100% line coverage. What does that prove?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every line ran during the tests, not that results were checked"
+      },
+      {
+        "id": "b",
+        "text": "The app has no bugs"
+      },
+      {
+        "id": "c",
+        "text": "Every feature has an end-to-end test"
+      },
+      {
+        "id": "d",
+        "text": "All tests are fast"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Coverage counts executed lines. A test without `expect` still adds coverage."
+  },
+  {
+    "id": "testing-03",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "single-choice",
+    "prompt": "After `fixture.componentRef.setInput('drink', latte)`, the test reads an empty `<h3>`. What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`await fixture.whenStable()` before reading the DOM"
+      },
+      {
+        "id": "b",
+        "text": "`TestBed.inject(DrinkCard)`"
+      },
+      {
+        "id": "c",
+        "text": "A `describe` block"
+      },
+      {
+        "id": "d",
+        "text": "`vi.fn()` around the input"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Angular updates the DOM after the change; the test must wait for it."
+  },
+  {
+    "id": "testing-04",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "single-choice",
+    "prompt": "A freshly generated component test fails with NG0950: Input \"drink\" is required. What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Call `fixture.componentRef.setInput('drink', ...)` before waiting"
+      },
+      {
+        "id": "b",
+        "text": "Make the input optional in production code"
+      },
+      {
+        "id": "c",
+        "text": "Delete the test"
+      },
+      {
+        "id": "d",
+        "text": "Add `provideHttpClientTesting()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Generated tests do not set required inputs; the test must give them a value."
+  },
+  {
+    "id": "testing-05",
+    "topic": "testing",
+    "lesson": "unit-tests",
+    "type": "single-choice",
+    "prompt": "How do you replace `DrinkApi` with a fake in a component test?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`providers: [{ provide: DrinkApi, useValue: { list: vi.fn(() => of([])) } }]`"
+      },
+      {
+        "id": "b",
+        "text": "`imports: [vi.mock(DrinkApi)]`"
+      },
+      {
+        "id": "c",
+        "text": "Delete `DrinkApi` before the test"
+      },
+      {
+        "id": "d",
+        "text": "`TestBed.createComponent(DrinkApi)`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`useValue` gives the component the fake; `vi.fn` records how it was called."
+  },
+  {
+    "id": "testing-06",
+    "topic": "testing",
+    "lesson": "component-harnesses",
+    "type": "single-choice",
+    "prompt": "Why use a component harness instead of `querySelector` in every test?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The markup details live in one class, so tests survive markup changes"
+      },
+      {
+        "id": "b",
+        "text": "Harnesses make tests run in a real browser"
+      },
+      {
+        "id": "c",
+        "text": "Harnesses replace TestBed"
+      },
+      {
+        "id": "d",
+        "text": "Harnesses only work with Angular Material"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Tests call methods such as `getName()`; only the harness knows which element holds the name."
+  },
+  {
+    "id": "testing-07",
+    "topic": "testing",
+    "lesson": "component-harnesses",
+    "type": "single-choice",
+    "prompt": "`expect(card.getName()).toBe('Latte')` fails, comparing a Promise with a string. What is wrong?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Harness methods are async: write `expect(await card.getName())`"
+      },
+      {
+        "id": "b",
+        "text": "`hostSelector` is missing"
+      },
+      {
+        "id": "c",
+        "text": "The harness needs `whenStable()` first"
+      },
+      {
+        "id": "d",
+        "text": "`getName` must be static"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Every harness method returns a Promise and must be awaited."
+  },
+  {
+    "id": "testing-08",
+    "topic": "testing",
+    "lesson": "http-testing",
+    "type": "single-choice",
+    "prompt": "The code requests `/api/drinks?q=lat`, and `http.expectOne('/api/drinks')` reports \"found none\". Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A URL string must match exactly, including query parameters"
+      },
+      {
+        "id": "b",
+        "text": "The request was already flushed"
+      },
+      {
+        "id": "c",
+        "text": "`expectOne` only finds POST requests"
+      },
+      {
+        "id": "d",
+        "text": "`provideHttpClient()` is missing"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Match with a function instead: `expectOne(r => r.url === '/api/drinks' && r.params.get('q') === 'lat')`."
+  },
+  {
+    "id": "testing-09",
+    "topic": "testing",
+    "lesson": "http-testing",
+    "type": "single-choice",
+    "prompt": "How do you make a request fail with status 500 in a test?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`req.flush('boom', { status: 500, statusText: 'Server Error' })`"
+      },
+      {
+        "id": "b",
+        "text": "`req.error(500)`"
+      },
+      {
+        "id": "c",
+        "text": "`http.verify(500)`"
+      },
+      {
+        "id": "d",
+        "text": "`throw new Error('500')` in the test"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`flush` accepts any status; the subscriber's error callback receives it."
+  },
+  {
+    "id": "testing-10",
+    "topic": "testing",
+    "lesson": "e2e-tests",
+    "type": "single-choice",
+    "prompt": "A Cypress test uses `cy.wait(2000)` before checking the menu and fails now and then. What is the better approach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`cy.get('[data-cy=drink-name]').should(...)`, which retries until it passes"
+      },
+      {
+        "id": "b",
+        "text": "`cy.wait(5000)`"
+      },
+      {
+        "id": "c",
+        "text": "Run the test twice"
+      },
+      {
+        "id": "d",
+        "text": "Remove the check"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Assertions retry for up to 4 seconds by default; fixed waits are slow and still flaky."
+  },
+  {
+    "id": "testing-11",
+    "topic": "testing",
+    "lesson": "e2e-tests",
+    "type": "single-choice",
+    "prompt": "Which Cypress command answers `GET /api/drinks` with a file of test data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`cy.intercept('GET', '/api/drinks', { fixture: 'drinks.json' })`"
+      },
+      {
+        "id": "b",
+        "text": "`cy.request('/api/drinks')`"
+      },
+      {
+        "id": "c",
+        "text": "`cy.session('drinks', ...)`"
+      },
+      {
+        "id": "d",
+        "text": "`cy.fixture('/api/drinks')`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`cy.intercept` stubs the response; add `.as('drinks')` and `cy.wait('@drinks')` to wait for it."
   }
 ]
