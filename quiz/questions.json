@@ -3451,5 +3451,327 @@
     ],
     "answer": "a",
     "explanation": "Like `computed`, the resource re-runs its function when a signal it read changes."
+  },
+  {
+    "id": "rxjs-01",
+    "topic": "rxjs",
+    "lesson": "observables",
+    "type": "single-choice",
+    "prompt": "You create an Observable with `new Observable(...)` but never subscribe. When does its producer function run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Never: it runs only when something subscribes"
+      },
+      {
+        "id": "b",
+        "text": "At once, like a Promise body"
+      },
+      {
+        "id": "c",
+        "text": "On the next change detection"
+      },
+      {
+        "id": "d",
+        "text": "When the component is destroyed"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Observables are lazy: the producer runs on each `subscribe`. A Promise body runs as soon as the Promise is created."
+  },
+  {
+    "id": "rxjs-02",
+    "topic": "rxjs",
+    "lesson": "observables",
+    "type": "match-pair",
+    "prompt": "Match each creation function to what it sends.",
+    "pairs": [
+      {
+        "left": "`of(3, 4)`",
+        "right": "3, then 4, then completes"
+      },
+      {
+        "left": "`interval(1000)`",
+        "right": "0, 1, 2… every second, forever"
+      },
+      {
+        "left": "`timer(500)`",
+        "right": "one 0 after half a second"
+      },
+      {
+        "left": "`fromEvent(button, 'click')`",
+        "right": "each click on the button"
+      }
+    ],
+    "explanation": "All four are imported from `rxjs`. `interval` never completes, so it must be stopped."
+  },
+  {
+    "id": "rxjs-03",
+    "topic": "rxjs",
+    "lesson": "operators",
+    "type": "single-choice",
+    "prompt": "Characters arrive in a Subject as the customer types. Which chain lets a value through only after a 300 ms pause, and skips a repeat of the last one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`debounceTime(300), distinctUntilChanged()`"
+      },
+      {
+        "id": "b",
+        "text": "`throttleTime(300), take(1)`"
+      },
+      {
+        "id": "c",
+        "text": "`distinctUntilChanged(), take(300)`"
+      },
+      {
+        "id": "d",
+        "text": "`map(300), filter(Boolean)`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`debounceTime` waits for silence; `distinctUntilChanged` drops a value equal to the previous one that passed."
+  },
+  {
+    "id": "rxjs-04",
+    "topic": "rxjs",
+    "lesson": "operators",
+    "type": "single-choice",
+    "prompt": "The code runs `this.terms.pipe(debounceTime(300));` and later subscribes to `this.terms`. Why is there no debounce?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`pipe` returns a new Observable, and the result was thrown away"
+      },
+      {
+        "id": "b",
+        "text": "`debounceTime` needs `distinctUntilChanged` after it"
+      },
+      {
+        "id": "c",
+        "text": "Subjects cannot be debounced"
+      },
+      {
+        "id": "d",
+        "text": "300 ms is too short"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Operators never change the Observable `pipe` is called on. Subscribe to the Observable that `pipe` returned."
+  },
+  {
+    "id": "rxjs-05",
+    "topic": "rxjs",
+    "lesson": "higher-order-operators",
+    "type": "match-pair",
+    "prompt": "Match each mapping operator to its policy when a new value arrives while a request is still running.",
+    "pairs": [
+      {
+        "left": "`switchMap`",
+        "right": "Cancel the running request"
+      },
+      {
+        "left": "`mergeMap`",
+        "right": "Run both at once"
+      },
+      {
+        "left": "`concatMap`",
+        "right": "Queue the new one until the first finishes"
+      },
+      {
+        "left": "`exhaustMap`",
+        "right": "Ignore the new one"
+      }
+    ],
+    "explanation": "Choose by what should happen on overlap: searches use `switchMap`, submit buttons use `exhaustMap`."
+  },
+  {
+    "id": "rxjs-06",
+    "topic": "rxjs",
+    "lesson": "higher-order-operators",
+    "type": "single-choice",
+    "prompt": "A double-click on Order places two orders. Which operator, between the clicks and the request, fixes it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`exhaustMap`"
+      },
+      {
+        "id": "b",
+        "text": "`mergeMap`"
+      },
+      {
+        "id": "c",
+        "text": "`concatMap`"
+      },
+      {
+        "id": "d",
+        "text": "`map`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`exhaustMap` ignores new clicks while the order request is running. `concatMap` would still send the second order, just later."
+  },
+  {
+    "id": "rxjs-07",
+    "topic": "rxjs",
+    "lesson": "combining-observables",
+    "type": "single-choice",
+    "prompt": "`forkJoin([this.api.menu(), this.clicks$])`, where `clicks$` is a Subject, never sends anything. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`forkJoin` waits for every input to complete, and the Subject never does"
+      },
+      {
+        "id": "b",
+        "text": "`forkJoin` accepts only two HTTP requests"
+      },
+      {
+        "id": "c",
+        "text": "The menu request was cancelled"
+      },
+      {
+        "id": "d",
+        "text": "`forkJoin` needs `shareReplay`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`forkJoin` sends the last value of each input once all of them have completed. Use `combineLatest`, or end the Subject with `take(1)`."
+  },
+  {
+    "id": "rxjs-08",
+    "topic": "rxjs",
+    "lesson": "combining-observables",
+    "type": "single-choice",
+    "prompt": "The header and the menu page both subscribe to `menu$ = http.get(...)`. How many requests reach the server, and how do you make it one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two; add `shareReplay(1)`"
+      },
+      {
+        "id": "b",
+        "text": "One; Angular caches GET requests"
+      },
+      {
+        "id": "c",
+        "text": "Two; add `distinctUntilChanged()`"
+      },
+      {
+        "id": "d",
+        "text": "None until the page reloads"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Each subscription runs the producer again. `shareReplay(1)` lets later subscribers share the first run and replays its value."
+  },
+  {
+    "id": "rxjs-09",
+    "topic": "rxjs",
+    "lesson": "subscriptions-and-errors",
+    "type": "single-choice",
+    "prompt": "One failed search stops the search box for good. The chain is `terms.pipe(switchMap(q => api.search(q)), catchError(() => of([])))`. What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move `catchError` inside, onto `api.search(q)`"
+      },
+      {
+        "id": "b",
+        "text": "Replace `switchMap` with `mergeMap`"
+      },
+      {
+        "id": "c",
+        "text": "Add a second `catchError` at the end"
+      },
+      {
+        "id": "d",
+        "text": "Subscribe again in the error callback"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An error ends the stream it reaches. Caught on the inner request, it replaces only that request, and the outer stream keeps running."
+  },
+  {
+    "id": "rxjs-10",
+    "topic": "rxjs",
+    "lesson": "subscriptions-and-errors",
+    "type": "single-choice",
+    "prompt": "Calling `takeUntilDestroyed()` in `ngOnInit` throws NG0203. What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inject `DestroyRef` in a field and pass it: `takeUntilDestroyed(this.destroyRef)`"
+      },
+      {
+        "id": "b",
+        "text": "Call `unsubscribe()` in the constructor"
+      },
+      {
+        "id": "c",
+        "text": "Import `takeUntilDestroyed` from `rxjs`"
+      },
+      {
+        "id": "d",
+        "text": "Add `OnPush` to the component"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Without an argument it needs an injection context, such as the constructor. With a `DestroyRef` it works anywhere."
+  },
+  {
+    "id": "rxjs-11",
+    "topic": "rxjs",
+    "lesson": "rxjs-interop",
+    "type": "single-choice",
+    "prompt": "`results = toSignal(this.api.search('lat'))` has the type `Drink[] | undefined`. What removes `undefined`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pass `{ initialValue: [] }`"
+      },
+      {
+        "id": "b",
+        "text": "Pass `{ requireSync: true }`"
+      },
+      {
+        "id": "c",
+        "text": "Wrap it in `computed`"
+      },
+      {
+        "id": "d",
+        "text": "Add `shareReplay(1)`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Before the first value, the signal needs something to hold. `requireSync` would throw NG0601, because an HTTP request does not answer at once."
+  },
+  {
+    "id": "rxjs-12",
+    "topic": "rxjs",
+    "lesson": "rxjs-interop",
+    "type": "single-choice",
+    "prompt": "A click handler sets a signal to 1, then 2, then 3. What does `toObservable` of that signal send for this click?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only 3"
+      },
+      {
+        "id": "b",
+        "text": "1, 2 and 3"
+      },
+      {
+        "id": "c",
+        "text": "Only 1"
+      },
+      {
+        "id": "d",
+        "text": "Nothing until the next click"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`toObservable` sends the settled value from an effect, so quick successive sets are combined. Use a Subject when every event matters."
   }
 ]
