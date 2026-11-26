@@ -5442,5 +5442,231 @@
     ],
     "answer": "a",
     "explanation": "`ng add` installs the package and then runs its setup; `--dry-run` previews the changes."
+  },
+  {
+    "id": "tsadv-01",
+    "topic": "typescript-advanced",
+    "lesson": "unions-and-narrowing",
+    "type": "single-choice",
+    "prompt": "`type Size = 'S' | 'M' | 'L'`. What happens with `const s: Size = 'XL'`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A compile error: '\"XL\"' is not assignable to type 'Size'"
+      },
+      {
+        "id": "b",
+        "text": "It compiles; unions are only hints"
+      },
+      {
+        "id": "c",
+        "text": "A runtime error when the line runs"
+      },
+      {
+        "id": "d",
+        "text": "`s` becomes `undefined`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A union of literals lists exactly the allowed values, checked at compile time."
+  },
+  {
+    "id": "tsadv-02",
+    "topic": "typescript-advanced",
+    "lesson": "unions-and-narrowing",
+    "type": "single-choice",
+    "prompt": "In `OrderState = { status: 'loading' } | { status: 'ready'; drinks: Drink[] }`, how can you read `drinks` safely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check `state.status === 'ready'` first"
+      },
+      {
+        "id": "b",
+        "text": "Write `state.drinks!`"
+      },
+      {
+        "id": "c",
+        "text": "Cast with `as any`"
+      },
+      {
+        "id": "d",
+        "text": "It is always available"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The discriminant `status` narrows the union; only the `ready` member has `drinks`."
+  },
+  {
+    "id": "tsadv-03",
+    "topic": "typescript-advanced",
+    "lesson": "unions-and-narrowing",
+    "type": "single-choice",
+    "prompt": "Why add `default: { const unhandled: never = state; ... }` to a switch over a union?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So a new, unhandled state becomes a compile error"
+      },
+      {
+        "id": "b",
+        "text": "To make the switch faster"
+      },
+      {
+        "id": "c",
+        "text": "To catch runtime exceptions"
+      },
+      {
+        "id": "d",
+        "text": "Angular requires it in templates"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Only when every case is handled is nothing left for `never`; otherwise the error names the missing case."
+  },
+  {
+    "id": "tsadv-04",
+    "topic": "typescript-advanced",
+    "lesson": "unions-and-narrowing",
+    "type": "single-choice",
+    "prompt": "`JSON.parse` returns data you do not trust. Which type forces you to check it before use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`unknown`"
+      },
+      {
+        "id": "b",
+        "text": "`any`"
+      },
+      {
+        "id": "c",
+        "text": "`never`"
+      },
+      {
+        "id": "d",
+        "text": "`object`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`unknown` accepts anything but cannot be used until narrowed; `any` turns checks off."
+  },
+  {
+    "id": "tsadv-05",
+    "topic": "typescript-advanced",
+    "lesson": "unions-and-narrowing",
+    "type": "fill-blank",
+    "prompt": "Complete the type guard's return type so `true` means the value is a Drink: `function isDrink(value: unknown): value ___ Drink`",
+    "answer": [
+      "is"
+    ],
+    "explanation": "A return type of `value is Drink` tells TypeScript what a `true` result means."
+  },
+  {
+    "id": "tsadv-06",
+    "topic": "typescript-advanced",
+    "lesson": "utility-types",
+    "type": "match-pair",
+    "prompt": "Match each derived type to what it describes.",
+    "pairs": [
+      {
+        "left": "`Omit<Drink, 'id'>`",
+        "right": "A drink before the server gives it an id"
+      },
+      {
+        "left": "`Partial<Drink>`",
+        "right": "An update that may change any field"
+      },
+      {
+        "left": "`Pick<Drink, 'id' | 'name'>`",
+        "right": "A row in a short list"
+      },
+      {
+        "left": "`Readonly<Drink>`",
+        "right": "A drink whose fields cannot be reassigned"
+      }
+    ],
+    "explanation": "Utility types derive new types from `Drink`, so they follow its changes."
+  },
+  {
+    "id": "tsadv-07",
+    "topic": "typescript-advanced",
+    "lesson": "utility-types",
+    "type": "single-choice",
+    "prompt": "`const paths: Record<string, string> = { home: '/' }` lets `paths.mnu` compile. What keeps the known keys while still checking the values?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`const paths = { home: '/' } satisfies Record<string, string>`"
+      },
+      {
+        "id": "b",
+        "text": "`as Record<string, string>`"
+      },
+      {
+        "id": "c",
+        "text": "`Partial<Record<string, string>>`"
+      },
+      {
+        "id": "d",
+        "text": "Remove all types"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`satisfies` checks the value against the type but keeps the object's own, more precise type."
+  },
+  {
+    "id": "tsadv-08",
+    "topic": "typescript-advanced",
+    "lesson": "utility-types",
+    "type": "single-choice",
+    "prompt": "`const SIZES = ['S', 'M', 'L'] as const;` What is `(typeof SIZES)[number]`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`'S' | 'M' | 'L'`"
+      },
+      {
+        "id": "b",
+        "text": "`string`"
+      },
+      {
+        "id": "c",
+        "text": "`number`"
+      },
+      {
+        "id": "d",
+        "text": "`readonly string[]`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`as const` keeps the literal values, so indexing by `number` yields their union."
+  },
+  {
+    "id": "tsadv-09",
+    "topic": "typescript-advanced",
+    "lesson": "utility-types",
+    "type": "single-choice",
+    "prompt": "Where should you write an explicit type annotation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On a signal that starts as `null` but will hold a drink"
+      },
+      {
+        "id": "b",
+        "text": "On every local variable"
+      },
+      {
+        "id": "c",
+        "text": "On every `computed`"
+      },
+      {
+        "id": "d",
+        "text": "Never; inference is always enough"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`signal(null)` would have the type `null` only. Annotate boundaries and empty starts; infer the rest."
   }
 ]
