@@ -4374,5 +4374,220 @@
     ],
     "answer": "a",
     "explanation": "A Web Worker runs the calculation on another thread and sends the result back with `postMessage`."
+  },
+  {
+    "id": "cdk-01",
+    "topic": "cdk",
+    "lesson": "virtual-scrolling",
+    "type": "single-choice",
+    "prompt": "A virtual scroll viewport shows 10,000 orders. Roughly how many row elements are in the page?",
+    "options": [
+      {
+        "id": "a",
+        "text": "About as many as fit on screen, plus a few"
+      },
+      {
+        "id": "b",
+        "text": "10,000"
+      },
+      {
+        "id": "c",
+        "text": "5,000: half are created ahead"
+      },
+      {
+        "id": "d",
+        "text": "One"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Only visible rows, with a small buffer, are rendered; they are reused while scrolling."
+  },
+  {
+    "id": "cdk-02",
+    "topic": "cdk",
+    "lesson": "virtual-scrolling",
+    "type": "single-choice",
+    "prompt": "A `cdk-virtual-scroll-viewport` appears about one pixel high. What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A height in CSS for the viewport"
+      },
+      {
+        "id": "b",
+        "text": "The `trackBy` function"
+      },
+      {
+        "id": "c",
+        "text": "A `@for` block inside it"
+      },
+      {
+        "id": "d",
+        "text": "`ScrollingModule` in `app.config.ts`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The viewport has `contain: strict`, so it does not grow with its content. Give it a height."
+  },
+  {
+    "id": "cdk-03",
+    "topic": "cdk",
+    "lesson": "virtual-scrolling",
+    "type": "single-choice",
+    "prompt": "Rows overlap and leave gaps while scrolling. `itemSize=\"40\"`, but each row is 48 px with padding. What is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make the row height and `itemSize` match"
+      },
+      {
+        "id": "b",
+        "text": "Use `@for` inside the viewport"
+      },
+      {
+        "id": "c",
+        "text": "Remove `trackBy`"
+      },
+      {
+        "id": "d",
+        "text": "Call `markForCheck()` on scroll"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The viewport computes positions from `itemSize`, so every row must really be that tall."
+  },
+  {
+    "id": "cdk-04",
+    "topic": "cdk",
+    "lesson": "virtual-scrolling",
+    "type": "single-choice",
+    "prompt": "Which list is the best fit for virtual scrolling?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8,000 log lines of the same height"
+      },
+      {
+        "id": "b",
+        "text": "A menu of 25 drinks"
+      },
+      {
+        "id": "c",
+        "text": "Comments of very different lengths"
+      },
+      {
+        "id": "d",
+        "text": "A list users search with the browser's Find"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Virtual scrolling needs many same-height rows. Rows that are not rendered cannot be found with Find."
+  },
+  {
+    "id": "cdk-05",
+    "topic": "cdk",
+    "lesson": "drag-and-drop",
+    "type": "match-pair",
+    "prompt": "Match each piece to its job.",
+    "pairs": [
+      {
+        "left": "`cdkDropList`",
+        "right": "Marks a container that accepts drops"
+      },
+      {
+        "left": "`cdkDrag`",
+        "right": "Makes an element draggable"
+      },
+      {
+        "left": "`cdkDropListConnectedTo`",
+        "right": "Lets items move to another list"
+      },
+      {
+        "left": "`cdkDropListDropped`",
+        "right": "Fires when an item is dropped"
+      }
+    ],
+    "explanation": "The directives handle the dragging; your code updates the data in the drop handler."
+  },
+  {
+    "id": "cdk-06",
+    "topic": "cdk",
+    "lesson": "drag-and-drop",
+    "type": "single-choice",
+    "prompt": "After a drop, the item jumps back to where it was. What is the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The drop handler does not update the list data"
+      },
+      {
+        "id": "b",
+        "text": "The item is missing `cdkDragPreview`"
+      },
+      {
+        "id": "c",
+        "text": "The list uses `@for`"
+      },
+      {
+        "id": "d",
+        "text": "The page is zoneless"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The CDK moves the element only while dragging. The list keeps the new order only when your data changes."
+  },
+  {
+    "id": "cdk-07",
+    "topic": "cdk",
+    "lesson": "drag-and-drop",
+    "type": "single-choice",
+    "prompt": "`moveItemInArray(this.queue(), a, b)` runs, but the screen does not change. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It moved the item inside the signal's own array, so the signal's value is the same array"
+      },
+      {
+        "id": "b",
+        "text": "`moveItemInArray` returns a new array that was ignored"
+      },
+      {
+        "id": "c",
+        "text": "The indexes are swapped"
+      },
+      {
+        "id": "d",
+        "text": "Signals cannot hold arrays"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`moveItemInArray` changes the array in place. Copy the list, move the item in the copy, then `set` it."
+  },
+  {
+    "id": "cdk-08",
+    "topic": "cdk",
+    "lesson": "drag-and-drop",
+    "type": "single-choice",
+    "prompt": "In a drop handler, how do you know the item came from another list?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`event.previousContainer !== event.container`"
+      },
+      {
+        "id": "b",
+        "text": "`event.previousIndex !== event.currentIndex`"
+      },
+      {
+        "id": "c",
+        "text": "`event.item.moved === true`"
+      },
+      {
+        "id": "d",
+        "text": "`event.container.data.length` grew"
+      }
+    ],
+    "answer": "a",
+    "explanation": "When the containers differ, use `transferArrayItem`; when they are the same, use `moveItemInArray`."
   }
 ]
