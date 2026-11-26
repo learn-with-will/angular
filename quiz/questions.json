@@ -4079,5 +4079,300 @@
     ],
     "answer": "a",
     "explanation": "NgRx freezes state in development so mutations fail loudly. Reducers must return new objects."
+  },
+  {
+    "id": "cd-01",
+    "topic": "change-detection",
+    "lesson": "change-detection",
+    "type": "multiple-choice",
+    "prompt": "Which of these make Angular check an OnPush component? Choose all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A signal read in its template changes"
+      },
+      {
+        "id": "b",
+        "text": "An input receives a new object"
+      },
+      {
+        "id": "c",
+        "text": "A click handler in its template runs"
+      },
+      {
+        "id": "d",
+        "text": "A property of an input object is changed in place"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "OnPush compares inputs by reference, so changing a property in place gives no reason to check."
+  },
+  {
+    "id": "cd-02",
+    "topic": "change-detection",
+    "lesson": "change-detection",
+    "type": "single-choice",
+    "prompt": "The parent runs `this.drink().name = 'Mocha'`. The child, which receives `[drink]=\"drink()\"`, still shows Latte. What is the right fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`this.drink.set({ ...this.drink(), name: 'Mocha' })`"
+      },
+      {
+        "id": "b",
+        "text": "Switch the child to `ChangeDetectionStrategy.Eager`"
+      },
+      {
+        "id": "c",
+        "text": "Call `detectChanges()` in the child's constructor"
+      },
+      {
+        "id": "d",
+        "text": "Add Zone.js to the app"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A new object has a new reference, so the OnPush child is checked. Eager would hide the bug and cost more checks."
+  },
+  {
+    "id": "cd-03",
+    "topic": "change-detection",
+    "lesson": "change-detection",
+    "type": "match-pair",
+    "prompt": "Match each call to what it does.",
+    "pairs": [
+      {
+        "left": "`markForCheck()`",
+        "right": "Schedules a check of this component and its ancestors"
+      },
+      {
+        "left": "`detectChanges()`",
+        "right": "Checks this component and its children right now"
+      },
+      {
+        "left": "`signal.set()`",
+        "right": "Notifies Angular that templates reading it must update"
+      }
+    ],
+    "explanation": "Prefer signals; `markForCheck` is for plain fields; `detectChanges` is for the rare case where the DOM must update immediately."
+  },
+  {
+    "id": "cd-04",
+    "topic": "change-detection",
+    "lesson": "zoneless",
+    "type": "single-choice",
+    "prompt": "In a zoneless app, `setTimeout(() => this.status = 'ready', 1000)` never shows on the page. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Changing a plain field does not schedule change detection"
+      },
+      {
+        "id": "b",
+        "text": "`setTimeout` does not work without Zone.js"
+      },
+      {
+        "id": "c",
+        "text": "The field must be public"
+      },
+      {
+        "id": "d",
+        "text": "Zoneless apps check only once at startup"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Without Zone.js nothing notices the timer. Store `status` in a signal, or call `markForCheck()`."
+  },
+  {
+    "id": "cd-05",
+    "topic": "change-detection",
+    "lesson": "zoneless",
+    "type": "single-choice",
+    "prompt": "How can you tell that a project is zoneless?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`zone.js` is not in `package.json` or the build's polyfills"
+      },
+      {
+        "id": "b",
+        "text": "Every component has `changeDetection: OnPush`"
+      },
+      {
+        "id": "c",
+        "text": "`main.ts` calls `NgZone.run()`"
+      },
+      {
+        "id": "d",
+        "text": "The app has no services"
+      }
+    ],
+    "answer": "a",
+    "explanation": "New projects do not install Zone.js at all; older projects list it in `package.json` and in `polyfills`."
+  },
+  {
+    "id": "cd-06",
+    "topic": "change-detection",
+    "lesson": "deferrable-views",
+    "type": "single-choice",
+    "prompt": "Which trigger loads a deferred chart when the user clicks its placeholder?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`@defer (on interaction)`"
+      },
+      {
+        "id": "b",
+        "text": "`@defer (on idle)`"
+      },
+      {
+        "id": "c",
+        "text": "`@defer (on immediate)`"
+      },
+      {
+        "id": "d",
+        "text": "`@defer (prefetch on hover)`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`on interaction` fires when the user clicks or types in the placeholder. `on idle` is the default."
+  },
+  {
+    "id": "cd-07",
+    "topic": "change-detection",
+    "lesson": "deferrable-views",
+    "type": "single-choice",
+    "prompt": "After adding `@defer`, `ng build` still shows no lazy chunk for the chart. What is a likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The chart is also used outside the `@defer` block in the same template"
+      },
+      {
+        "id": "b",
+        "text": "The `@placeholder` block is missing"
+      },
+      {
+        "id": "c",
+        "text": "The chart is in the component's `imports`"
+      },
+      {
+        "id": "d",
+        "text": "The trigger is `on viewport`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A component is split out only when it is used only inside `@defer`. It must still be listed in `imports`."
+  },
+  {
+    "id": "cd-08",
+    "topic": "change-detection",
+    "lesson": "deferrable-views",
+    "type": "match-pair",
+    "prompt": "Match each block to when it is shown.",
+    "pairs": [
+      {
+        "left": "`@placeholder`",
+        "right": "Before loading starts"
+      },
+      {
+        "left": "`@loading`",
+        "right": "While the code downloads"
+      },
+      {
+        "left": "`@error`",
+        "right": "If loading failed"
+      },
+      {
+        "left": "`@defer`",
+        "right": "Once the content has loaded"
+      }
+    ],
+    "explanation": "Only the `@defer` block itself is required."
+  },
+  {
+    "id": "cd-09",
+    "topic": "change-detection",
+    "lesson": "rendering-performance",
+    "type": "single-choice",
+    "prompt": "`<img ngSrc=\"/hero.jpg\" alt=\"Hero\" />` fails with NG02954. What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`width` and `height`, or the `fill` attribute"
+      },
+      {
+        "id": "b",
+        "text": "The `priority` attribute"
+      },
+      {
+        "id": "c",
+        "text": "A `src` attribute as well"
+      },
+      {
+        "id": "d",
+        "text": "`loading=\"lazy\"`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "NgOptimizedImage requires a size so the browser can reserve space and the page does not jump."
+  },
+  {
+    "id": "cd-10",
+    "topic": "change-detection",
+    "lesson": "rendering-performance",
+    "type": "single-choice",
+    "prompt": "A template shows `{{ total() }}`, where `total()` is a method that sums the cart. What makes it run only when the cart changes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make `total` a `computed` signal"
+      },
+      {
+        "id": "b",
+        "text": "Mark the method `async`"
+      },
+      {
+        "id": "c",
+        "text": "Call it from `ngOnInit` once"
+      },
+      {
+        "id": "d",
+        "text": "Wrap it in `untracked`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A method in a template runs on every check. `computed` caches its result until a signal it reads changes."
+  },
+  {
+    "id": "cd-11",
+    "topic": "change-detection",
+    "lesson": "rendering-performance",
+    "type": "single-choice",
+    "prompt": "Sorting 50,000 orders freezes the page for a second. Which tool keeps it responsive?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Web Worker"
+      },
+      {
+        "id": "b",
+        "text": "A pure pipe"
+      },
+      {
+        "id": "c",
+        "text": "`@defer (on idle)`"
+      },
+      {
+        "id": "d",
+        "text": "`markForCheck()`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A Web Worker runs the calculation on another thread and sends the result back with `postMessage`."
   }
 ]
