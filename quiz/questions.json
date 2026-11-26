@@ -5123,5 +5123,324 @@
     ],
     "answer": "a",
     "explanation": "`cy.intercept` stubs the response; add `.as('drinks')` and `cy.wait('@drinks')` to wait for it."
+  },
+  {
+    "id": "arch-01",
+    "topic": "architecture",
+    "lesson": "feature-folders",
+    "type": "single-choice",
+    "prompt": "Adding a seasonal-drinks feature means editing files in `components/`, `services/` and `models/`. What structure avoids that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One folder per feature, holding its pages, services and routes"
+      },
+      {
+        "id": "b",
+        "text": "More type folders, such as `pipes/` and `guards/`"
+      },
+      {
+        "id": "c",
+        "text": "Everything in `shared/`"
+      },
+      {
+        "id": "d",
+        "text": "One file per feature"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Files that change together live together; a feature folder can also be lazy-loaded as a unit."
+  },
+  {
+    "id": "arch-02",
+    "topic": "architecture",
+    "lesson": "feature-folders",
+    "type": "match-pair",
+    "prompt": "Match each piece of code to its folder.",
+    "pairs": [
+      {
+        "left": "The order form page",
+        "right": "`ordering/`"
+      },
+      {
+        "left": "A price pipe used by several features",
+        "right": "`shared/`"
+      },
+      {
+        "left": "The app-wide error handler",
+        "right": "`core/`"
+      }
+    ],
+    "explanation": "Features hold their own code; feature-free UI goes to `shared`; app-wide services created once go to `core`."
+  },
+  {
+    "id": "arch-03",
+    "topic": "architecture",
+    "lesson": "layers",
+    "type": "single-choice",
+    "prompt": "The ordering feature needs the `DrinkCard` that lives in `menu/`. What is the right fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move `DrinkCard` to `shared/` and import it from there in both features"
+      },
+      {
+        "id": "b",
+        "text": "Import it from `menu/` directly"
+      },
+      {
+        "id": "c",
+        "text": "Copy it into `ordering/`"
+      },
+      {
+        "id": "d",
+        "text": "Move the whole ordering feature into `menu/`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Features must not import each other. Code two features need moves down a layer."
+  },
+  {
+    "id": "arch-04",
+    "topic": "architecture",
+    "lesson": "layers",
+    "type": "single-choice",
+    "prompt": "How do you make sure nobody adds a feature-to-feature import by accident?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A lint rule, such as eslint-plugin-boundaries, that fails on forbidden imports"
+      },
+      {
+        "id": "b",
+        "text": "A note in the README"
+      },
+      {
+        "id": "c",
+        "text": "Making every service `@Service()`"
+      },
+      {
+        "id": "d",
+        "text": "Moving everything to `shared/`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Rules that only reviews remember get broken; a linter checks every import in the editor and in CI."
+  },
+  {
+    "id": "arch-05",
+    "topic": "architecture",
+    "lesson": "route-providers",
+    "type": "single-choice",
+    "prompt": "`StaffStore` is in the `providers` of the `staff` route. The user leaves the staff area and comes back. With the default router setup, what do they get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The same instance, with its old state"
+      },
+      {
+        "id": "b",
+        "text": "A new instance, starting fresh"
+      },
+      {
+        "id": "c",
+        "text": "An NG0201 error"
+      },
+      {
+        "id": "d",
+        "text": "One instance per page"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Route injectors are kept after navigating away unless `withAutoCleanupInjectors()` is added to `provideRouter`."
+  },
+  {
+    "id": "arch-06",
+    "topic": "architecture",
+    "lesson": "route-providers",
+    "type": "single-choice",
+    "prompt": "Both staff pages should share one `StaffStore`, but nothing outside the staff area should have it. Where do you provide it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the `providers` of the staff parent route"
+      },
+      {
+        "id": "b",
+        "text": "With `@Service()` in root"
+      },
+      {
+        "id": "c",
+        "text": "In each page component's `providers`"
+      },
+      {
+        "id": "d",
+        "text": "In `app.config.ts`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A route's providers create one instance for that route and its children. Component providers would give each page its own."
+  },
+  {
+    "id": "arch-07",
+    "topic": "architecture",
+    "lesson": "micro-frontends",
+    "type": "single-choice",
+    "prompt": "A team of five builds one café app. Should they split it into micro frontends?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No: a modular monolith gives the code isolation without the runtime costs"
+      },
+      {
+        "id": "b",
+        "text": "Yes: micro frontends always scale better"
+      },
+      {
+        "id": "c",
+        "text": "Yes: each developer should own one part"
+      },
+      {
+        "id": "d",
+        "text": "Only if they use Angular Elements"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Micro frontends pay off when several teams must release independently."
+  },
+  {
+    "id": "arch-08",
+    "topic": "architecture",
+    "lesson": "micro-frontends",
+    "type": "single-choice",
+    "prompt": "Why deploy each release of a part to a versioned URL such as `/loyalty/2.3.0/main.js`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Old files stay available for rollback, and caches never mix versions"
+      },
+      {
+        "id": "b",
+        "text": "Browsers only load files with version numbers"
+      },
+      {
+        "id": "c",
+        "text": "It makes the bundle smaller"
+      },
+      {
+        "id": "d",
+        "text": "Angular requires it"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Overwriting one URL makes rollbacks impossible and lets caches serve stale copies."
+  },
+  {
+    "id": "arch-09",
+    "topic": "architecture",
+    "lesson": "angular-elements",
+    "type": "single-choice",
+    "prompt": "A custom element wraps a component with `maxStars = input(5)`. Which HTML sets it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`<cafe-rating max-stars=\"3\">`"
+      },
+      {
+        "id": "b",
+        "text": "`<cafe-rating maxstars=\"3\">`"
+      },
+      {
+        "id": "c",
+        "text": "`<cafe-rating [maxStars]=\"3\">`"
+      },
+      {
+        "id": "d",
+        "text": "`<cafe-rating input-maxStars=\"3\">`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Inputs become dashed attributes and camelCase properties."
+  },
+  {
+    "id": "arch-10",
+    "topic": "architecture",
+    "lesson": "angular-elements",
+    "type": "single-choice",
+    "prompt": "How does a plain web page receive the value of the element's `rated` output?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`el.addEventListener('rated', (e) => e.detail)`"
+      },
+      {
+        "id": "b",
+        "text": "`el.rated.subscribe(...)`"
+      },
+      {
+        "id": "c",
+        "text": "`el.getAttribute('rated')`"
+      },
+      {
+        "id": "d",
+        "text": "It cannot; outputs only work inside Angular"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Outputs become DOM events; the emitted value is in `event.detail`."
+  },
+  {
+    "id": "arch-11",
+    "topic": "architecture",
+    "lesson": "cli-maintenance",
+    "type": "single-choice",
+    "prompt": "Why use `ng update @angular/core @angular/cli` instead of `npm install @angular/core@latest`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`ng update` also runs migrations that rewrite your code for the new version"
+      },
+      {
+        "id": "b",
+        "text": "npm cannot install Angular"
+      },
+      {
+        "id": "c",
+        "text": "`ng update` downloads faster"
+      },
+      {
+        "id": "d",
+        "text": "There is no difference"
+      }
+    ],
+    "answer": "a",
+    "explanation": "npm only changes package versions; migrations update code that uses renamed or removed APIs."
+  },
+  {
+    "id": "arch-12",
+    "topic": "architecture",
+    "lesson": "cli-maintenance",
+    "type": "single-choice",
+    "prompt": "What does `ng add @angular/material` do that `npm install @angular/material` does not?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Runs the library's setup schematic to configure the project"
+      },
+      {
+        "id": "b",
+        "text": "Installs a different package"
+      },
+      {
+        "id": "c",
+        "text": "Updates Angular to the latest version"
+      },
+      {
+        "id": "d",
+        "text": "Nothing"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`ng add` installs the package and then runs its setup; `--dry-run` previews the changes."
   }
 ]

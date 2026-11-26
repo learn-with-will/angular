@@ -81,7 +81,7 @@ The same store class can be one for the whole app or one per component. Only the
 | Provided in | Instances | Destroyed when |
 |---|---|---|
 | root (`@Service()`, or `providedIn: 'root'`) | one for the app | never |
-| a route's `providers` (lesson 21.3) | one while the route is active | the route is left |
+| a route's `providers` (lesson 21.3) | one for the route and its child pages | never by default; on leaving, with `withAutoCleanupInjectors()` |
 | a component's `providers` | one per component instance | the component is removed |
 
 ```typescript
