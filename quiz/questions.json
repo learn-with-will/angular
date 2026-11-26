@@ -3773,5 +3773,311 @@
     ],
     "answer": "a",
     "explanation": "`toObservable` sends the settled value from an effect, so quick successive sets are combined. Use a Subject when every event matters."
+  },
+  {
+    "id": "state-01",
+    "topic": "state-management",
+    "lesson": "application-state",
+    "type": "match-pair",
+    "prompt": "Match each piece of state to where it usually lives.",
+    "pairs": [
+      {
+        "left": "The size menu is open",
+        "right": "A signal in the component"
+      },
+      {
+        "left": "The cart",
+        "right": "A state service or store"
+      },
+      {
+        "left": "The search term, kept after a refresh",
+        "right": "The URL"
+      },
+      {
+        "left": "The menu from the server",
+        "right": "A service that loads it"
+      }
+    ],
+    "explanation": "Who reads the state, and where it comes from, decide its home. Keep it as low as possible."
+  },
+  {
+    "id": "state-02",
+    "topic": "state-management",
+    "lesson": "application-state",
+    "type": "single-choice",
+    "prompt": "Typing in one filter widget changes the text in another widget on the same page. What is the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The filter store is provided in root, so both widgets share it"
+      },
+      {
+        "id": "b",
+        "text": "The store is in each widget's `providers`"
+      },
+      {
+        "id": "c",
+        "text": "The widgets use OnPush"
+      },
+      {
+        "id": "d",
+        "text": "The filter is a `computed` signal"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A root store has one instance for the app. Put the store in the component's `providers` to give each widget its own."
+  },
+  {
+    "id": "state-03",
+    "topic": "state-management",
+    "lesson": "facade-pattern",
+    "type": "single-choice",
+    "prompt": "Which facade member is a leak?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`readonly orders = signal<Order[]>([])`, public and writable"
+      },
+      {
+        "id": "b",
+        "text": "`readonly orders = computed(() => this.state().orders)`"
+      },
+      {
+        "id": "c",
+        "text": "`cancel(id: number): void`"
+      },
+      {
+        "id": "d",
+        "text": "`private readonly api = inject(OrdersApi)`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A public writable signal lets any component call `set`, so the facade no longer controls its state."
+  },
+  {
+    "id": "state-04",
+    "topic": "state-management",
+    "lesson": "facade-pattern",
+    "type": "single-choice",
+    "prompt": "An optimistic cancel removes the order at once and sends the request. What happens if the request fails?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The facade puts the saved previous list back and shows an error"
+      },
+      {
+        "id": "b",
+        "text": "Angular undoes the change automatically"
+      },
+      {
+        "id": "c",
+        "text": "Nothing: the order stays removed"
+      },
+      {
+        "id": "d",
+        "text": "The page reloads"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The facade keeps the old list before changing it, and restores it in the error callback."
+  },
+  {
+    "id": "state-05",
+    "topic": "state-management",
+    "lesson": "advanced-signals",
+    "type": "single-choice",
+    "prompt": "The customer picks a size, and the size must reset to the new drink's default when the drink changes. Which tool fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`linkedSignal(() => this.drink().defaultSize)`"
+      },
+      {
+        "id": "b",
+        "text": "`computed(() => this.drink().defaultSize)`"
+      },
+      {
+        "id": "c",
+        "text": "`signal(this.drink().defaultSize)`"
+      },
+      {
+        "id": "d",
+        "text": "`untracked(() => this.drink().defaultSize)`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`computed` cannot be set, and a plain `signal` does not reset. `linkedSignal` is writable and recomputes when its source changes."
+  },
+  {
+    "id": "state-06",
+    "topic": "state-management",
+    "lesson": "advanced-signals",
+    "type": "single-choice",
+    "prompt": "Inside an effect, `const name = untracked(() => this.session.name())`. What happens when only `name` changes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The effect does not run again"
+      },
+      {
+        "id": "b",
+        "text": "The effect runs again with the new name"
+      },
+      {
+        "id": "c",
+        "text": "Reading `name` throws an error"
+      },
+      {
+        "id": "d",
+        "text": "`name` keeps its first value forever"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`untracked` reads the current value without making it a dependency. The next run, caused by a tracked signal, reads the newest name."
+  },
+  {
+    "id": "state-07",
+    "topic": "state-management",
+    "lesson": "ngrx-signal-store",
+    "type": "single-choice",
+    "prompt": "In a SignalStore, how do you change the `query` state from a method?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`patchState(store, { query })`"
+      },
+      {
+        "id": "b",
+        "text": "`store.query.set(query)`"
+      },
+      {
+        "id": "c",
+        "text": "`store.dispatch({ query })`"
+      },
+      {
+        "id": "d",
+        "text": "`store.state.query = query`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "State properties are read-only signals. Methods in `withMethods` change them with `patchState`."
+  },
+  {
+    "id": "state-08",
+    "topic": "state-management",
+    "lesson": "ngrx-signal-store",
+    "type": "single-choice",
+    "prompt": "An `rxMethod` loads drinks. After one failed request, later calls still work. What makes that possible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`tapResponse` inside `switchMap` handles the error on the inner request"
+      },
+      {
+        "id": "b",
+        "text": "`rxMethod` retries every request three times"
+      },
+      {
+        "id": "c",
+        "text": "`patchState` ignores errors"
+      },
+      {
+        "id": "d",
+        "text": "SignalStore restarts on every call"
+      }
+    ],
+    "answer": "a",
+    "explanation": "`tapResponse` handles success and error on the inner request, so the error never reaches the outer chain."
+  },
+  {
+    "id": "state-09",
+    "topic": "state-management",
+    "lesson": "ngrx-store",
+    "type": "ordering",
+    "prompt": "Put the NgRx Store flow for a checkout in order.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "The component dispatches `checkoutStarted()`"
+      },
+      {
+        "id": "s2",
+        "text": "An effect sees the action and calls the API"
+      },
+      {
+        "id": "s3",
+        "text": "The effect dispatches `checkoutSucceeded({ orderId })`"
+      },
+      {
+        "id": "s4",
+        "text": "The reducer returns the new state"
+      },
+      {
+        "id": "s5",
+        "text": "A selector signal shows the empty cart"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "Components only dispatch; effects run side effects and dispatch new actions; reducers compute state; selectors read it."
+  },
+  {
+    "id": "state-10",
+    "topic": "state-management",
+    "lesson": "ngrx-store",
+    "type": "single-choice",
+    "prompt": "`createActionGroup({ source: 'Cart', events: { 'Add Drink': props<{ drink: Drink }>() } })`. How do you create the action, and what is its type?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`CartActions.addDrink({ drink })`, type `[Cart] Add Drink`"
+      },
+      {
+        "id": "b",
+        "text": "`CartActions['Add Drink'](drink)`, type `Add Drink`"
+      },
+      {
+        "id": "c",
+        "text": "`new CartActions.AddDrink(drink)`, type `cart/addDrink`"
+      },
+      {
+        "id": "d",
+        "text": "`CartActions.add_drink({ drink })`, type `[Cart] add_drink`"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Event names become camelCase functions, and the source becomes the prefix of the type."
+  },
+  {
+    "id": "state-11",
+    "topic": "state-management",
+    "lesson": "ngrx-store",
+    "type": "single-choice",
+    "prompt": "In development, a reducer runs `state.items.length = 0; return state;`. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A TypeError: the state is frozen in development"
+      },
+      {
+        "id": "b",
+        "text": "The cart empties normally"
+      },
+      {
+        "id": "c",
+        "text": "NgRx copies the state automatically"
+      },
+      {
+        "id": "d",
+        "text": "The action is ignored silently"
+      }
+    ],
+    "answer": "a",
+    "explanation": "NgRx freezes state in development so mutations fail loudly. Reducers must return new objects."
   }
 ]
