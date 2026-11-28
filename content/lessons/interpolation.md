@@ -75,7 +75,7 @@ Expressions are also limited to *reading*:
 | fields and methods of the class: `price`, `name.toUpperCase()` | `new Date()` |
 | arithmetic and comparisons: `price + 2`, `price > 3` | assignments such as `count = 5` |
 | the ternary operator: `soldOut ? 'Sold out' : 'Available'` | several statements separated by `;` |
-| a fallback for empty values: `nickname ?? 'No nickname'` | built-in globals: `Math`, `window`, `console` |
+| a fallback for `null` or `undefined`: `nickname ?? 'No nickname'` | built-in globals: `Math`, `window`, `console` |
 
 > **You might think:** you can write any JavaScript between the braces.
 >
@@ -93,8 +93,8 @@ If a field holds `'<b>hot</b>'`, `{{ }}` shows the characters `<b>hot</b>` on th
 word. Angular escapes the value. This protects your page: text typed by a user can never run as code
 inside it.
 
-Empty values show nothing. If `nickname` is `null`, `[{{ nickname }}]` shows `[]`, not the word
-*null*. To show a fallback, use `??`: `{{ nickname ?? 'No nickname' }}` shows *No nickname*.
+`null` and `undefined` show nothing. If `nickname` is `null`, `[{{ nickname }}]` shows `[]`, not the
+word *null*. To show a fallback, use `??`: `{{ nickname ?? 'No nickname' }}` shows *No nickname*.
 
 ## Common mistakes
 

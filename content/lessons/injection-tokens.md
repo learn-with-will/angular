@@ -65,19 +65,30 @@ A provider is an object: `provide` names the token, and one more key says how to
 | Provider | The injector returns | Café example |
 |---|---|---|
 | `{ provide: T, useValue: v }` | exactly `v` | the café's name |
-| `{ provide: T, useFactory: () => … }` | what the function returns, called once | whether the café is open now |
+| `{ provide: T, useFactory: () => … }` | what the function returns, called once | choosing real or fake payment from a setting |
 | `{ provide: T, useClass: C }` | a `C`, created by the injector | a fake payment service |
 | `{ provide: T, useExisting: U }` | whatever the injector already has for `U` | a second name for an existing service |
 
 ```typescript
+// src/app/tokens.ts
+export const USE_FAKE_PAYMENT = new InjectionToken<boolean>('USE_FAKE_PAYMENT');
+
 // src/app/app.config.ts (inside providers)
 { provide: CAFE_NAME, useValue: 'Corner Café' },
-{ provide: OPEN_NOW, useFactory: () => new Date().getHours() >= 8 },
-{ provide: Payment, useClass: FakePayment },
+{ provide: USE_FAKE_PAYMENT, useValue: true },
+{
+  provide: Payment,
+  useFactory: () => (inject(USE_FAKE_PAYMENT) ? new FakePayment() : new Payment()),
+},
 ```
 
-In a test component with these three providers, the page showed *Corner Café*, *open*, and *Pretended
-to charge $8* when the component called `inject(Payment).pay(8)`.
+`useFactory` runs in an injection context, so it can call `inject()` to read other tokens or services
+before deciding what to return. With these providers, a checkout component calling
+`inject(Payment).pay(8)` gets *Pretended to charge $8*.
+
+Note the difference between `useClass` and `useExisting`: `{ provide: Payment, useClass: FakePayment }`
+creates a new `FakePayment` instance for `Payment`, whereas `{ provide: Payment, useExisting: FakePayment }`
+aliases the existing `FakePayment` singleton so both tokens return the exact same object.
 
 ## Swapping a class
 
@@ -102,8 +113,9 @@ export class FakePayment {
 }
 ```
 
-The checkout component still writes `inject(Payment)`. Which class it gets depends only on the
-providers, so you can use the fake in development or tests and the real one in production.
+The checkout component still writes `inject(Payment)`. Provide `{ provide: Payment, useClass: FakePayment }`
+in `providers`, and Angular hands out `FakePayment` without changing any component — so you can use
+the fake in development or tests and the real one in production.
 
 > **You might think:** DI tokens must be classes, so settings have to be wrapped in a service.
 >
@@ -118,10 +130,10 @@ providers, so you can use the fake in development or tests and the real one in p
 |---|---|
 | `providers` in `app.config.ts` | the whole app |
 | `providers` in a component | that component and its children (lesson 11.3) |
-| `providers` on a route | the pages of that route (chapter 12) |
+| `providers` on a route | the pages of that route (lesson 21.3) |
 
-A service can also bring its own recipe: `@Service({ factory: () => … })` makes the injector use the
-function's result whenever the service is requested.
+A service can also bring its own recipe: `@Service({ factory: () => … })` makes the injector call the
+function the first time the service is requested (and reuse that result).
 
 ## Common mistakes
 

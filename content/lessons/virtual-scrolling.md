@@ -27,7 +27,8 @@ Install it in your project:
 
 ```bash
 # in the project folder
-npm install @angular/cdk
+ng add @angular/cdk
+# or: npm install @angular/cdk
 ```
 
 ## Try it
@@ -59,17 +60,17 @@ export class OrderHistory {
 
 ```css
 /* src/app/orders/order-history.css */
-.viewport { height: 400px; }    /* ③ */
-.row { height: 40px; }
+.viewport { height: 400px; }                    /* ③ */
+.row { height: 40px; box-sizing: border-box; }
 ```
 
 ① The viewport is the scrolling box. `itemSize` is the height of one row in pixels.
 ② `*cdkVirtualFor` replaces `@for`. `trackBy` plays the role of `track`.
-③ The viewport needs a height, and each row must really be `itemSize` pixels tall.
+③ The viewport needs a height, and each row must really be `itemSize` pixels tall — `box-sizing: border-box`
+keeps any padding or borders inside that 40 px height so rows do not drift out of alignment.
 
-**Result:** in a test with 10,000 orders, the page held 10 row elements at the start. After scrolling to
-the middle, it held 13 rows, showing *Order 4998* to *Order 5010*. The scrollbar still behaved as if all
-10,000 rows were there.
+**Result:** with 10,000 orders, the page renders only about 10–13 row elements at a time instead of
+10,000, swapping their content as you scroll while keeping the scrollbar sized for the full list.
 
 ## How it works
 
@@ -89,8 +90,8 @@ rows above and below. Because all rows have the same height, no row needs to be 
 
 > **You might think:** the viewport grows to fit its content, like a normal `div`.
 >
-> **Actually:** it has CSS `contain: strict`. In a test, with no height set, it shrank to about 1 pixel
-> and showed nothing useful. Always give it a height.
+> **Actually:** it has CSS `contain: strict`, so without an explicit height it collapses to about 1 pixel
+> and shows nothing useful. Always give it a height.
 
 ## When to use it
 

@@ -35,15 +35,27 @@ is checked when one of these happens:
 |---|---|
 | a signal read in its template changes | `count.set(3)` |
 | an input receives a **new** value | the parent passes a new object |
-| an event handler in its template runs | `(click)="add()"` |
+| an event handler in its template (or a child component) runs | `(click)="add()"` |
 | the `async` pipe receives a value | `{{ status$ \| async }}` |
 | code calls `markForCheck()` | after changing a plain field |
 
-The other strategy, `ChangeDetectionStrategy.Eager`, checks the component every time change detection
-reaches it. Older code calls it `Default`, which is now a deprecated name for `Eager`.
+When a signal read in a template changes, Angular targets that component locally instead of marking all
+of its ancestors dirty.
 
-**Result:** in a test, an OnPush child and an Eager child sat side by side through the same clicks. The
-OnPush child was checked **2** times, the Eager child **12** times.
+The other strategy, `ChangeDetectionStrategy.Eager`, checks the component every time change detection
+reaches it (older code calls it `Default`, which is now a deprecated alias for `Eager`):
+
+```typescript
+@Component({
+  selector: 'app-legacy-widget',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `…`,
+})
+export class LegacyWidget {}
+```
+
+When an OnPush child and an Eager child sit side by side while unrelated clicks happen elsewhere on the
+page, the OnPush child is skipped while the Eager child is checked every time.
 
 ## The mutation trap
 
@@ -63,10 +75,10 @@ protected rename(): void {
 }
 ```
 
-In a test, a parent changed `drink().name` in place and passed `drink()` to two children. The Eager
-child showed the new name; the OnPush child still showed *Latte*. After the parent set a **new**
-object, both children showed it. The same rule makes signals notice changes (lesson 6.2), so code that
-updates immutably works everywhere.
+If a parent changes `drink().name` in place and passes `drink()` to both children, the Eager child shows
+the new name while the OnPush child still shows *Latte*. Once the parent sets a **new** object, both
+children update. The same rule makes signals notice changes (lesson 6.2), so code that updates immutably
+works everywhere.
 
 > **You might think:** switching the child to `Eager` is the fix.
 >
@@ -94,14 +106,14 @@ constructor() {
 
 ① Marks this component and its parents to be checked in the next round.
 
-In a test, without `markForCheck` the new text did not appear until an unrelated click. With
-`markForCheck`, and with `detectChanges()`, it appeared at once. Making `status` a **signal** also
-worked, with no extra call.
+Without `markForCheck()`, the new text does not appear until another event inside the same component
+(or its children) triggers a check. Calling `markForCheck()` (or `detectChanges()`) shows it at once —
+and making `status` a **signal** updates the view with no manual call.
 
 | Call | What it does | Use when |
 |---|---|---|
 | `markForCheck()` | schedules a check of this component and its ancestors | the usual choice |
-| `detectChanges()` | checks this component and its children right now | you need the DOM updated before the next line |
+| `detectChanges()` | checks this component and its dirty or Eager children right now | you need the DOM updated before the next line |
 
 The simplest fix is usually neither: keep state in signals, and Angular knows when to check.
 

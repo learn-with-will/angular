@@ -12,7 +12,7 @@
       },
       {
         "id": "b",
-        "text": "It hosts the page on the internet for you"
+        "text": "It turns the page into a phone app"
       },
       {
         "id": "c",
@@ -20,7 +20,7 @@
       },
       {
         "id": "d",
-        "text": "It turns the page into a phone app"
+        "text": "It hosts the page on the internet for you"
       }
     ],
     "answer": "a",
@@ -35,22 +35,22 @@
     "options": [
       {
         "id": "a",
-        "text": "It is written for AngularJS, the older framework"
-      },
-      {
-        "id": "b",
-        "text": "It is written for the newest Angular version"
-      },
-      {
-        "id": "c",
         "text": "It needs an extra npm package"
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "It is written for AngularJS, the older framework"
+      },
+      {
+        "id": "c",
         "text": "It only works on Windows"
+      },
+      {
+        "id": "d",
+        "text": "It is written for the newest Angular version"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`ng-app` and `$scope` belong to AngularJS, the first version from 2010. It works differently and is no longer maintained."
   },
   {
@@ -94,7 +94,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Go into the project folder with `cd cafe`, then run `ng serve` again"
+        "text": "Change the port to 4300"
       },
       {
         "id": "b",
@@ -102,14 +102,14 @@
       },
       {
         "id": "c",
-        "text": "Run `ng new cafe` again"
+        "text": "Go into the project folder with `cd cafe`, then run `ng serve` again"
       },
       {
         "id": "d",
-        "text": "Change the port to 4300"
+        "text": "Run `ng new cafe` again"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "`ng serve` must run inside a project folder. The terminal was in the wrong folder."
   },
   {
@@ -194,20 +194,20 @@
       },
       {
         "id": "b",
-        "text": "`NG5002` is a code you can search for"
-      },
-      {
-        "id": "c",
         "text": "It is a warning, so the page still updates"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "You must restart `ng serve` after fixing it"
+      },
+      {
+        "id": "d",
+        "text": "`NG5002` is a code you can search for"
       }
     ],
     "answer": [
       "a",
-      "b"
+      "d"
     ],
     "explanation": "An error names a code, a reason and a place. It stops the page from updating, and it disappears by itself once you fix the file and save."
   },
@@ -220,11 +220,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Angular changes what is on the screen; the browser does not load a new page"
+        "text": "The browser asks the server for a new HTML page"
       },
       {
         "id": "b",
-        "text": "The browser asks the server for a new HTML page"
+        "text": "The page reloads, and the cart is emptied"
       },
       {
         "id": "c",
@@ -232,10 +232,10 @@
       },
       {
         "id": "d",
-        "text": "The page reloads, and the cart is emptied"
+        "text": "Angular changes what is on the screen; the browser does not load a new page"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "An Angular app is a single-page app: the server sends one page once, and Angular changes the content after that."
   },
   {
@@ -255,11 +255,11 @@
       },
       {
         "id": "c",
-        "text": "`ng new`"
+        "text": "`npm install -g @angular/cli`"
       },
       {
         "id": "d",
-        "text": "`npm install -g @angular/cli`"
+        "text": "`ng new`"
       }
     ],
     "answer": "a",
@@ -274,22 +274,22 @@
     "options": [
       {
         "id": "a",
-        "text": "The page still runs; the message points to something you probably did not mean"
+        "text": "The project is broken and must be created again"
       },
       {
         "id": "b",
-        "text": "The page stops updating until you fix it"
+        "text": "The page still runs; the message points to something you probably did not mean"
       },
       {
         "id": "c",
-        "text": "You must restart `ng serve`"
+        "text": "The page stops updating until you fix it"
       },
       {
         "id": "d",
-        "text": "The project is broken and must be created again"
+        "text": "You must restart `ng serve`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "A warning lets the page run. An error, such as `NG5002`, stops it until you fix the file."
   },
   {
@@ -301,22 +301,22 @@
     "options": [
       {
         "id": "a",
-        "text": "In the terminal and the browser's error box, before the page runs"
-      },
-      {
-        "id": "b",
-        "text": "Only in the browser console, while the page runs"
-      },
-      {
-        "id": "c",
         "text": "Nowhere: TypeScript only checks after you publish"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "Only when a customer clicks a button"
+      },
+      {
+        "id": "c",
+        "text": "In the terminal and the dev server's error overlay, before the page runs"
+      },
+      {
+        "id": "d",
+        "text": "Only in the browser console, while the page runs"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "TypeScript checks your code before it runs. The browser only receives plain JavaScript, so type errors never reach its console."
   },
   {
@@ -328,19 +328,19 @@
     "options": [
       {
         "id": "a",
-        "text": "They are removed before the browser gets the code"
-      },
-      {
-        "id": "b",
         "text": "They catch mistakes in your own code before it runs"
       },
       {
+        "id": "b",
+        "text": "They are removed before the browser gets the code"
+      },
+      {
         "id": "c",
-        "text": "They check data that arrives from a server while the app runs"
+        "text": "The browser checks them every time a function is called"
       },
       {
         "id": "d",
-        "text": "The browser checks them every time a function is called"
+        "text": "They check data that arrives from a server while the app runs"
       }
     ],
     "answer": [
@@ -358,7 +358,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Add `price` to the object, for example `price: 4`"
+        "text": "Restart `ng serve`"
       },
       {
         "id": "b",
@@ -370,10 +370,10 @@
       },
       {
         "id": "d",
-        "text": "Restart `ng serve`"
+        "text": "Add `price` to the object, for example `price: 4`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "The interface says every drink has a price. The object must have all the properties the interface lists."
   },
   {
@@ -400,15 +400,15 @@
       },
       {
         "id": "b",
-        "text": "Nothing: without a written type, anything goes"
+        "text": "The browser shows `NaN`"
       },
       {
         "id": "c",
-        "text": "`count` becomes the text `'two'` with no message"
+        "text": "Nothing: without a written type, anything goes"
       },
       {
         "id": "d",
-        "text": "The browser shows `NaN`"
+        "text": "`count` becomes the text `'two'` with no message"
       }
     ],
     "answer": "a",
@@ -423,22 +423,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`return this.drinks.length;`"
-      },
-      {
-        "id": "b",
         "text": "`return Order.drinks.length;`"
       },
       {
+        "id": "b",
+        "text": "`return this.drinks.length;`"
+      },
+      {
         "id": "c",
-        "text": "Make `drinks` `private`"
+        "text": "Remove `readonly` from `drinks`"
       },
       {
         "id": "d",
-        "text": "Remove `readonly` from `drinks`"
+        "text": "Make `drinks` `private`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Inside a method, a field of the object is reached with `this.`."
   },
   {
@@ -472,15 +472,15 @@
     "items": [
       {
         "id": "s1",
-        "text": "Create `src/app/drink.ts` with `export interface Drink { … }`"
+        "text": "Create `src/app/drink.ts` and paste `interface Drink { … }` into it"
       },
       {
         "id": "s2",
-        "text": "Delete the `interface Drink` block from `app.ts`"
+        "text": "Add `export` in front of `interface Drink` so other files can borrow it"
       },
       {
         "id": "s3",
-        "text": "Add `import { Drink } from './drink';` at the top of `app.ts`"
+        "text": "Replace the local `interface Drink` in `app.ts` with `import { Drink } from './drink';`"
       },
       {
         "id": "s4",
@@ -504,7 +504,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Once, when an object is created from the class"
+        "text": "Only when you call `this.constructor()`"
       },
       {
         "id": "b",
@@ -512,14 +512,14 @@
       },
       {
         "id": "c",
-        "text": "Only when you call `this.constructor()`"
+        "text": "Once, when an object is created from the class"
       },
       {
         "id": "d",
         "text": "When the class is exported"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "The constructor runs inside `new Order()`. For components, Angular creates the object, so the constructor runs then."
   },
   {
@@ -531,22 +531,22 @@
     "options": [
       {
         "id": "a",
-        "text": "It attaches information that tells Angular the class is a component, and how to use it"
-      },
-      {
-        "id": "b",
-        "text": "It copies the template into the class"
-      },
-      {
-        "id": "c",
         "text": "It exports the class to other files"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "It creates an object from the class"
+      },
+      {
+        "id": "c",
+        "text": "It copies the template into the class"
+      },
+      {
+        "id": "d",
+        "text": "It attaches information that tells Angular the class is a component, and how to use it"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "A decorator attaches extra information to the class below it. Without `@Component`, `App` is a plain class."
   },
   {
@@ -566,11 +566,11 @@
       },
       {
         "id": "c",
-        "text": "An HTML file, a JSON file and a test"
+        "text": "A selector, a constructor and a decorator"
       },
       {
         "id": "d",
-        "text": "A selector, a constructor and a decorator"
+        "text": "An HTML file, a JSON file and a test"
       }
     ],
     "answer": "a",
@@ -611,11 +611,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Add `Menu` to the `imports` of the `App` component"
+        "text": "Add `standalone: true` to `Menu`"
       },
       {
         "id": "b",
-        "text": "Restart `ng serve`"
+        "text": "Add `Menu` to the `imports` of the `App` component"
       },
       {
         "id": "c",
@@ -623,10 +623,10 @@
       },
       {
         "id": "d",
-        "text": "Add `standalone: true` to `Menu`"
+        "text": "Restart `ng serve`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "A template can use another component only when that component is listed in its own `imports`."
   },
   {
@@ -649,24 +649,24 @@
     "options": [
       {
         "id": "a",
-        "text": "It creates an instance of the class `Menu`"
-      },
-      {
-        "id": "b",
         "text": "It draws the menu's template inside the `<app-menu>` tag"
       },
       {
+        "id": "b",
+        "text": "It copies the menu's CSS into `styles.css`"
+      },
+      {
         "id": "c",
-        "text": "It removes the `<app-menu>` tag from the page"
+        "text": "It creates an instance of the class `Menu`"
       },
       {
         "id": "d",
-        "text": "It copies the menu's CSS into `styles.css`"
+        "text": "It removes the `<app-menu>` tag from the page"
       }
     ],
     "answer": [
       "a",
-      "b"
+      "c"
     ],
     "explanation": "The `<app-menu>` tag stays in the page as the host element, and the menu's template is drawn inside it."
   },
@@ -679,7 +679,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The element that matches its selector, which holds everything the component draws"
+        "text": "The first element of its template"
       },
       {
         "id": "b",
@@ -687,14 +687,14 @@
       },
       {
         "id": "c",
-        "text": "The first element of its template"
+        "text": "The element that matches its selector, which holds everything the component draws"
       },
       {
         "id": "d",
         "text": "The server that hosts the app"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "For `selector: 'app-menu'`, the host element is the `<app-menu>` tag. Angular draws the component's template inside it."
   },
   {
@@ -706,11 +706,11 @@
     "options": [
       {
         "id": "a",
-        "text": "For a very small component whose HTML is a few lines"
+        "text": "When the component needs styles"
       },
       {
         "id": "b",
-        "text": "When the component needs styles"
+        "text": "Never: `template` is deprecated"
       },
       {
         "id": "c",
@@ -718,10 +718,10 @@
       },
       {
         "id": "d",
-        "text": "Never: `template` is deprecated"
+        "text": "For a very small component whose HTML is a few lines"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Both work the same. Inline HTML suits a tiny component; a separate file is easier to read once the template grows."
   },
   {
@@ -737,11 +737,11 @@
       },
       {
         "id": "b",
-        "text": "`standalone: true` in the metadata"
+        "text": "An `NgModule` that declares it"
       },
       {
         "id": "c",
-        "text": "An `NgModule` that declares it"
+        "text": "`standalone: true` in the metadata"
       },
       {
         "id": "d",
@@ -760,11 +760,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`Menu`"
+        "text": "`App`"
       },
       {
         "id": "b",
-        "text": "`App`"
+        "text": "`Menu`"
       },
       {
         "id": "c",
@@ -775,7 +775,7 @@
         "text": "Neither: the CLI registers it"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Each component imports only what its own template uses. `Menu`'s template writes the tag, so `Menu` imports `DrinkCard`."
   },
   {
@@ -813,7 +813,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Nothing: the rule applies only to the menu's own template"
+        "text": "It turns red only if `DrinkCard` is in the menu's `imports`"
       },
       {
         "id": "b",
@@ -821,14 +821,14 @@
       },
       {
         "id": "c",
-        "text": "It turns red only if `DrinkCard` is in the menu's `imports`"
+        "text": "Nothing: the rule applies only to the menu's own template"
       },
       {
         "id": "d",
         "text": "The build fails with an error"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "View encapsulation scopes a component's CSS to its own template. The card has its own scope."
   },
   {
@@ -840,25 +840,25 @@
     "options": [
       {
         "id": "a",
-        "text": "`:host` selects the component's own tag"
+        "text": "A parent's CSS can style any element inside its child components"
       },
       {
         "id": "b",
-        "text": "A component tag is inline by default, so `:host { display: block; }` is often needed"
+        "text": "`:host` selects the component's own tag"
       },
       {
         "id": "c",
-        "text": "Rules for the whole site belong in `src/styles.css`"
+        "text": "A component tag is inline by default, so `:host { display: block; }` is often needed"
       },
       {
         "id": "d",
-        "text": "A parent's CSS can style any element inside its child components"
+        "text": "Rules for the whole site belong in `src/styles.css`"
       }
     ],
     "answer": [
-      "a",
       "b",
-      "c"
+      "c",
+      "d"
     ],
     "explanation": "A parent's rules stop at a child component's tag; global rules go in `styles.css`."
   },
@@ -871,23 +871,23 @@
     "options": [
       {
         "id": "a",
-        "text": "`(click)=\"add\"`"
+        "text": "`(input)=\"add()\"`"
       },
       {
         "id": "b",
-        "text": "`(click)=\"add(drink)\"`"
+        "text": "`(keyup.enter)=\"add()\"`"
       },
       {
         "id": "c",
-        "text": "`(input)=\"add(drink)\"`"
+        "text": "`(click)=\"add()\"`"
       },
       {
         "id": "d",
-        "text": "`(keyup.enter)=\"add(drink)\"`"
+        "text": "`(click)=\"add\"`"
       }
     ],
-    "answer": "a",
-    "explanation": "`add` without round brackets names the method but never calls it. Write `(click)=\"add(drink)\"`."
+    "answer": "d",
+    "explanation": "`add` without round brackets names the method but never calls it. Write `(click)=\"add()\"`."
   },
   {
     "id": "templates-02",
@@ -902,7 +902,7 @@
       },
       {
         "id": "b",
-        "text": "`event.target.value`"
+        "text": "`this.note.value`"
       },
       {
         "id": "c",
@@ -910,7 +910,7 @@
       },
       {
         "id": "d",
-        "text": "`this.customer()`"
+        "text": "`event.target.value`"
       }
     ],
     "answer": "a",
@@ -936,22 +936,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Angular looks up every name in a template expression on the component's class"
-      },
-      {
-        "id": "b",
         "text": "`Math` must be imported from `@angular/core`"
       },
       {
+        "id": "b",
+        "text": "Angular looks up every name in a template expression on the component's class"
+      },
+      {
         "id": "c",
-        "text": "Templates cannot do arithmetic"
+        "text": "`price` must be a signal"
       },
       {
         "id": "d",
-        "text": "`price` must be a signal"
+        "text": "Templates cannot do arithmetic"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Template expressions are evaluated against the component. Compute the value in the class and show the field."
   },
   {
@@ -963,7 +963,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The characters `<b>hot</b>`, as text"
+        "text": "An error in the console"
       },
       {
         "id": "b",
@@ -971,14 +971,14 @@
       },
       {
         "id": "c",
-        "text": "Nothing"
+        "text": "The characters `<b>hot</b>`, as text"
       },
       {
         "id": "d",
-        "text": "An error in the console"
+        "text": "Nothing"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Interpolation always produces text and escapes HTML, so typed text can never run as code in the page."
   },
   {
@@ -990,23 +990,23 @@
     "options": [
       {
         "id": "a",
-        "text": "`<button [disabled]=\"soldOut\">Add</button>`"
+        "text": "`<button [disabled]=\"{{ soldOut }}\">Add</button>`"
       },
       {
         "id": "b",
-        "text": "`<button disabled=\"{{ soldOut }}\">Add</button>`"
-      },
-      {
-        "id": "c",
         "text": "`<button disabled=\"soldOut\">Add</button>`"
       },
       {
+        "id": "c",
+        "text": "`<button disabled=\"{{ soldOut }}\">Add</button>`"
+      },
+      {
         "id": "d",
-        "text": "`<button [disabled]=\"{{ soldOut }}\">Add</button>`"
+        "text": "`<button [disabled]=\"soldOut\">Add</button>`"
       }
     ],
-    "answer": "a",
-    "explanation": "Property binding passes the real boolean. With interpolation or a plain attribute, the attribute is present, so the button stays disabled; the last line does not even build."
+    "answer": "d",
+    "explanation": "Property binding passes the real boolean. Interpolation passes the string `\"false\"` to the `disabled` property (which counts as true), a plain attribute disables the button just by being present, and `[disabled]=\"{{ soldOut }}\"` does not even build."
   },
   {
     "id": "templates-07",
@@ -1058,11 +1058,11 @@
       },
       {
         "id": "b",
-        "text": "In the menu's class, as `this.code`"
+        "text": "In any component of the app"
       },
       {
         "id": "c",
-        "text": "In any component of the app"
+        "text": "In the menu's class, as `this.code`"
       },
       {
         "id": "d",
@@ -1081,22 +1081,22 @@
     "options": [
       {
         "id": "a",
-        "text": "B"
-      },
-      {
-        "id": "b",
         "text": "A"
       },
       {
+        "id": "b",
+        "text": "B"
+      },
+      {
         "id": "c",
-        "text": "C"
+        "text": "B and C"
       },
       {
         "id": "d",
-        "text": "B and C"
+        "text": "C"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Angular checks the conditions in order and shows the first branch whose condition is true."
   },
   {
@@ -1108,7 +1108,7 @@
     "options": [
       {
         "id": "a",
-        "text": "It is not created until the condition becomes true"
+        "text": "The build fails"
       },
       {
         "id": "b",
@@ -1116,14 +1116,14 @@
       },
       {
         "id": "c",
-        "text": "It is created and shown greyed out"
+        "text": "It is not created until the condition becomes true"
       },
       {
         "id": "d",
-        "text": "The build fails"
+        "text": "It is created and shown greyed out"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "A false branch does not exist in the page at all, with everything inside it."
   },
   {
@@ -1146,7 +1146,7 @@
     "options": [
       {
         "id": "a",
-        "text": "`@switch` with `@case` and `@default`"
+        "text": "`@for` over the states"
       },
       {
         "id": "b",
@@ -1154,14 +1154,14 @@
       },
       {
         "id": "c",
-        "text": "`@for` over the states"
+        "text": "`@empty`"
       },
       {
         "id": "d",
-        "text": "`@empty`"
+        "text": "`@switch` with `@case` and `@default`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`@switch` compares one value with several cases and shows exactly one branch."
   },
   {
@@ -1200,22 +1200,22 @@
     "options": [
       {
         "id": "a",
-        "text": "The note now appears next to Cappuccino, the new first row"
+        "text": "The build fails"
       },
       {
         "id": "b",
-        "text": "The note disappears with Espresso's row"
+        "text": "The note now appears next to Cappuccino, the new first row"
       },
       {
         "id": "c",
-        "text": "The list stops updating"
+        "text": "The note disappears with Espresso's row"
       },
       {
         "id": "d",
-        "text": "The build fails"
+        "text": "The list stops updating"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`$index` identifies rows by position, so the first row is reused for the next drink. Track by `drink.id` instead."
   },
   {
@@ -1253,7 +1253,7 @@
     "options": [
       {
         "id": "a",
-        "text": "An `@empty` block after the `@for` block"
+        "text": "`track $index`"
       },
       {
         "id": "b",
@@ -1261,14 +1261,14 @@
       },
       {
         "id": "c",
-        "text": "`track $index`"
+        "text": "An `@empty` block after the `@for` block"
       },
       {
         "id": "d",
         "text": "An `@else` inside the loop"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "`@empty` shows its content when the list has no items."
   },
   {
@@ -1280,22 +1280,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Change `{{ count }}` to `{{ count() }}`"
-      },
-      {
-        "id": "b",
-        "text": "Change `signal(0)` to `signal('0')`"
-      },
-      {
-        "id": "c",
         "text": "Call `count.set(0)` in the class"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "Restart `ng serve`"
+      },
+      {
+        "id": "c",
+        "text": "Change `signal(0)` to `signal('0')`"
+      },
+      {
+        "id": "d",
+        "text": "Change `{{ count }}` to `{{ count() }}`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`count` is the box; `count()` reads the value inside it."
   },
   {
@@ -1307,15 +1307,15 @@
     "pairs": [
       {
         "left": "Read the value",
-        "right": "count()"
+        "right": "`count()`"
       },
       {
         "left": "Replace the value",
-        "right": "count.set(5)"
+        "right": "`count.set(5)`"
       },
       {
         "left": "Change it from the old value",
-        "right": "count.update((n) => n + 1)"
+        "right": "`count.update((n) => n + 1)`"
       }
     ],
     "explanation": "Call the signal to read it; use `set()` or `update()` to change it, and the page follows."
@@ -1333,15 +1333,15 @@
       },
       {
         "id": "b",
-        "text": "`this.cart().push(drink);`"
-      },
-      {
-        "id": "c",
         "text": "`this.cart.push(drink);`"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "`this.cart = [...this.cart(), drink];`"
+      },
+      {
+        "id": "d",
+        "text": "`this.cart().push(drink);`"
       }
     ],
     "answer": "a",
@@ -1356,11 +1356,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`add()` uses `this.cart().push(drink)` instead of `update()`"
+        "text": "`count` and `total` should be plain signals"
       },
       {
         "id": "b",
-        "text": "`count` and `total` should be plain signals"
+        "text": "`add()` uses `this.cart().push(drink)` instead of `update()`"
       },
       {
         "id": "c",
@@ -1371,7 +1371,7 @@
         "text": "`reduce` cannot add prices"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`push()` changes the list inside the box without telling the signal, so the computed values keep their old results."
   },
   {
@@ -1379,7 +1379,7 @@
     "topic": "signals",
     "lesson": "computed-signals",
     "type": "multiple-choice",
-    "prompt": "Which statements about `total = computed(() => …)` are true? (Select all that apply.)",
+    "prompt": "Which statements about `total = computed(() => this.cart().reduce(…))` are true? (Select all that apply.)",
     "options": [
       {
         "id": "a",
@@ -1387,7 +1387,7 @@
       },
       {
         "id": "b",
-        "text": "Angular calculates it again when `cart` changes"
+        "text": "Angular recalculates it when `cart` changes and `total()` is read"
       },
       {
         "id": "c",
@@ -1413,22 +1413,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Nothing tells Angular that the field changed; the click makes Angular check the component again"
-      },
-      {
-        "id": "b",
         "text": "`setTimeout` does not work inside a component"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "`@if` only reads signals"
+      },
+      {
+        "id": "c",
+        "text": "Nothing tells Angular that the field changed; the click makes Angular check the component again"
       },
       {
         "id": "d",
         "text": "The field must be `public`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "A plain assignment does not notify Angular. A template event causes a check, and the check happens to read the new value."
   },
   {
@@ -1451,11 +1451,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`cart = signal<Drink[]>([])`"
+        "text": "`cart = signal([])`"
       },
       {
         "id": "b",
-        "text": "`cart = signal([])`"
+        "text": "`cart: Drink[] = signal()`"
       },
       {
         "id": "c",
@@ -1463,10 +1463,10 @@
       },
       {
         "id": "d",
-        "text": "`cart: Drink[] = signal()`"
+        "text": "`cart = signal<Drink[]>([])`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "An empty list does not show its type, so name it in angle brackets. `signal([])` can only ever hold an empty list."
   },
   {
@@ -1482,11 +1482,11 @@
       },
       {
         "id": "b",
-        "text": "Once, when the component is created"
+        "text": "Every time any signal changes"
       },
       {
         "id": "c",
-        "text": "Every time any signal changes"
+        "text": "Once, when the component is created"
       },
       {
         "id": "d",
@@ -1508,16 +1508,16 @@
         "right": "`signal()`"
       },
       {
-        "left": "Show the total price",
+        "left": "Calculate the total price from the cart",
         "right": "`computed()`"
       },
       {
-        "left": "Put the count in the browser tab",
-        "right": "`effect()` with document.title"
+        "left": "Sync the count to the browser tab",
+        "right": "`effect()`"
       },
       {
-        "left": "Save the cart to localStorage",
-        "right": "`effect()` with localStorage"
+        "left": "Stop an old timer before an effect runs again",
+        "right": "`onCleanup()`"
       }
     ],
     "explanation": "Store what changes in signals, derive values with computed, and use effects only for side effects outside the page's data."
@@ -1531,11 +1531,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`onCleanup(() => clearInterval(id))`, so the previous timer stops before the next run"
+        "text": "A `computed()` around the timer"
       },
       {
         "id": "b",
-        "text": "A `computed()` around the timer"
+        "text": "`onCleanup(() => clearInterval(id))`, so the previous timer stops before the next run"
       },
       {
         "id": "c",
@@ -1546,7 +1546,7 @@
         "text": "Calling `effect()` twice"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "The function passed to `onCleanup` runs right before the effect runs again, and when the component is removed."
   },
   {
@@ -1558,7 +1558,7 @@
     "options": [
       {
         "id": "a",
-        "text": "In the constructor, or as a field initializer"
+        "text": "In the template"
       },
       {
         "id": "b",
@@ -1566,14 +1566,14 @@
       },
       {
         "id": "c",
-        "text": "In the template"
+        "text": "In the constructor, or as a field initializer"
       },
       {
         "id": "d",
         "text": "Inside a `computed()`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Effects need an injection context, which the constructor and field initializers provide; a click handler does not."
   },
   {
@@ -1585,22 +1585,22 @@
     "options": [
       {
         "id": "a",
-        "text": "The parent uses `<app-drink-card />` without `[drink]=\"…\"`"
-      },
-      {
-        "id": "b",
         "text": "`DrinkCard` is missing from the parent's `imports`"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "The card's template does not read `drink()`"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "The input should be called `drinks`"
+      },
+      {
+        "id": "d",
+        "text": "The parent uses `<app-drink-card />` without `[drink]=\"…\"`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`input.required()` makes the parent set the input; leaving it out fails the build."
   },
   {
@@ -1616,11 +1616,11 @@
       },
       {
         "id": "b",
-        "text": "`this.drink.price`"
+        "text": "`this.drink.get().price`"
       },
       {
         "id": "c",
-        "text": "`this.drink.get().price`"
+        "text": "`this.drink.price`"
       },
       {
         "id": "d",
@@ -1639,11 +1639,11 @@
     "options": [
       {
         "id": "a",
-        "text": "It changes the parent's object behind its back, and no signal is told"
+        "text": "Nothing: inputs are meant to be changed by the child"
       },
       {
         "id": "b",
-        "text": "Nothing: inputs are meant to be changed by the child"
+        "text": "It changes the parent's object behind its back, and no signal is told"
       },
       {
         "id": "c",
@@ -1654,7 +1654,7 @@
         "text": "It creates a copy of the drink"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "The child reads its inputs and never changes them. It asks the owner with an output instead."
   },
   {
@@ -1703,22 +1703,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`<app-qty-stepper [(value)]=\"quantity\" />`"
-      },
-      {
-        "id": "b",
-        "text": "`<app-qty-stepper [(value)]=\"quantity()\" />`"
-      },
-      {
-        "id": "c",
         "text": "`<app-qty-stepper [value]=\"quantity\" />`"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "`<app-qty-stepper (value)=\"quantity\" />`"
+      },
+      {
+        "id": "c",
+        "text": "`<app-qty-stepper [(value)]=\"quantity\" />`"
+      },
+      {
+        "id": "d",
+        "text": "`<app-qty-stepper [(value)]=\"quantity()\" />`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Two-way binding needs the signal itself so Angular can read and write it; `quantity()` fails with NG5002."
   },
   {
@@ -1730,22 +1730,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Into the plain `<ng-content />`"
+        "text": "The build fails"
       },
       {
         "id": "b",
-        "text": "Into the title slot"
-      },
-      {
-        "id": "c",
         "text": "Nowhere: it is dropped"
       },
       {
+        "id": "c",
+        "text": "Into the title slot"
+      },
+      {
         "id": "d",
-        "text": "The build fails"
+        "text": "Into the plain `<ng-content />`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Elements that match no `select` go to the `<ng-content>` without one."
   },
   {
@@ -1761,15 +1761,15 @@
       },
       {
         "id": "b",
-        "text": "The panel's, because the button is drawn inside it"
+        "text": "Neither; projected buttons cannot have event bindings"
       },
       {
         "id": "c",
-        "text": "Both"
+        "text": "The panel's, because the button is drawn inside it"
       },
       {
         "id": "d",
-        "text": "Neither; projected buttons cannot have event bindings"
+        "text": "Both"
       }
     ],
     "answer": "a",
@@ -1784,25 +1784,25 @@
     "options": [
       {
         "id": "a",
-        "text": "It gets its data through inputs"
-      },
-      {
-        "id": "b",
         "text": "It reports user actions with outputs"
       },
       {
+        "id": "b",
+        "text": "It gets its data through inputs"
+      },
+      {
         "id": "c",
-        "text": "It may derive values from its inputs with `computed()`"
+        "text": "It owns the app's data and changes it"
       },
       {
         "id": "d",
-        "text": "It owns the app's data and changes it"
+        "text": "It may derive values from its inputs with `computed()`"
       }
     ],
     "answer": [
       "a",
       "b",
-      "c"
+      "d"
     ],
     "explanation": "Owning and changing data is the smart component's job."
   },
@@ -1811,7 +1811,7 @@
     "topic": "lifecycle",
     "lesson": "lifecycle-hooks",
     "type": "ordering",
-    "prompt": "Put these moments of a component's life in the order Angular runs them.",
+    "prompt": "Put these moments of a component's life (for a component with inputs) in the order Angular runs them.",
     "items": [
       {
         "id": "s1",
@@ -1852,22 +1852,22 @@
     "options": [
       {
         "id": "a",
-        "text": "In the constructor, before Angular sets the inputs"
+        "text": "In the template"
       },
       {
         "id": "b",
-        "text": "In `ngOnInit`"
+        "text": "In the constructor, before Angular sets the inputs"
       },
       {
         "id": "c",
-        "text": "In the template"
+        "text": "In `ngOnInit`"
       },
       {
         "id": "d",
         "text": "In a `computed()`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Inputs are set after the object is created. Read them in `ngOnInit`, a `computed()` or the template."
   },
   {
@@ -1879,22 +1879,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`label = computed(() => …this.drink()…)`"
-      },
-      {
-        "id": "b",
         "text": "Set it in the constructor"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "Set it in `ngOnDestroy`"
+      },
+      {
+        "id": "c",
+        "text": "`label = computed(() => …this.drink()…)`"
       },
       {
         "id": "d",
         "text": "Set it in `afterNextRender`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "A computed signal follows the input by itself; no hook is needed."
   },
   {
@@ -1906,7 +1906,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Its `setInterval` was never stopped"
+        "text": "Signals keep running after a component is removed"
       },
       {
         "id": "b",
@@ -1918,10 +1918,10 @@
       },
       {
         "id": "d",
-        "text": "Signals keep running after a component is removed"
+        "text": "Its `setInterval` was never stopped"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Timers belong to the browser. Stop them in `ngOnDestroy` or with `DestroyRef.onDestroy`."
   },
   {
@@ -1933,24 +1933,24 @@
     "options": [
       {
         "id": "a",
-        "text": "A `setInterval` it started"
-      },
-      {
-        "id": "b",
-        "text": "A listener added with `window.addEventListener`"
-      },
-      {
-        "id": "c",
         "text": "A `(click)` binding in its template"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "A `computed()` field"
+      },
+      {
+        "id": "c",
+        "text": "A listener added with `window.addEventListener`"
+      },
+      {
+        "id": "d",
+        "text": "A `setInterval` it started"
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "d"
     ],
     "explanation": "Angular stops its own bindings, effects and computed signals; timers and manual listeners are yours to stop."
   },
@@ -1982,11 +1982,11 @@
       },
       {
         "id": "c",
-        "text": "In a field initializer"
+        "text": "In the template with `{{ }}`"
       },
       {
         "id": "d",
-        "text": "In the template with `{{ }}`"
+        "text": "In a field initializer"
       }
     ],
     "answer": "a",
@@ -2001,22 +2001,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`contentChildren(DrinkCard)`"
-      },
-      {
-        "id": "b",
-        "text": "`viewChildren(DrinkCard)`"
-      },
-      {
-        "id": "c",
         "text": "`viewChild('cards')`"
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "`contentChildren(DrinkCard)`"
+      },
+      {
+        "id": "c",
         "text": "`input(DrinkCard)`"
+      },
+      {
+        "id": "d",
+        "text": "`viewChildren(DrinkCard)`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Content queries search projected content; view queries search the component's own template."
   },
   {
@@ -2028,22 +2028,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`4.5`"
-      },
-      {
-        "id": "b",
-        "text": "`'$4.50'`"
-      },
-      {
-        "id": "c",
         "text": "`4.50`, as text"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "`450`"
+      },
+      {
+        "id": "c",
+        "text": "`4.5`"
+      },
+      {
+        "id": "d",
+        "text": "`'$4.50'`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "A pipe only changes how the value looks on the page; the data stays the same."
   },
   {
@@ -2055,22 +2055,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Import `CurrencyPipe` from `@angular/common` and add it to the component's `imports`"
+        "text": "Add `currency` to `app.config.ts`"
       },
       {
         "id": "b",
-        "text": "Install a currency package with npm"
-      },
-      {
-        "id": "c",
         "text": "Rename the pipe to `Currency`"
       },
       {
+        "id": "c",
+        "text": "Install a currency package with npm"
+      },
+      {
         "id": "d",
-        "text": "Add `currency` to `app.config.ts`"
+        "text": "Import `CurrencyPipe` from `@angular/common` and add it to the component's `imports`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Each pipe is a class that the component imports, just like a child component."
   },
   {
@@ -2135,22 +2135,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Shows it with the euro symbol and format; the amount is not converted"
+        "text": "Rounds it to 5"
       },
       {
         "id": "b",
-        "text": "Converts 4.5 dollars into euros"
+        "text": "Shows it with the euro symbol and format; the amount is not converted"
       },
       {
         "id": "c",
-        "text": "Rounds it to 5"
+        "text": "Converts 4.5 dollars into euros"
       },
       {
         "id": "d",
         "text": "Changes the field to a string"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Pipes format values; they never convert money."
   },
   {
@@ -2169,27 +2169,27 @@
     "topic": "pipes",
     "lesson": "custom-pipes",
     "type": "single-choice",
-    "prompt": "A pure pipe `drinkCount` keeps showing 1 drinks after a click runs `this.cart.push('Mocha')`. What is the best fix?",
+    "prompt": "A pure pipe `drinkCount` keeps showing `1 drink` after a click runs `this.cart().push('Mocha')`. What is the best fix?",
     "options": [
       {
         "id": "a",
-        "text": "Give the field a new list: `this.cart = [...this.cart, 'Mocha']`"
+        "text": "Wrap the pipe in an `effect()`"
       },
       {
         "id": "b",
-        "text": "Mark the pipe `pure: false`"
+        "text": "Call the pipe twice in the template"
       },
       {
         "id": "c",
-        "text": "Call the pipe twice"
+        "text": "Update the signal with a new list: `this.cart.update((list) => [...list, 'Mocha'])`"
       },
       {
         "id": "d",
-        "text": "Restart `ng serve`"
+        "text": "Mark the pipe `pure: false`"
       }
     ],
-    "answer": "a",
-    "explanation": "A pure pipe runs again only when its input is a new value or object. An impure pipe works too, but runs on every check."
+    "answer": "c",
+    "explanation": "A pure pipe runs again only when its input or any of its arguments is a new value or reference. An impure pipe works too, but runs on every check."
   },
   {
     "id": "pipes-08",
@@ -2200,11 +2200,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`formatCurrency(value, locale, '$', 'USD')` from `@angular/common`"
+        "text": "`value | currency` in the TypeScript code"
       },
       {
         "id": "b",
-        "text": "`value | currency` in the TypeScript code"
+        "text": "`effect()`"
       },
       {
         "id": "c",
@@ -2212,10 +2212,10 @@
       },
       {
         "id": "d",
-        "text": "`effect()`"
+        "text": "`formatCurrency(value, locale, '$', 'USD')` from `@angular/common`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`|` is a template feature. In TypeScript, the `format…` functions apply the same rules."
   },
   {
@@ -2257,11 +2257,11 @@
       },
       {
         "id": "b",
-        "text": "`'appHint'`"
+        "text": "`'.appHint'`"
       },
       {
         "id": "c",
-        "text": "`'.appHint'`"
+        "text": "`'appHint'`"
       },
       {
         "id": "d",
@@ -2280,11 +2280,11 @@
     "options": [
       {
         "id": "a",
-        "text": "The component whose template has the `<p>` does not import `Highlight`"
+        "text": "Paragraphs cannot have directives"
       },
       {
         "id": "b",
-        "text": "Paragraphs cannot have directives"
+        "text": "The component whose template has the `<p>` does not import `Highlight`"
       },
       {
         "id": "c",
@@ -2292,10 +2292,10 @@
       },
       {
         "id": "d",
-        "text": "`ng serve` must be restarted"
+        "text": "The directive uses `host` metadata instead of `@HostBinding`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "An unknown attribute is valid HTML, so a missing import fails silently."
   },
   {
@@ -2307,22 +2307,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Runs `active.set(true)` when the pointer enters the host element"
-      },
-      {
-        "id": "b",
-        "text": "Binds the `mouseenter` property to `true`"
-      },
-      {
-        "id": "c",
         "text": "Adds a class named mouseenter"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "Listens on every element of the page"
+      },
+      {
+        "id": "c",
+        "text": "Runs `active.set(true)` when the pointer enters the host element"
+      },
+      {
+        "id": "d",
+        "text": "Binds the `mouseenter` property to `true`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "`host` uses template syntax: round brackets listen to an event on the host element."
   },
   {
@@ -2345,22 +2345,22 @@
     "options": [
       {
         "id": "a",
-        "text": "An `<ng-template [appUnless]=\"soldOut\">` that holds the button"
-      },
-      {
-        "id": "b",
-        "text": "A button with `style=\"display: none\"` when sold out"
-      },
-      {
-        "id": "c",
         "text": "An `@if` block"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "A component named `app-unless`"
+      },
+      {
+        "id": "c",
+        "text": "A button with `style=\"display: none\"` when sold out"
+      },
+      {
+        "id": "d",
+        "text": "An `<ng-template [appUnless]=\"soldOut\">` that holds the button"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "The star wraps the element in an `<ng-template>`, which the directive draws or clears."
   },
   {
@@ -2402,15 +2402,15 @@
       },
       {
         "id": "b",
-        "text": "`<app-special-card appHighlight=\"orange\" />`, after importing `Highlight`"
-      },
-      {
-        "id": "c",
         "text": "It cannot: host directive inputs are always private"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "Through a `model()` named glow"
+      },
+      {
+        "id": "d",
+        "text": "`<app-special-card appHighlight=\"orange\" />`, after importing `Highlight`"
       }
     ],
     "answer": "a",
@@ -2425,22 +2425,22 @@
     "options": [
       {
         "id": "a",
-        "text": "The same cart object"
-      },
-      {
-        "id": "b",
-        "text": "One cart each"
-      },
-      {
-        "id": "c",
         "text": "A copy of the cart, made when each one asks"
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "The same cart object"
+      },
+      {
+        "id": "c",
         "text": "Nothing until `Cart` is added to `providers`"
+      },
+      {
+        "id": "d",
+        "text": "One cart each"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`@Service()` makes Angular create the service once, the first time it is asked for, and share it with the whole app."
   },
   {
@@ -2452,22 +2452,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`@Service()`"
+        "text": "`@Pipe({ name: 'cart' })`"
       },
       {
         "id": "b",
-        "text": "`@Component({ selector: 'app-cart' })`"
-      },
-      {
-        "id": "c",
         "text": "`@NgModule({ providers: [Cart] })`"
       },
       {
+        "id": "c",
+        "text": "`@Service()`"
+      },
+      {
         "id": "d",
-        "text": "`@Pipe({ name: 'cart' })`"
+        "text": "`@Component({ selector: 'app-cart' })`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Angular 22 generates services with `@Service()`; older code uses `@Injectable({ providedIn: 'root' })` for the same job."
   },
   {
@@ -2509,11 +2509,11 @@
     "options": [
       {
         "id": "a",
-        "text": "The build fails with NG2028; use `private readonly log = inject(Logger)` instead"
+        "text": "It works like in a component"
       },
       {
         "id": "b",
-        "text": "It works like in a component"
+        "text": "Angular creates a new Logger for each call"
       },
       {
         "id": "c",
@@ -2521,10 +2521,10 @@
       },
       {
         "id": "d",
-        "text": "Angular creates a new Logger for each call"
+        "text": "The build fails with NG2028; use `private readonly log = inject(Logger)` instead"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`@Service` classes cannot use constructor dependency injection; `inject()` works everywhere."
   },
   {
@@ -2540,15 +2540,15 @@
       },
       {
         "id": "b",
-        "text": "The app-wide cart"
+        "text": "An error: two providers for one service"
       },
       {
         "id": "c",
-        "text": "A new cart just for the badge"
+        "text": "The app-wide cart"
       },
       {
         "id": "d",
-        "text": "An error: two providers for one service"
+        "text": "A new cart just for the badge"
       }
     ],
     "answer": "a",
@@ -2563,11 +2563,11 @@
     "options": [
       {
         "id": "a",
-        "text": "NG0201: No provider found"
+        "text": "The build fails with NG8001"
       },
       {
         "id": "b",
-        "text": "Angular provides it in the root anyway"
+        "text": "NG0201: No provider found"
       },
       {
         "id": "c",
@@ -2575,10 +2575,10 @@
       },
       {
         "id": "d",
-        "text": "The build fails with NG8001"
+        "text": "Angular provides it in the root anyway"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "With `autoProvided: false`, the service exists only where it is listed in `providers`."
   },
   {
@@ -2627,7 +2627,7 @@
     "options": [
       {
         "id": "a",
-        "text": "So every change goes through the service's methods"
+        "text": "Because templates cannot read writable signals"
       },
       {
         "id": "b",
@@ -2635,14 +2635,14 @@
       },
       {
         "id": "c",
-        "text": "Because templates cannot read writable signals"
+        "text": "So every change goes through the service's methods"
       },
       {
         "id": "d",
         "text": "To make the list load faster"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Components can read the state but only the service's methods can change it, so there is one place to look when something goes wrong."
   },
   {
@@ -2654,11 +2654,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`href` reloads the whole app from the server; `routerLink` only swaps the page in the outlet"
+        "text": "There is no difference"
       },
       {
         "id": "b",
-        "text": "There is no difference"
+        "text": "`href` keeps the cart; `routerLink` empties it"
       },
       {
         "id": "c",
@@ -2666,10 +2666,10 @@
       },
       {
         "id": "d",
-        "text": "`href` keeps the cart; `routerLink` empties it"
+        "text": "`href` reloads the whole app from the server; `routerLink` only swaps the page in the outlet"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`routerLink` navigates inside the single-page app, so services such as the cart keep their data."
   },
   {
@@ -2685,15 +2685,15 @@
       },
       {
         "id": "b",
-        "text": "`<router-outlet />` is missing"
+        "text": "The app has no `title` on its routes"
       },
       {
         "id": "c",
-        "text": "`routerLinkActive` is not imported"
+        "text": "`<router-outlet />` is missing"
       },
       {
         "id": "d",
-        "text": "The app has no `title` on its routes"
+        "text": "`routerLinkActive` is not imported"
       }
     ],
     "answer": "a",
@@ -2704,26 +2704,26 @@
     "topic": "routing",
     "lesson": "route-parameters",
     "type": "single-choice",
-    "prompt": "With `withComponentInputBinding()`, what is the type of `id` for `/drinks/2`?",
+    "prompt": "With `withComponentInputBinding()`, what value does the `id` input receive for `/drinks/2`?",
     "options": [
       {
         "id": "a",
-        "text": "The text `'2'`; convert it with `Number()`"
-      },
-      {
-        "id": "b",
         "text": "The number `2`"
       },
       {
+        "id": "b",
+        "text": "The string `'2'`; convert it with `Number()`"
+      },
+      {
         "id": "c",
-        "text": "A `Drink` object"
+        "text": "`undefined` until `ngOnInit`"
       },
       {
         "id": "d",
-        "text": "`undefined` until `ngOnInit`"
+        "text": "A `Drink` object"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Route parameters are always text."
   },
   {
@@ -2735,7 +2735,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Still drink 1: the component was reused and `ngOnInit` did not run again"
+        "text": "An error"
       },
       {
         "id": "b",
@@ -2743,14 +2743,14 @@
       },
       {
         "id": "c",
-        "text": "An error"
+        "text": "Still drink 1: the component was reused and `ngOnInit` did not run again"
       },
       {
         "id": "d",
         "text": "A blank page"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Both addresses match one route, so Angular keeps the component. Inputs follow the address; a snapshot does not."
   },
   {
@@ -2773,8 +2773,8 @@
         "right": "Query parameter: `?page=2`"
       },
       {
-        "left": "The staff area's Stock tab",
-        "right": "Child route: `/staff/stock`"
+        "left": "Which order the receipt page shows",
+        "right": "Route parameter: `/orders/42`"
       }
     ],
     "explanation": "The path says which page or thing; the query string holds optional settings."
@@ -2788,7 +2788,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The page's code is downloaded the first time someone opens it, not at start"
+        "text": "The page is created again on every visit"
       },
       {
         "id": "b",
@@ -2796,14 +2796,14 @@
       },
       {
         "id": "c",
-        "text": "The page is created again on every visit"
+        "text": "Nothing; it is the same as `component:`"
       },
       {
         "id": "d",
-        "text": "Nothing; it is the same as `component:`"
+        "text": "The page's code is downloaded the first time someone opens it, not at start"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Lazy loading splits the code into its own file, which makes the first load smaller."
   },
   {
@@ -2823,11 +2823,11 @@
       },
       {
         "id": "c",
-        "text": "An error"
+        "text": "`undefined`"
       },
       {
         "id": "d",
-        "text": "`undefined`"
+        "text": "An error"
       }
     ],
     "answer": "a",
@@ -2842,22 +2842,22 @@
     "options": [
       {
         "id": "a",
-        "text": "No: it runs in the browser; only the server can protect data"
+        "text": "Yes, if it returns a `UrlTree`"
       },
       {
         "id": "b",
-        "text": "Yes, completely"
+        "text": "No: it runs in the browser; only the server can protect data"
       },
       {
         "id": "c",
-        "text": "Yes, if it returns a `UrlTree`"
+        "text": "Yes, completely"
       },
       {
         "id": "d",
         "text": "Yes, if it is a `canMatch` guard"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Guards improve the experience for honest users; the server must check every request."
   },
   {
@@ -2869,11 +2869,11 @@
     "items": [
       {
         "id": "s1",
-        "text": "Find the matching route"
+        "text": "Find the matching route (including `canMatch`)"
       },
       {
         "id": "s2",
-        "text": "Run the guards"
+        "text": "Run `canDeactivate` and `canActivate` guards"
       },
       {
         "id": "s3",
@@ -2901,22 +2901,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Nothing changes: the navigation is cancelled and they stay on the old page"
-      },
-      {
-        "id": "b",
         "text": "The new page with empty data"
       },
       {
+        "id": "b",
+        "text": "A browser error page"
+      },
+      {
         "id": "c",
-        "text": "The not-found page"
+        "text": "Nothing changes: the navigation is cancelled and they stay on the old page"
       },
       {
         "id": "d",
-        "text": "A browser error page"
+        "text": "The not-found page"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "An error in a resolver cancels the navigation; handle it and redirect, or load the data in the page."
   },
   {
@@ -2928,22 +2928,22 @@
     "options": [
       {
         "id": "a",
-        "text": "A `name` attribute on the field"
-      },
-      {
-        "id": "b",
-        "text": "`ReactiveFormsModule`"
-      },
-      {
-        "id": "c",
         "text": "A submit button"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "`#f=\"ngForm\"` on the form"
+      },
+      {
+        "id": "c",
+        "text": "`ReactiveFormsModule`"
+      },
+      {
+        "id": "d",
+        "text": "A `name` attribute on the field"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Inside a form, each `ngModel` needs a `name`: it is the key under which the form stores the value."
   },
   {
@@ -2982,22 +2982,22 @@
     "options": [
       {
         "id": "a",
-        "text": "When the field is `invalid && touched`"
+        "text": "Only after the form is sent"
       },
       {
         "id": "b",
-        "text": "As soon as the page opens"
+        "text": "When the field is `invalid && touched`"
       },
       {
         "id": "c",
-        "text": "Only after the form is sent"
+        "text": "As soon as the page opens"
       },
       {
         "id": "d",
         "text": "When the field is `pristine`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Waiting until the user has left the field avoids a page full of red before anyone typed."
   },
   {
@@ -3009,22 +3009,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`order.getRawValue()`"
-      },
-      {
-        "id": "b",
         "text": "`order.value`"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "`order.status`"
+      },
+      {
+        "id": "c",
+        "text": "`order.getRawValue()`"
       },
       {
         "id": "d",
         "text": "`order.reset()`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "`value` leaves disabled controls out; `getRawValue()` includes every control."
   },
   {
@@ -3047,11 +3047,11 @@
     "options": [
       {
         "id": "a",
-        "text": "The button is enabled: a PENDING form is not invalid"
+        "text": "The button is disabled until the check ends"
       },
       {
         "id": "b",
-        "text": "The button is disabled until the check ends"
+        "text": "The async validator is skipped"
       },
       {
         "id": "c",
@@ -3059,10 +3059,10 @@
       },
       {
         "id": "d",
-        "text": "The async validator is skipped"
+        "text": "The button is enabled: a PENDING form is not invalid"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Use `[disabled]=\"!order.valid\"`, which is true for both INVALID and PENDING."
   },
   {
@@ -3078,11 +3078,11 @@
       },
       {
         "id": "b",
-        "text": "On the pickup field only"
+        "text": "In the template"
       },
       {
         "id": "c",
-        "text": "In the template"
+        "text": "On the pickup field only"
       },
       {
         "id": "d",
@@ -3101,22 +3101,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`reset()` resets values but keeps the controls; call `extras.clear()`"
-      },
-      {
-        "id": "b",
         "text": "FormArray cannot be reset"
       },
       {
+        "id": "b",
+        "text": "`reset()` resets values but keeps the controls; call `extras.clear()`"
+      },
+      {
         "id": "c",
-        "text": "The array was not tracked"
+        "text": "`reset()` only works on template-driven forms"
       },
       {
         "id": "d",
-        "text": "`reset()` only works on template-driven forms"
+        "text": "The array was not tracked"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "A FormArray keeps its controls on reset; `clear()` removes them."
   },
   {
@@ -3128,7 +3128,7 @@
     "options": [
       {
         "id": "a",
-        "text": "It changes at once: the form writes into the model signal"
+        "text": "A copy is created"
       },
       {
         "id": "b",
@@ -3136,14 +3136,14 @@
       },
       {
         "id": "c",
-        "text": "It changes only after `submit()`"
+        "text": "It changes at once: the form writes into the model signal"
       },
       {
         "id": "d",
-        "text": "A copy is created"
+        "text": "It changes only after `submit()`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "A signal form keeps no copy of the data; the model signal is the source of truth."
   },
   {
@@ -3155,23 +3155,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Add `novalidate` to the `<form>`"
-      },
-      {
-        "id": "b",
-        "text": "Remove `required` from the schema"
-      },
-      {
-        "id": "c",
         "text": "Import `FormsModule`"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "Call `submit()` twice"
+      },
+      {
+        "id": "c",
+        "text": "Remove `required` from the schema"
+      },
+      {
+        "id": "d",
+        "text": "Add `novalidate` to the `<form>`"
       }
     ],
-    "answer": "a",
-    "explanation": "`[formField]` adds native `required` and `min` attributes, so the browser blocks the submit unless the form has `novalidate`."
+    "answer": "d",
+    "explanation": "`[formField]` adds native `required` and `min` attributes, so the browser blocks submit unless the form has `novalidate` (or uses `[formRoot]`, which adds `novalidate` automatically)."
   },
   {
     "id": "forms-11",
@@ -3235,22 +3235,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Nothing: it is provided in the root by default"
+        "text": "`HttpClientModule` in `imports`"
       },
       {
         "id": "b",
-        "text": "`provideHttpClient(withFetch())`"
+        "text": "Nothing: it is provided in the root by default"
       },
       {
         "id": "c",
-        "text": "`HttpClientModule` in `imports`"
+        "text": "`provideHttpClient(withFetch())`"
       },
       {
         "id": "d",
         "text": "A proxy config"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`provideHttpClient(...)` is needed only to add features such as interceptors; `withFetch()` is deprecated because fetch is the default."
   },
   {
@@ -3273,8 +3273,8 @@
         "right": "The server failed"
       },
       {
-        "left": "`201`",
-        "right": "Created, for example a new order"
+        "left": "`403`",
+        "right": "Forbidden (you are not allowed to do that)"
       }
     ],
     "explanation": "4xx means the request was wrong, 5xx that the server failed, 0 that the browser got no usable answer."
@@ -3288,7 +3288,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A dev-server proxy so `/api` is on the same origin"
+        "text": "Add an Authorization header"
       },
       {
         "id": "b",
@@ -3296,14 +3296,14 @@
       },
       {
         "id": "c",
-        "text": "Use `httpResource` instead"
+        "text": "A dev-server proxy so `/api` is on the same origin"
       },
       {
         "id": "d",
-        "text": "Add an Authorization header"
+        "text": "Use `httpResource` instead"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "The browser blocked the cross-origin answer (CORS). A proxy, or CORS headers on the server, fixes it."
   },
   {
@@ -3315,11 +3315,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Request: log, then auth. Response: auth, then log"
+        "text": "Request: auth, then log"
       },
       {
         "id": "b",
-        "text": "Request: auth, then log"
+        "text": "Only the first one runs"
       },
       {
         "id": "c",
@@ -3327,10 +3327,10 @@
       },
       {
         "id": "d",
-        "text": "Only the first one runs"
+        "text": "Request: log, then auth. Response: auth, then log"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Requests go through in list order; responses come back in reverse."
   },
   {
@@ -3357,7 +3357,7 @@
       },
       {
         "id": "b",
-        "text": "Because other requests cannot have headers"
+        "text": "Because interceptors only work for /api"
       },
       {
         "id": "c",
@@ -3365,7 +3365,7 @@
       },
       {
         "id": "d",
-        "text": "Because interceptors only work for /api"
+        "text": "Because other requests cannot have headers"
       }
     ],
     "answer": "a",
@@ -3380,22 +3380,22 @@
     "options": [
       {
         "id": "a",
-        "text": "GET requests that failed with 5xx or no answer"
+        "text": "Requests that failed with 404"
       },
       {
         "id": "b",
-        "text": "Every failed request"
+        "text": "GET requests that failed with 5xx or no answer"
       },
       {
         "id": "c",
-        "text": "POST requests, so orders are not lost"
+        "text": "Every failed request"
       },
       {
         "id": "d",
-        "text": "Requests that failed with 404"
+        "text": "POST requests, so orders are not lost"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Retrying a POST may place an order twice, and a 404 will not change."
   },
   {
@@ -3407,22 +3407,22 @@
     "options": [
       {
         "id": "a",
-        "text": "It throws: the resource is in the error state"
+        "text": "It sends the request again"
       },
       {
         "id": "b",
-        "text": "It returns `undefined`"
-      },
-      {
-        "id": "c",
         "text": "It returns the last drink"
       },
       {
+        "id": "c",
+        "text": "It throws: the resource is in the error state"
+      },
+      {
         "id": "d",
-        "text": "It sends the request again"
+        "text": "It returns `undefined`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Check `hasValue()` or `error()` before reading `value()`."
   },
   {
@@ -3430,26 +3430,26 @@
     "topic": "http",
     "lesson": "http-resource",
     "type": "single-choice",
-    "prompt": "Why does `httpResource(() => `/api/drinks/${this.id()}`)` load a new drink when `id` changes?",
+    "prompt": "Why does ``httpResource(() => `/api/drinks/${this.id()}`)`` load a new drink when `id` changes?",
     "options": [
       {
         "id": "a",
-        "text": "The function reads the `id` signal, so the resource tracks it"
-      },
-      {
-        "id": "b",
         "text": "It polls the server every second"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "The router reloads the page"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "It does not; you must call reload()"
+      },
+      {
+        "id": "d",
+        "text": "The function reads the `id` signal, so the resource tracks it"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Like `computed`, the resource re-runs its function when a signal it read changes."
   },
   {
@@ -3465,15 +3465,15 @@
       },
       {
         "id": "b",
-        "text": "At once, like a Promise body"
+        "text": "When the component is destroyed"
       },
       {
         "id": "c",
-        "text": "On the next change detection"
+        "text": "At once, like a Promise body"
       },
       {
         "id": "d",
-        "text": "When the component is destroyed"
+        "text": "On the next change detection"
       }
     ],
     "answer": "a",
@@ -3514,22 +3514,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`debounceTime(300), distinctUntilChanged()`"
-      },
-      {
-        "id": "b",
-        "text": "`throttleTime(300), take(1)`"
-      },
-      {
-        "id": "c",
         "text": "`distinctUntilChanged(), take(300)`"
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "`debounceTime(300), distinctUntilChanged()`"
+      },
+      {
+        "id": "c",
         "text": "`map(300), filter(Boolean)`"
+      },
+      {
+        "id": "d",
+        "text": "`throttleTime(300), take(1)`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`debounceTime` waits for silence; `distinctUntilChanged` drops a value equal to the previous one that passed."
   },
   {
@@ -3541,22 +3541,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`pipe` returns a new Observable, and the result was thrown away"
+        "text": "300 ms is too short"
       },
       {
         "id": "b",
-        "text": "`debounceTime` needs `distinctUntilChanged` after it"
-      },
-      {
-        "id": "c",
         "text": "Subjects cannot be debounced"
       },
       {
+        "id": "c",
+        "text": "`pipe` returns a new Observable, and the result was thrown away"
+      },
+      {
         "id": "d",
-        "text": "300 ms is too short"
+        "text": "`debounceTime` needs `distinctUntilChanged` after it"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Operators never change the Observable `pipe` is called on. Subscribe to the Observable that `pipe` returned."
   },
   {
@@ -3594,22 +3594,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`exhaustMap`"
-      },
-      {
-        "id": "b",
         "text": "`mergeMap`"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "`concatMap`"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "`map`"
+      },
+      {
+        "id": "d",
+        "text": "`exhaustMap`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`exhaustMap` ignores new clicks while the order request is running. `concatMap` would still send the second order, just later."
   },
   {
@@ -3625,15 +3625,15 @@
       },
       {
         "id": "b",
-        "text": "`forkJoin` accepts only two HTTP requests"
-      },
-      {
-        "id": "c",
         "text": "The menu request was cancelled"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "`forkJoin` needs `shareReplay`"
+      },
+      {
+        "id": "d",
+        "text": "`forkJoin` accepts only two HTTP requests"
       }
     ],
     "answer": "a",
@@ -3648,11 +3648,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Two; add `shareReplay(1)`"
+        "text": "One; Angular caches GET requests"
       },
       {
         "id": "b",
-        "text": "One; Angular caches GET requests"
+        "text": "Two; add `shareReplay(1)`"
       },
       {
         "id": "c",
@@ -3663,7 +3663,7 @@
         "text": "None until the page reloads"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Each subscription runs the producer again. `shareReplay(1)` lets later subscribers share the first run and replays its value."
   },
   {
@@ -3675,7 +3675,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Move `catchError` inside, onto `api.search(q)`"
+        "text": "Add a second `catchError` at the end"
       },
       {
         "id": "b",
@@ -3683,14 +3683,14 @@
       },
       {
         "id": "c",
-        "text": "Add a second `catchError` at the end"
+        "text": "Move `catchError` inside, onto `api.search(q)`"
       },
       {
         "id": "d",
         "text": "Subscribe again in the error callback"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "An error ends the stream it reaches. Caught on the inner request, it replaces only that request, and the outer stream keeps running."
   },
   {
@@ -3702,7 +3702,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Inject `DestroyRef` in a field and pass it: `takeUntilDestroyed(this.destroyRef)`"
+        "text": "Add `OnPush` to the component"
       },
       {
         "id": "b",
@@ -3714,10 +3714,10 @@
       },
       {
         "id": "d",
-        "text": "Add `OnPush` to the component"
+        "text": "Inject `DestroyRef` in a field and pass it: `takeUntilDestroyed(this.destroyRef)`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Without an argument it needs an injection context, such as the constructor. With a `DestroyRef` it works anywhere."
   },
   {
@@ -3725,7 +3725,7 @@
     "topic": "rxjs",
     "lesson": "rxjs-interop",
     "type": "single-choice",
-    "prompt": "`results = toSignal(this.api.search('lat'))` has the type `Drink[] | undefined`. What removes `undefined`?",
+    "prompt": "`results = toSignal(this.api.search('lat'))` has the type `Drink[] | undefined`. What safely removes `undefined` for this HTTP request?",
     "options": [
       {
         "id": "a",
@@ -3737,11 +3737,11 @@
       },
       {
         "id": "c",
-        "text": "Wrap it in `computed`"
+        "text": "Add `shareReplay(1)`"
       },
       {
         "id": "d",
-        "text": "Add `shareReplay(1)`"
+        "text": "Wrap it in `computed`"
       }
     ],
     "answer": "a",
@@ -3756,22 +3756,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Only 3"
+        "text": "Nothing until the next click"
       },
       {
         "id": "b",
-        "text": "1, 2 and 3"
+        "text": "Only 3"
       },
       {
         "id": "c",
-        "text": "Only 1"
+        "text": "1, 2 and 3"
       },
       {
         "id": "d",
-        "text": "Nothing until the next click"
+        "text": "Only 1"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`toObservable` sends the settled value from an effect, so quick successive sets are combined. Use a Subject when every event matters."
   },
   {
@@ -3809,22 +3809,22 @@
     "options": [
       {
         "id": "a",
-        "text": "The filter store is provided in root, so both widgets share it"
-      },
-      {
-        "id": "b",
         "text": "The store is in each widget's `providers`"
       },
       {
+        "id": "b",
+        "text": "The filter is a `computed` signal"
+      },
+      {
         "id": "c",
-        "text": "The widgets use OnPush"
+        "text": "The filter store is provided in root, so both widgets share it"
       },
       {
         "id": "d",
-        "text": "The filter is a `computed` signal"
+        "text": "The widgets use OnPush"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "A root store has one instance for the app. Put the store in the component's `providers` to give each widget its own."
   },
   {
@@ -3836,7 +3836,7 @@
     "options": [
       {
         "id": "a",
-        "text": "`readonly orders = signal<Order[]>([])`, public and writable"
+        "text": "`cancel(id: number): void`"
       },
       {
         "id": "b",
@@ -3844,14 +3844,14 @@
       },
       {
         "id": "c",
-        "text": "`cancel(id: number): void`"
+        "text": "`private readonly api = inject(OrdersApi)`"
       },
       {
         "id": "d",
-        "text": "`private readonly api = inject(OrdersApi)`"
+        "text": "`readonly orders = signal<Order[]>([])`, public and writable"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "A public writable signal lets any component call `set`, so the facade no longer controls its state."
   },
   {
@@ -3867,7 +3867,7 @@
       },
       {
         "id": "b",
-        "text": "Angular undoes the change automatically"
+        "text": "The page reloads"
       },
       {
         "id": "c",
@@ -3875,7 +3875,7 @@
       },
       {
         "id": "d",
-        "text": "The page reloads"
+        "text": "Angular undoes the change automatically"
       }
     ],
     "answer": "a",
@@ -3890,22 +3890,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`linkedSignal(() => this.drink().defaultSize)`"
-      },
-      {
-        "id": "b",
-        "text": "`computed(() => this.drink().defaultSize)`"
-      },
-      {
-        "id": "c",
         "text": "`signal(this.drink().defaultSize)`"
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "`linkedSignal(() => this.drink().defaultSize)`"
+      },
+      {
+        "id": "c",
         "text": "`untracked(() => this.drink().defaultSize)`"
+      },
+      {
+        "id": "d",
+        "text": "`computed(() => this.drink().defaultSize)`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`computed` cannot be set, and a plain `signal` does not reset. `linkedSignal` is writable and recomputes when its source changes."
   },
   {
@@ -3913,26 +3913,26 @@
     "topic": "state-management",
     "lesson": "advanced-signals",
     "type": "single-choice",
-    "prompt": "Inside an effect, `const name = untracked(() => this.session.name())`. What happens when only `name` changes?",
+    "prompt": "Inside an effect, `const name = untracked(() => this.session.name())`. What happens when only `this.session.name` changes?",
     "options": [
       {
         "id": "a",
-        "text": "The effect does not run again"
-      },
-      {
-        "id": "b",
         "text": "The effect runs again with the new name"
       },
       {
+        "id": "b",
+        "text": "`name` keeps its first value forever"
+      },
+      {
         "id": "c",
-        "text": "Reading `name` throws an error"
+        "text": "The effect does not run again"
       },
       {
         "id": "d",
-        "text": "`name` keeps its first value forever"
+        "text": "Reading `name` throws an error"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "`untracked` reads the current value without making it a dependency. The next run, caused by a tracked signal, reads the newest name."
   },
   {
@@ -3944,7 +3944,7 @@
     "options": [
       {
         "id": "a",
-        "text": "`patchState(store, { query })`"
+        "text": "`store.state.query = query`"
       },
       {
         "id": "b",
@@ -3956,10 +3956,10 @@
       },
       {
         "id": "d",
-        "text": "`store.state.query = query`"
+        "text": "`patchState(store, { query })`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "State properties are read-only signals. Methods in `withMethods` change them with `patchState`."
   },
   {
@@ -4035,22 +4035,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`CartActions.addDrink({ drink })`, type `[Cart] Add Drink`"
+        "text": "`CartActions.add_drink({ drink })`, type `[Cart] add_drink`"
       },
       {
         "id": "b",
-        "text": "`CartActions['Add Drink'](drink)`, type `Add Drink`"
+        "text": "`CartActions.addDrink({ drink })`, type `[Cart] Add Drink`"
       },
       {
         "id": "c",
-        "text": "`new CartActions.AddDrink(drink)`, type `cart/addDrink`"
+        "text": "`CartActions['Add Drink'](drink)`, type `Add Drink`"
       },
       {
         "id": "d",
-        "text": "`CartActions.add_drink({ drink })`, type `[Cart] add_drink`"
+        "text": "`new CartActions.AddDrink(drink)`, type `cart/addDrink`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Event names become camelCase functions, and the source becomes the prefix of the type."
   },
   {
@@ -4062,22 +4062,22 @@
     "options": [
       {
         "id": "a",
-        "text": "A TypeError: the state is frozen in development"
-      },
-      {
-        "id": "b",
         "text": "The cart empties normally"
       },
       {
+        "id": "b",
+        "text": "The action is ignored silently"
+      },
+      {
         "id": "c",
-        "text": "NgRx copies the state automatically"
+        "text": "A TypeError: the state is frozen in development"
       },
       {
         "id": "d",
-        "text": "The action is ignored silently"
+        "text": "NgRx copies the state automatically"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "NgRx freezes state in development so mutations fail loudly. Reducers must return new objects."
   },
   {
@@ -4089,7 +4089,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A signal read in its template changes"
+        "text": "A click handler in its template runs"
       },
       {
         "id": "b",
@@ -4097,7 +4097,7 @@
       },
       {
         "id": "c",
-        "text": "A click handler in its template runs"
+        "text": "A signal read in its template changes"
       },
       {
         "id": "d",
@@ -4120,11 +4120,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`this.drink.set({ ...this.drink(), name: 'Mocha' })`"
+        "text": "Switch the child to `ChangeDetectionStrategy.Eager`"
       },
       {
         "id": "b",
-        "text": "Switch the child to `ChangeDetectionStrategy.Eager`"
+        "text": "Add Zone.js to the app"
       },
       {
         "id": "c",
@@ -4132,10 +4132,10 @@
       },
       {
         "id": "d",
-        "text": "Add Zone.js to the app"
+        "text": "`this.drink.set({ ...this.drink(), name: 'Mocha' })`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "A new object has a new reference, so the OnPush child is checked. Eager would hide the bug and cost more checks."
   },
   {
@@ -4151,7 +4151,7 @@
       },
       {
         "left": "`detectChanges()`",
-        "right": "Checks this component and its children right now"
+        "right": "Checks this component and its dirty/Eager children right now"
       },
       {
         "left": "`signal.set()`",
@@ -4196,23 +4196,23 @@
     "options": [
       {
         "id": "a",
-        "text": "`zone.js` is not in `package.json` or the build's polyfills"
+        "text": "`main.ts` calls `NgZone.run()`"
       },
       {
         "id": "b",
-        "text": "Every component has `changeDetection: OnPush`"
+        "text": "`zone.js` is not in `package.json` or the build's polyfills"
       },
       {
         "id": "c",
-        "text": "`main.ts` calls `NgZone.run()`"
+        "text": "Every component has `changeDetection: OnPush`"
       },
       {
         "id": "d",
         "text": "The app has no services"
       }
     ],
-    "answer": "a",
-    "explanation": "New projects do not install Zone.js at all; older projects list it in `package.json` and in `polyfills`."
+    "answer": "b",
+    "explanation": "New projects do not install Zone.js at all; older projects list it in `package.json`, `polyfills`, and `provideZoneChangeDetection()` in `app.config.ts`."
   },
   {
     "id": "cd-06",
@@ -4223,23 +4223,23 @@
     "options": [
       {
         "id": "a",
-        "text": "`@defer (on interaction)`"
-      },
-      {
-        "id": "b",
         "text": "`@defer (on idle)`"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "`@defer (on immediate)`"
+      },
+      {
+        "id": "c",
+        "text": "`@defer (on interaction)`"
       },
       {
         "id": "d",
         "text": "`@defer (prefetch on hover)`"
       }
     ],
-    "answer": "a",
-    "explanation": "`on interaction` fires when the user clicks or types in the placeholder. `on idle` is the default."
+    "answer": "c",
+    "explanation": "`on interaction` fires when the user clicks or presses a key (`keydown`) on the placeholder. `on idle` is the default."
   },
   {
     "id": "cd-07",
@@ -4250,7 +4250,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The chart is also used outside the `@defer` block in the same template"
+        "text": "The chart is in the component's `imports`"
       },
       {
         "id": "b",
@@ -4258,14 +4258,14 @@
       },
       {
         "id": "c",
-        "text": "The chart is in the component's `imports`"
+        "text": "The trigger is `on viewport`"
       },
       {
         "id": "d",
-        "text": "The trigger is `on viewport`"
+        "text": "The chart is also used outside the `@defer` block in the same template"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "A component is split out only when it is used only inside `@defer`. It must still be listed in `imports`."
   },
   {
@@ -4307,11 +4307,11 @@
       },
       {
         "id": "b",
-        "text": "The `priority` attribute"
+        "text": "A `src` attribute as well"
       },
       {
         "id": "c",
-        "text": "A `src` attribute as well"
+        "text": "The `priority` attribute"
       },
       {
         "id": "d",
@@ -4330,22 +4330,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Make `total` a `computed` signal"
+        "text": "Wrap it in `untracked`"
       },
       {
         "id": "b",
-        "text": "Mark the method `async`"
+        "text": "Make `total` a `computed` signal"
       },
       {
         "id": "c",
-        "text": "Call it from `ngOnInit` once"
+        "text": "Mark the method `async`"
       },
       {
         "id": "d",
-        "text": "Wrap it in `untracked`"
+        "text": "Call it from `ngOnInit` once"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "A method in a template runs on every check. `computed` caches its result until a signal it reads changes."
   },
   {
@@ -4357,22 +4357,22 @@
     "options": [
       {
         "id": "a",
-        "text": "A Web Worker"
-      },
-      {
-        "id": "b",
         "text": "A pure pipe"
       },
       {
+        "id": "b",
+        "text": "`markForCheck()`"
+      },
+      {
         "id": "c",
-        "text": "`@defer (on idle)`"
+        "text": "A Web Worker"
       },
       {
         "id": "d",
-        "text": "`markForCheck()`"
+        "text": "`@defer (on idle)`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "A Web Worker runs the calculation on another thread and sends the result back with `postMessage`."
   },
   {
@@ -4384,11 +4384,11 @@
     "options": [
       {
         "id": "a",
-        "text": "About as many as fit on screen, plus a few"
+        "text": "10,000"
       },
       {
         "id": "b",
-        "text": "10,000"
+        "text": "One"
       },
       {
         "id": "c",
@@ -4396,10 +4396,10 @@
       },
       {
         "id": "d",
-        "text": "One"
+        "text": "About as many as fit on screen, plus a few"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Only visible rows, with a small buffer, are rendered; they are reused while scrolling."
   },
   {
@@ -4415,11 +4415,11 @@
       },
       {
         "id": "b",
-        "text": "The `trackBy` function"
+        "text": "A `@for` block inside it"
       },
       {
         "id": "c",
-        "text": "A `@for` block inside it"
+        "text": "The `trackBy` function"
       },
       {
         "id": "d",
@@ -4438,11 +4438,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Make the row height and `itemSize` match"
+        "text": "Use `@for` inside the viewport"
       },
       {
         "id": "b",
-        "text": "Use `@for` inside the viewport"
+        "text": "Make the row height and `itemSize` match"
       },
       {
         "id": "c",
@@ -4453,7 +4453,7 @@
         "text": "Call `markForCheck()` on scroll"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "The viewport computes positions from `itemSize`, so every row must really be that tall."
   },
   {
@@ -4465,7 +4465,7 @@
     "options": [
       {
         "id": "a",
-        "text": "8,000 log lines of the same height"
+        "text": "Comments of very different lengths"
       },
       {
         "id": "b",
@@ -4473,14 +4473,14 @@
       },
       {
         "id": "c",
-        "text": "Comments of very different lengths"
+        "text": "8,000 log lines of the same height"
       },
       {
         "id": "d",
         "text": "A list users search with the browser's Find"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Virtual scrolling needs many same-height rows. Rows that are not rendered cannot be found with Find."
   },
   {
@@ -4518,22 +4518,22 @@
     "options": [
       {
         "id": "a",
-        "text": "The drop handler does not update the list data"
-      },
-      {
-        "id": "b",
-        "text": "The item is missing `cdkDragPreview`"
-      },
-      {
-        "id": "c",
         "text": "The list uses `@for`"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "The page is zoneless"
+      },
+      {
+        "id": "c",
+        "text": "The item is missing `cdkDragPreview`"
+      },
+      {
+        "id": "d",
+        "text": "The drop handler does not update the list data"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "The CDK moves the element only while dragging. The list keeps the new order only when your data changes."
   },
   {
@@ -4572,22 +4572,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`event.previousContainer !== event.container`"
-      },
-      {
-        "id": "b",
-        "text": "`event.previousIndex !== event.currentIndex`"
-      },
-      {
-        "id": "c",
         "text": "`event.item.moved === true`"
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "`event.previousContainer !== event.container`"
+      },
+      {
+        "id": "c",
         "text": "`event.container.data.length` grew"
+      },
+      {
+        "id": "d",
+        "text": "`event.previousIndex !== event.currentIndex`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "When the containers differ, use `transferArrayItem`; when they are the same, use `moveItemInArray`."
   },
   {
@@ -4621,22 +4621,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Add the domain to `security.allowedHosts` in `angular.json`, or set `NG_ALLOWED_HOSTS`"
-      },
-      {
-        "id": "b",
-        "text": "Switch every route to `RenderMode.Client`"
-      },
-      {
-        "id": "c",
         "text": "Deploy only the `browser` folder"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "Add `provideClientHydration()`"
+      },
+      {
+        "id": "c",
+        "text": "Add the domain to `security.allowedHosts` in `angular.json`, or set `NG_ALLOWED_HOSTS`"
+      },
+      {
+        "id": "d",
+        "text": "Switch every route to `RenderMode.Client`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "The server only accepts listed hosts, to protect against server-side request forgery."
   },
   {
@@ -4648,22 +4648,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Only the `browser` folder, to any static host"
+        "text": "The `src` folder"
       },
       {
         "id": "b",
-        "text": "Only the `server` folder"
-      },
-      {
-        "id": "c",
         "text": "Both, with Node.js running"
       },
       {
+        "id": "c",
+        "text": "Only the `server` folder"
+      },
+      {
         "id": "d",
-        "text": "The `src` folder"
+        "text": "Only the `browser` folder, to any static host"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "A Node.js server is needed only when at least one route uses `RenderMode.Server`."
   },
   {
@@ -4679,15 +4679,15 @@
       },
       {
         "id": "b",
-        "text": "Deletes the server HTML and renders the page again"
+        "text": "Compresses the HTML"
       },
       {
         "id": "c",
-        "text": "Sends the page to the server for rendering"
+        "text": "Deletes the server HTML and renders the page again"
       },
       {
         "id": "d",
-        "text": "Compresses the HTML"
+        "text": "Sends the page to the server for rendering"
       }
     ],
     "answer": "a",
@@ -4702,11 +4702,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Invalid HTML: a table without `<tbody>` is repaired by the browser"
+        "text": "The route is prerendered"
       },
       {
         "id": "b",
-        "text": "The table is inside `@defer`"
+        "text": "Browser-inserted HTML: a table without `<tbody>` gets one added automatically by the browser"
       },
       {
         "id": "c",
@@ -4714,11 +4714,11 @@
       },
       {
         "id": "d",
-        "text": "The route is prerendered"
+        "text": "The table is inside `@defer`"
       }
     ],
-    "answer": "a",
-    "explanation": "Hydration needs the DOM to match the template. Write valid HTML so the browser does not change it."
+    "answer": "b",
+    "explanation": "Hydration needs the browser DOM to match the template. Write explicit `<tbody>` tags so the browser does not insert extra wrapper nodes."
   },
   {
     "id": "ssr-06",
@@ -4729,7 +4729,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The HTTP transfer cache put the response in the HTML"
+        "text": "The request was cancelled by `switchMap`"
       },
       {
         "id": "b",
@@ -4737,15 +4737,15 @@
       },
       {
         "id": "c",
-        "text": "`HttpClient` never runs in the browser with SSR"
+        "text": "The HTTP transfer cache put the response in the HTML"
       },
       {
         "id": "d",
-        "text": "The request was cancelled by `switchMap`"
+        "text": "`HttpClient` never runs in the browser with SSR"
       }
     ],
-    "answer": "a",
-    "explanation": "`provideClientHydration()` enables the transfer cache for GET, HEAD and QUERY requests during the first load."
+    "answer": "c",
+    "explanation": "`provideClientHydration()` enables the transfer cache for GET, HEAD, and QUERY (safe read requests with a body) during the first load."
   },
   {
     "id": "ssr-07",
@@ -4756,11 +4756,11 @@
     "options": [
       {
         "id": "a",
-        "text": "A GET request with an `Authorization` header"
+        "text": "A plain GET request for the menu"
       },
       {
         "id": "b",
-        "text": "A plain GET request for the menu"
+        "text": "A GET request with query parameters"
       },
       {
         "id": "c",
@@ -4768,10 +4768,10 @@
       },
       {
         "id": "d",
-        "text": "A GET request with query parameters"
+        "text": "A GET request with an `Authorization` header"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Requests with `Authorization`, `Proxy-Authorization` or `Cookie` headers may return private data, so they are skipped."
   },
   {
@@ -4787,19 +4787,19 @@
       },
       {
         "id": "b",
-        "text": "In `ngOnInit`"
+        "text": "Inside `ngAfterViewInit`"
       },
       {
         "id": "c",
-        "text": "In an `effect`"
+        "text": "In `ngOnInit`"
       },
       {
         "id": "d",
-        "text": "In the constructor, before `super()`"
+        "text": "In an `effect`"
       }
     ],
     "answer": "a",
-    "explanation": "Constructors, `ngOnInit` and effects also run on the server. `afterNextRender` runs only in the browser."
+    "explanation": "Constructors, `ngOnInit`, `ngAfterViewInit`, and `effect()` also run on the server. `afterNextRender` runs only in the browser."
   },
   {
     "id": "ssr-09",
@@ -4810,22 +4810,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Check `isPlatformBrowser(inject(PLATFORM_ID))` first"
-      },
-      {
-        "id": "b",
         "text": "Wrap the call in `untracked`"
       },
       {
+        "id": "b",
+        "text": "Check `isPlatformBrowser(inject(PLATFORM_ID))` first"
+      },
+      {
         "id": "c",
-        "text": "Mark the service `providedIn: 'root'`"
+        "text": "Use `RenderMode.Prerender`"
       },
       {
         "id": "d",
-        "text": "Use `RenderMode.Prerender`"
+        "text": "Mark the service `providedIn: 'root'`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Services have no render to wait for, so they check the platform and return a safe value on the server."
   },
   {
@@ -4863,22 +4863,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Every line ran during the tests, not that results were checked"
-      },
-      {
-        "id": "b",
-        "text": "The app has no bugs"
-      },
-      {
-        "id": "c",
         "text": "Every feature has an end-to-end test"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "All tests are fast"
+      },
+      {
+        "id": "c",
+        "text": "Every line ran during the tests, not that results were checked"
+      },
+      {
+        "id": "d",
+        "text": "The app has no bugs"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Coverage counts executed lines. A test without `expect` still adds coverage."
   },
   {
@@ -4890,22 +4890,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`await fixture.whenStable()` before reading the DOM"
+        "text": "`vi.fn()` around the input"
       },
       {
         "id": "b",
-        "text": "`TestBed.inject(DrinkCard)`"
-      },
-      {
-        "id": "c",
         "text": "A `describe` block"
       },
       {
+        "id": "c",
+        "text": "`TestBed.inject(DrinkCard)`"
+      },
+      {
         "id": "d",
-        "text": "`vi.fn()` around the input"
+        "text": "`await fixture.whenStable()` before reading the DOM"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Angular updates the DOM after the change; the test must wait for it."
   },
   {
@@ -4921,15 +4921,15 @@
       },
       {
         "id": "b",
-        "text": "Make the input optional in production code"
+        "text": "Call `fixture.detectChanges()` before `createComponent`"
       },
       {
         "id": "c",
-        "text": "Delete the test"
+        "text": "Add `provideHttpClientTesting()`"
       },
       {
         "id": "d",
-        "text": "Add `provideHttpClientTesting()`"
+        "text": "Make the input optional in production code"
       }
     ],
     "answer": "a",
@@ -4944,22 +4944,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`providers: [{ provide: DrinkApi, useValue: { list: vi.fn(() => of([])) } }]`"
+        "text": "`TestBed.createComponent(DrinkApi)`"
       },
       {
         "id": "b",
-        "text": "`imports: [vi.mock(DrinkApi)]`"
+        "text": "`providers: [{ provide: DrinkApi, useValue: { list: vi.fn(() => of([])) } }]`"
       },
       {
         "id": "c",
-        "text": "Delete `DrinkApi` before the test"
+        "text": "Pass the fake directly to `TestBed.createComponent(Menu, fakeApi)`"
       },
       {
         "id": "d",
-        "text": "`TestBed.createComponent(DrinkApi)`"
+        "text": "`imports: [vi.mock(DrinkApi)]`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`useValue` gives the component the fake; `vi.fn` records how it was called."
   },
   {
@@ -4971,7 +4971,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The markup details live in one class, so tests survive markup changes"
+        "text": "Harnesses only work with Angular Material"
       },
       {
         "id": "b",
@@ -4979,14 +4979,14 @@
       },
       {
         "id": "c",
-        "text": "Harnesses replace TestBed"
+        "text": "The markup details live in one class, so tests survive markup changes"
       },
       {
         "id": "d",
-        "text": "Harnesses only work with Angular Material"
+        "text": "Harnesses replace TestBed"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Tests call methods such as `getName()`; only the harness knows which element holds the name."
   },
   {
@@ -4998,22 +4998,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Harness methods are async: write `expect(await card.getName())`"
+        "text": "`getName` must be static"
       },
       {
         "id": "b",
-        "text": "`hostSelector` is missing"
-      },
-      {
-        "id": "c",
         "text": "The harness needs `whenStable()` first"
       },
       {
+        "id": "c",
+        "text": "`hostSelector` is missing"
+      },
+      {
         "id": "d",
-        "text": "`getName` must be static"
+        "text": "Harness methods are async: write `expect(await card.getName())`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Every harness method returns a Promise and must be awaited."
   },
   {
@@ -5029,19 +5029,19 @@
       },
       {
         "id": "b",
-        "text": "The request was already flushed"
+        "text": "`provideHttpClient()` is missing"
       },
       {
         "id": "c",
-        "text": "`expectOne` only finds POST requests"
+        "text": "The request was already flushed"
       },
       {
         "id": "d",
-        "text": "`provideHttpClient()` is missing"
+        "text": "`expectOne` only finds POST requests"
       }
     ],
     "answer": "a",
-    "explanation": "Match with a function instead: `expectOne(r => r.url === '/api/drinks' && r.params.get('q') === 'lat')`."
+    "explanation": "Either match the full URL string (`'/api/drinks?q=lat'`) or, when query parameters are passed via `HttpParams` / `{ params }`, match with a predicate: `expectOne(r => r.url === '/api/drinks' && r.params.get('q') === 'lat')`."
   },
   {
     "id": "testing-09",
@@ -5052,11 +5052,11 @@
     "options": [
       {
         "id": "a",
-        "text": "`req.flush('boom', { status: 500, statusText: 'Server Error' })`"
+        "text": "`throw new Error('500')` in the test"
       },
       {
         "id": "b",
-        "text": "`req.error(500)`"
+        "text": "`req.flush('boom', { status: 500, statusText: 'Server Error' })`"
       },
       {
         "id": "c",
@@ -5064,11 +5064,11 @@
       },
       {
         "id": "d",
-        "text": "`throw new Error('500')` in the test"
+        "text": "`req.error(500)`"
       }
     ],
-    "answer": "a",
-    "explanation": "`flush` accepts any status; the subscriber's error callback receives it."
+    "answer": "b",
+    "explanation": "`flush` accepts any HTTP status and delivers it to the subscriber's error callback. `req.error()` is for network `ProgressEvent` failures, not numeric HTTP status codes."
   },
   {
     "id": "testing-10",
@@ -5079,22 +5079,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`cy.get('[data-cy=drink-name]').should(...)`, which retries until it passes"
+        "text": "Replace `cy.wait(2000)` with `setTimeout(..., 2000)`"
       },
       {
         "id": "b",
-        "text": "`cy.wait(5000)`"
+        "text": "Call `cy.reload()` before querying the menu"
       },
       {
         "id": "c",
-        "text": "Run the test twice"
+        "text": "`cy.get('[data-cy=drink-name]').should(...)`, which retries until it passes"
       },
       {
         "id": "d",
-        "text": "Remove the check"
+        "text": "`cy.wait(5000)`"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Assertions retry for up to 4 seconds by default; fixed waits are slow and still flaky."
   },
   {
@@ -5106,22 +5106,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`cy.intercept('GET', '/api/drinks', { fixture: 'drinks.json' })`"
-      },
-      {
-        "id": "b",
-        "text": "`cy.request('/api/drinks')`"
-      },
-      {
-        "id": "c",
         "text": "`cy.session('drinks', ...)`"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "`cy.fixture('/api/drinks')`"
+      },
+      {
+        "id": "c",
+        "text": "`cy.request('/api/drinks')`"
+      },
+      {
+        "id": "d",
+        "text": "`cy.intercept('GET', '/api/drinks', { fixture: 'drinks.json' })`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`cy.intercept` stubs the response; add `.as('drinks')` and `cy.wait('@drinks')` to wait for it."
   },
   {
@@ -5182,11 +5182,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Move `DrinkCard` to `shared/` and import it from there in both features"
+        "text": "Import it from `menu/` directly"
       },
       {
         "id": "b",
-        "text": "Import it from `menu/` directly"
+        "text": "Move `DrinkCard` to `shared/` and import it from there in both features"
       },
       {
         "id": "c",
@@ -5197,7 +5197,7 @@
         "text": "Move the whole ordering feature into `menu/`"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Features must not import each other. Code two features need moves down a layer."
   },
   {
@@ -5209,22 +5209,22 @@
     "options": [
       {
         "id": "a",
-        "text": "A lint rule, such as eslint-plugin-boundaries, that fails on forbidden imports"
-      },
-      {
-        "id": "b",
-        "text": "A note in the README"
-      },
-      {
-        "id": "c",
         "text": "Making every service `@Service()`"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "Moving everything to `shared/`"
+      },
+      {
+        "id": "c",
+        "text": "A lint rule, such as eslint-plugin-boundaries, that fails on forbidden imports"
+      },
+      {
+        "id": "d",
+        "text": "A note in the README"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Rules that only reviews remember get broken; a linter checks every import in the editor and in CI."
   },
   {
@@ -5236,22 +5236,22 @@
     "options": [
       {
         "id": "a",
-        "text": "The same instance, with its old state"
+        "text": "One instance per page"
       },
       {
         "id": "b",
-        "text": "A new instance, starting fresh"
-      },
-      {
-        "id": "c",
         "text": "An NG0201 error"
       },
       {
+        "id": "c",
+        "text": "A new instance, starting fresh"
+      },
+      {
         "id": "d",
-        "text": "One instance per page"
+        "text": "The same instance, with its old state"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Route injectors are kept after navigating away unless `withAutoCleanupInjectors()` is added to `provideRouter`."
   },
   {
@@ -5267,19 +5267,19 @@
       },
       {
         "id": "b",
-        "text": "With `@Service()` in root"
-      },
-      {
-        "id": "c",
         "text": "In each page component's `providers`"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "In `app.config.ts`"
+      },
+      {
+        "id": "d",
+        "text": "With `@Service()` in root"
       }
     ],
     "answer": "a",
-    "explanation": "A route's providers create one instance for that route and its children. Component providers would give each page its own."
+    "explanation": "A route's providers (paired with `@Service({ autoProvided: false })`) create one instance for that route and its children. Component providers would give each page its own."
   },
   {
     "id": "arch-07",
@@ -5290,11 +5290,11 @@
     "options": [
       {
         "id": "a",
-        "text": "No: a modular monolith gives the code isolation without the runtime costs"
+        "text": "Only if they use Angular Elements"
       },
       {
         "id": "b",
-        "text": "Yes: micro frontends always scale better"
+        "text": "No: a modular monolith gives the code isolation without the runtime costs"
       },
       {
         "id": "c",
@@ -5302,10 +5302,10 @@
       },
       {
         "id": "d",
-        "text": "Only if they use Angular Elements"
+        "text": "Yes: micro frontends always scale better"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Micro frontends pay off when several teams must release independently."
   },
   {
@@ -5317,7 +5317,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Old files stay available for rollback, and caches never mix versions"
+        "text": "Angular requires it"
       },
       {
         "id": "b",
@@ -5325,14 +5325,14 @@
       },
       {
         "id": "c",
-        "text": "It makes the bundle smaller"
+        "text": "Old files stay available for rollback, and caches never mix versions"
       },
       {
         "id": "d",
-        "text": "Angular requires it"
+        "text": "It makes the bundle smaller"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Overwriting one URL makes rollbacks impossible and lets caches serve stale copies."
   },
   {
@@ -5340,27 +5340,27 @@
     "topic": "architecture",
     "lesson": "angular-elements",
     "type": "single-choice",
-    "prompt": "A custom element wraps a component with `maxStars = input(5)`. Which HTML sets it?",
+    "prompt": "A custom element wraps a component with `maxStars = input(5, { transform: numberAttribute })`. Which HTML sets it?",
     "options": [
       {
         "id": "a",
-        "text": "`<cafe-rating max-stars=\"3\">`"
+        "text": "`<cafe-rating input-maxStars=\"3\">`"
       },
       {
         "id": "b",
-        "text": "`<cafe-rating maxstars=\"3\">`"
-      },
-      {
-        "id": "c",
         "text": "`<cafe-rating [maxStars]=\"3\">`"
       },
       {
+        "id": "c",
+        "text": "`<cafe-rating maxstars=\"3\">`"
+      },
+      {
         "id": "d",
-        "text": "`<cafe-rating input-maxStars=\"3\">`"
+        "text": "`<cafe-rating max-stars=\"3\">`"
       }
     ],
-    "answer": "a",
-    "explanation": "Inputs become dashed attributes and camelCase properties."
+    "answer": "d",
+    "explanation": "Inputs become dashed HTML attributes and camelCase JS properties (`numberAttribute` converts the attribute string `\"3\"` to the number `3`)."
   },
   {
     "id": "arch-10",
@@ -5398,22 +5398,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`ng update` also runs migrations that rewrite your code for the new version"
+        "text": "`ng update` downloads faster"
       },
       {
         "id": "b",
-        "text": "npm cannot install Angular"
+        "text": "`ng update` also runs migrations that rewrite your code for the new version"
       },
       {
         "id": "c",
-        "text": "`ng update` downloads faster"
+        "text": "`npm install` cannot update `package.json` dependencies"
       },
       {
         "id": "d",
         "text": "There is no difference"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "npm only changes package versions; migrations update code that uses renamed or removed APIs."
   },
   {
@@ -5425,22 +5425,22 @@
     "options": [
       {
         "id": "a",
-        "text": "Runs the library's setup schematic to configure the project"
+        "text": "Nothing"
       },
       {
         "id": "b",
-        "text": "Installs a different package"
-      },
-      {
-        "id": "c",
         "text": "Updates Angular to the latest version"
       },
       {
+        "id": "c",
+        "text": "Runs the library's setup schematic to configure the project"
+      },
+      {
         "id": "d",
-        "text": "Nothing"
+        "text": "Installs a different package"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "`ng add` installs the package and then runs its setup; `--dry-run` previews the changes."
   },
   {
@@ -5452,22 +5452,22 @@
     "options": [
       {
         "id": "a",
-        "text": "A compile error: '\"XL\"' is not assignable to type 'Size'"
-      },
-      {
-        "id": "b",
         "text": "It compiles; unions are only hints"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "A runtime error when the line runs"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "`s` becomes `undefined`"
+      },
+      {
+        "id": "d",
+        "text": "A compile error: '\"XL\"' is not assignable to type 'Size'"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "A union of literals lists exactly the allowed values, checked at compile time."
   },
   {
@@ -5483,15 +5483,15 @@
       },
       {
         "id": "b",
-        "text": "Write `state.drinks!`"
+        "text": "It is always available"
       },
       {
         "id": "c",
-        "text": "Cast with `as any`"
+        "text": "Write `state.drinks!`"
       },
       {
         "id": "d",
-        "text": "It is always available"
+        "text": "Cast with `as any`"
       }
     ],
     "answer": "a",
@@ -5506,22 +5506,22 @@
     "options": [
       {
         "id": "a",
-        "text": "So a new, unhandled state becomes a compile error"
-      },
-      {
-        "id": "b",
         "text": "To make the switch faster"
       },
       {
+        "id": "b",
+        "text": "So a new, unhandled state becomes a compile error"
+      },
+      {
         "id": "c",
-        "text": "To catch runtime exceptions"
+        "text": "Angular requires it in templates"
       },
       {
         "id": "d",
-        "text": "Angular requires it in templates"
+        "text": "To catch runtime exceptions"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "Only when every case is handled is nothing left for `never`; otherwise the error names the missing case."
   },
   {
@@ -5533,23 +5533,23 @@
     "options": [
       {
         "id": "a",
-        "text": "`unknown`"
-      },
-      {
-        "id": "b",
-        "text": "`any`"
-      },
-      {
-        "id": "c",
         "text": "`never`"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "`object`"
+      },
+      {
+        "id": "c",
+        "text": "`unknown`"
+      },
+      {
+        "id": "d",
+        "text": "`any`"
       }
     ],
-    "answer": "a",
-    "explanation": "`unknown` accepts anything but cannot be used until narrowed; `any` turns checks off."
+    "answer": "c",
+    "explanation": "`unknown` accepts anything (including primitives like `null` or strings that `JSON.parse` can return, unlike `object`) and forces narrowing before use; `any` turns checks off."
   },
   {
     "id": "tsadv-05",
@@ -5597,22 +5597,22 @@
     "options": [
       {
         "id": "a",
-        "text": "`const paths = { home: '/' } satisfies Record<string, string>`"
-      },
-      {
-        "id": "b",
         "text": "`as Record<string, string>`"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "`Partial<Record<string, string>>`"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "Remove all types"
+      },
+      {
+        "id": "d",
+        "text": "`const paths = { home: '/' } satisfies Record<string, string>`"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "`satisfies` checks the value against the type but keeps the object's own, more precise type."
   },
   {
@@ -5628,15 +5628,15 @@
       },
       {
         "id": "b",
-        "text": "`string`"
-      },
-      {
-        "id": "c",
         "text": "`number`"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "`readonly string[]`"
+      },
+      {
+        "id": "d",
+        "text": "`string`"
       }
     ],
     "answer": "a",
@@ -5651,11 +5651,11 @@
     "options": [
       {
         "id": "a",
-        "text": "On a signal that starts as `null` but will hold a drink"
+        "text": "Never; inference is always enough"
       },
       {
         "id": "b",
-        "text": "On every local variable"
+        "text": "On a signal that starts as `null` but will hold a drink"
       },
       {
         "id": "c",
@@ -5663,10 +5663,10 @@
       },
       {
         "id": "d",
-        "text": "Never; inference is always enough"
+        "text": "On every local variable"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "explanation": "`signal(null)` would have the type `null` only. Annotate boundaries and empty starts; infer the rest."
   }
 ]

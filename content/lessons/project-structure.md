@@ -44,14 +44,15 @@ cafe/
 └── tsconfig.json        settings for TypeScript (plus two more tsconfig files)
 ```
 
-You will also see `.vscode/`, `.editorconfig`, `.gitignore`, `.prettierrc` and `README.md`. They
-hold settings for your editor and tools, and you can ignore them for now.
+You will also see `.vscode/`, `.editorconfig`, `.gitignore`, `package-lock.json` and `README.md`.
+They hold settings for your editor, git and npm (Prettier settings live inside `package.json`), and
+you can ignore them for now.
 
 ## The App component's files
 
-> **Key idea:** one component = **three files** with the same name.
+> **Key idea:** one component = **three main files** with the same name (plus an optional `.spec.ts` test file).
 
-The page you saw at `localhost:4200` is the **App** component. It is made of three files:
+The page you saw at `localhost:4200` is the **App** component. It is made of three main files:
 
 | File | Holds | Written in |
 |---|---|---|
@@ -96,7 +97,7 @@ whenever `node_modules/` is missing.
 ## Recap
 
 - Your own code lives in `src/`, and most of it in `src/app/`.
-- A component is three files with the same name: code (`.ts`), template (`.html`), styles (`.css`).
+- A component is three main files with the same name: code (`.ts`), template (`.html`), styles (`.css`) (plus an optional `.spec.ts` test file).
 - `index.html`, `main.ts` and `app.config.ts` start the app; lesson 1.4 shows how.
 - `node_modules/` belongs to npm: never edit it.
 

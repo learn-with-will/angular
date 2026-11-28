@@ -88,7 +88,15 @@ times: this.fb.group({ ordered: ['09:00'], pickup: ['09:15'] }, { validators: pi
 ```
 
 **Result:** a pickup of *08:30* puts `{ pickupTooEarly: true }` on `times.errors`, not on either field.
-The text times compare correctly as long as both use the same `HH:mm` format.
+The text times compare correctly as long as both use the same `HH:mm` format. Display the group error in
+the template:
+
+```html
+<!-- src/app/order-form/order-form.html -->
+@if (order.controls.times.touched && order.controls.times.hasError('pickupTooEarly')) {
+  <p>Pickup must be after the order time.</p>
+}
+```
 
 ## Async validators
 
@@ -102,12 +110,24 @@ export const nameFree: AsyncValidatorFn = (control) =>
   );
 ```
 
-This one pretends to ask a server and answers after 300 ms. Chapter 14 replaces the timer with a real
-request. Register it separately from the normal validators:
+This example pretends to ask a server and answers after 300 ms. In chapter 14 you can replace the timer
+with an `HttpClient` request returning an `Observable`. `AsyncValidatorFn` accepts either a `Promise` or
+an `Observable` — an `Observable` is preferred for real requests because Angular automatically
+unsubscribes and cancels the previous check if the value changes again (unlike a `Promise`). Async
+validators also run only after all synchronous validators on the control pass. Register them separately:
 
 ```typescript
 // src/app/order-form/order-form.ts (inside group({...}))
 customer: ['', { validators: [Validators.required], asyncValidators: [nameFree], updateOn: 'blur' }],
+```
+
+Show the pending state and async error in the template:
+
+```html
+<!-- src/app/order-form/order-form.html -->
+@let customer = order.controls.customer;
+@if (customer.pending) { <p>Checking name…</p> }
+@if (customer.hasError('taken')) { <p>That name is already taken today.</p> }
 ```
 
 **Result:** after typing *Mai* and leaving the field, `order.status` is `PENDING` for a moment, then
@@ -116,16 +136,17 @@ customer: ['', { validators: [Validators.required], asyncValidators: [nameFree],
 > **You might think:** `[disabled]="order.invalid"` blocks sending until all checks are done.
 >
 > **Actually:** a `PENDING` form is **not** invalid, so the button is enabled while the server is
-> still answering. Use `[disabled]="!order.valid"`, which is false for both `INVALID` and `PENDING`.
+> still answering. Use `[disabled]="!order.valid"`, which is `true` for both `INVALID` and `PENDING`
+> (disabling the button).
 
 ## When validators run
 
 > **Key idea:** `updateOn` chooses **when** a control updates: on each key, on leaving, or on submit.
 
 By default a control updates and validates on every keystroke. `updateOn: 'blur'` waits until the
-user leaves the field; in a test, the value stayed empty while *Lan* was typed and became *Lan* only
-after the field lost focus. That saves server calls for async validators. `updateOn: 'submit'` waits
-for the form to be submitted.
+user leaves the field, so the control's value stays empty while *Lan* is typed and updates to *Lan*
+only after the field loses focus. That saves server calls for async validators. `updateOn: 'submit'`
+waits for the form to be submitted.
 
 ## Common mistakes
 

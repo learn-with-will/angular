@@ -27,34 +27,40 @@ returns, including errors.
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
+let http: HttpTestingController;
+
 beforeEach(() => {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting()],     // ①
   });
+  http = TestBed.inject(HttpTestingController);                       // ②
 });
+afterEach(() => http.verify());                                       // ③
 
 it('loads the drinks', async () => {
-  const http = TestBed.inject(HttpTestingController);                 // ②
   const fixture = TestBed.createComponent(Menu);
-
-  const req = http.expectOne('/api/drinks');                          // ③
+  const req = http.expectOne('/api/drinks');                          // ④
   expect(req.request.method).toBe('GET');
-  req.flush([{ id: 1, name: 'Latte', price: 4 }, { id: 2, name: 'Mocha', price: 5 }]);   // ④
+  req.flush([{ id: 1, name: 'Latte', price: 4 }, { id: 2, name: 'Mocha', price: 5 }]);   // ⑤
 
   await fixture.whenStable();
-  expect(fixture.nativeElement.querySelector('.count').textContent).toBe('2 drinks');
-  http.verify();                                                      // ⑤
+  expect(fixture.nativeElement.querySelector('.count')?.textContent?.trim()).toBe('2 drinks');
 });
 ```
 
-① `provideHttpClientTesting()` replaces the real backend. List it after `provideHttpClient()`.
-② The controller lets the test see and answer requests.
-③ `expectOne` finds exactly one request to this URL, and fails otherwise.
-④ `flush` answers it with this body, as a 200 response.
-⑤ `verify` fails if any request is still unanswered.
+① `provideHttpClient()` sets up `HttpClient` and its pipeline (including any interceptors passed via `provideHttpClient(withInterceptors([...]))`), and listing `provideHttpClientTesting()` after it swaps only the final HTTP backend for the testing controller.
+② The controller lets the test inspect and answer requests.
+③ `verify` in `afterEach` runs after every test and fails if any request is left unanswered.
+④ `expectOne` finds exactly one request to this URL and fails otherwise. You can also check `req.request.body` and `req.request.headers` on the returned request.
+⑤ `flush` answers it with this body, as a 200 response.
 
-**Result:** the test passed: the component received two drinks and showed *2 drinks*. No network was
-used.
+Calling `http.expectOne()` immediately after `TestBed.createComponent(Menu)` assumes `Menu` fires the
+request during construction. If the component triggers the request in `ngOnInit()`, a template `async`
+pipe, or `httpResource()`, call `fixture.detectChanges()` first (or `TestBed.tick()` for
+`httpResource()`) so the request is sent before you assert on it.
+
+**Result:** the test passes: the component receives two drinks and shows *2 drinks*, without using the
+network.
 
 ## Errors
 
@@ -70,24 +76,30 @@ http.expectOne('/api/drinks').flush('boom', { status: 500, statusText: 'Server E
 expect(status).toBe(500);
 ```
 
-**Result:** in a test, the error callback received status 500, exactly as with a failing server.
+**Result:** the error callback receives status 500, just as with a failing server. To simulate a
+low-level network failure (where no HTTP response arrives), call `req.error(new ProgressEvent('error'))`
+instead of `flush`.
 
 ## Matching requests
 
 > **Key idea:** a URL string must match **exactly**, query parameters included.
 
-In a test, the code requested `/api/drinks?q=lat`, and `expectOne('/api/drinks')` failed:
+When your code requests `/api/drinks?q=lat`, calling `expectOne('/api/drinks')` fails with:
 
 > Expected one matching request for criteria "Match URL: /api/drinks", found none. Requests received
 > are: GET /api/drinks?q=lat.
 
-Use a function to match by parts of the request:
+Use a predicate function to match by parts of the request:
 
 ```typescript
-// Inside a test
+// Inside a test (when the call passed { params: { q: 'lat' } } or HttpParams)
 const req = http.expectOne((r) => r.url === '/api/drinks' && r.params.get('q') === 'lat');
 req.flush([]);
 ```
+
+Watch out for how query parameters were supplied: `r.params.get('q')` only matches parameters passed via
+`{ params }` or `HttpParams`. If `?q=lat` was appended directly to the URL string, match
+`r.urlWithParams` or call `http.expectOne('/api/drinks?q=lat')`.
 
 | Method | Use |
 |---|---|
@@ -96,8 +108,8 @@ req.flush([]);
 | `match(function)` | all matching requests, as an array |
 | `verify()` | no unanswered requests remain |
 
-When a request was left open, `verify()` failed with *Expected no open requests, found 1: GET
-/api/drinks*. Calling it at the end of each test, or in `afterEach`, catches requests you did not expect.
+If a request is left open, `verify()` fails with *Expected no open requests, found 1: GET
+/api/drinks*. Calling it in `afterEach` catches unexpected requests across the whole suite.
 
 > **You might think:** `flush` sends the data at once to every subscriber.
 >

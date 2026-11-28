@@ -41,10 +41,10 @@ The star is shorthand for exactly that. Angular rewrites the first line into the
 
 ```html
 <!-- Before: what you write -->
-<button *appUnless="soldOut">Add</button>
+<button *appUnless="soldOut()">Add</button>
 
 <!-- After: what Angular sees -->
-<ng-template [appUnless]="soldOut"><button>Add</button></ng-template>
+<ng-template [appUnless]="soldOut()"><button>Add</button></ng-template>
 ```
 
 ## Try it
@@ -125,13 +125,14 @@ dir -> place: clear()
 `@if (!soldOut()) { <button>Add</button> }` does the same job with no directive. Write a structural
 directive only when one rule repeats in many templates and a short attribute makes them easier to
 read, such as permission or feature-flag checks. An element can carry only **one** structural
-directive with `*`; to combine two, put one on an `<ng-container>` around the element.
+directive with `*`; to combine two, put one on an `<ng-container>` (a grouping element that adds no
+extra DOM node) around the element.
 
 ## Common mistakes
 
 - **The element never appears.** The directive never calls `createEmbeddedView`, or the selector does
   not match the attribute. Check the selector, `'[appUnless]'`, and the condition.
-- **Typed text disappears whenever the condition is re-checked.** The directive clears and recreates
+- **Typed text disappears whenever the effect runs again.** The directive clears and recreates
   the view on every run. Track whether it is shown, as with `shown` above.
 - **The element is gone, and the build warns `NG8116: A structural directive 'appUnless' was used in the template without a corresponding import`.**
   Add `Unless` to the component's `imports`.

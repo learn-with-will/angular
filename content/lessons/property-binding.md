@@ -55,8 +55,9 @@ exactly what `disabled` needs.
 
 > **You might think:** `disabled="{{ soldOut }}"` does the same job.
 >
-> **Actually:** it turns the value into text. With `soldOut` set to `false`, the button stays
-> **disabled**: the attribute is there, and that is all the browser checks.
+> **Actually:** interpolation turns `false` into the string `"false"` and assigns that non-empty
+> string to the button's `disabled` DOM property. JavaScript treats any non-empty string as truthy,
+> so the button stays **disabled**.
 
 ## Attribute binding
 
@@ -138,7 +139,7 @@ What do you want to set?
 ## Recap
 
 - `[property]="expression"` sets an element's property and keeps the value's type.
-- `[attr.name]` binds attributes that have no property, such as `colspan` and ARIA attributes.
+- `[attr.name]` binds attributes that have no property, such as `colspan`, SVG attributes, and traditionally ARIA attributes.
 - `[class.name]` and `[class]="{ … }"` add classes while a condition is true; static classes stay.
 - `[style.property]` and `[style.width.px]` set single styles from data.
 

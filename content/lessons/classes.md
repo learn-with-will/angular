@@ -89,8 +89,9 @@ constructor still runs at that moment, which is why lesson 6.1 starts a timer th
 
 | Word | Means | In Angular code |
 |---|---|---|
+| `public` (default if omitted) | Any code may use it | Methods or fields meant for outside code |
 | `private` | Only this class's own code may use it | Data no one else should touch |
-| `protected` | This class, and classes built on it | What the component's template shows (the Angular style guide's choice) |
+| `protected` | This class, and classes built on it | What the component's template shows: Angular lets a component's template read `protected` members while hiding them from other TypeScript classes |
 | `readonly` | It can be set once, never replaced | Most fields of a component |
 
 Try to reach the list from outside: add `console.log(order.drinks);` below the other lines.

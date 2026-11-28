@@ -70,7 +70,7 @@ still hold `4.5`, the `Date` and `0.15`.
 | `percent` | `PercentPipe` | `{{ 0.15 \| percent }}` | 15% |
 | `number` | `DecimalPipe` | `{{ 4.666 \| number: '1.1-1' }}` | 4.7 |
 | `uppercase`, `titlecase` | `UpperCasePipe`, `TitleCasePipe` | `{{ 'caramel macchiato' \| titlecase }}` | Caramel Macchiato |
-| `slice` | `SlicePipe` | `{{ drinks \| slice: 0 : 2 }}` | the first two items |
+| `slice` | `SlicePipe` | `@for (d of drinks \| slice: 0 : 2; track d.id)` | the first two items |
 | `json` | `JsonPipe` | `{{ order \| json }}` | the object as text, for debugging |
 
 The template name and the class name do not always match: `number` is `DecimalPipe`. Let your editor
@@ -99,7 +99,8 @@ is why $4.50 is rounded to $5. Date formats are either names (`'short'`, `'mediu
 > **Key idea:** pipes run **left to right**; each one gets the previous one's result.
 
 `{{ ordered | date: 'fullDate' | uppercase }}` shows *WEDNESDAY, NOVEMBER 25, 2026*: `date` makes the
-text, then `uppercase` changes it.
+text, then `uppercase` changes it (remember to add `UpperCasePipe` to `imports` too). Built-in pipes
+also handle `null` and `undefined` safely, returning empty output instead of throwing.
 
 ## Locales
 
@@ -109,17 +110,18 @@ By default the pipes format for the United States (`en-US`). To format the Germa
 German locale data and pass `'de'` as the pipe's last argument:
 
 ```typescript
-// src/app/receipt/receipt.ts (top of the file, below the imports)
+// src/app/app.config.ts (or main.ts, at the top of the file)
 import { registerLocaleData } from '@angular/common';
 import localeDe from '@angular/common/locales/de';
 
 registerLocaleData(localeDe);
 ```
 
-`{{ 1234.5 | number: '' : 'de' }}` then shows *1.234,5*, and
-`{{ price | currency: 'EUR' : 'symbol' : '1.2-2' : 'de' }}` shows *4,50 €*. To switch the whole app,
-provide the locale once at startup with `{ provide: LOCALE_ID, useValue: 'de' }` in `app.config.ts`
-(chapter 11 explains providers).
+`{{ 1234.5 | number: undefined : 'de' }}` then shows *1.234,5* (`undefined` skips the optional digits
+argument), and `{{ price | currency: 'EUR' : 'symbol' : '1.2-2' : 'de' }}` shows *4,50 €*. To switch
+the whole app, provide `{ provide: LOCALE_ID, useValue: 'de' }` (importing `LOCALE_ID` from
+`@angular/core`) in `app.config.ts` (chapter 11 explains providers) — `registerLocaleData(localeDe)`
+in `app.config.ts` or `main.ts` is still required alongside it to avoid `NG0701`.
 
 > **You might think:** `currency: 'EUR'` converts dollars to euros.
 >

@@ -38,7 +38,9 @@ export class DrinkDetail {
 ```
 
 ① The function builds the address. Because it reads the `id` signal, the resource sends a new request
-whenever `id` changes, like a `computed`.
+whenever `id` changes (like a `computed`), automatically cancelling any previous in-flight request so
+an older response never overwrites a newer one. Like `inject()`, `httpResource()` must be called in an
+injection context (a field initializer or constructor), or given an explicit `{ injector }` option.
 
 ```html
 <!-- src/app/drink-detail/drink-detail.html -->
@@ -60,24 +62,29 @@ whenever `id` changes, like a `computed`.
 | Signal | Value |
 |---|---|
 | `value()` | the data; **throws** while the resource is in the error state |
-| `hasValue()` | `true` when there is data to read |
+| `hasValue()` | `true` when there is data to read; narrows `value()` from `T | undefined` to `T` |
 | `isLoading()` | `true` while a request is running |
 | `error()` | the error, or `undefined` |
 | `status()` | `'loading'`, `'resolved'`, `'error'`, and a few more |
 
-In a test, drink 1 gave `status()` *resolved* and `hasValue()` *true*; drink 99 gave *error*, *false*
-and the message `Http failure response for …/api/drinks/99: 404 Not Found`.
+For an existing drink like `/api/drinks/1`, `status()` becomes `'resolved'` and `hasValue()` is `true`;
+for a missing drink like `/api/drinks/99`, `status()` becomes `'error'`, `hasValue()` is `false`, and
+`error()` holds the `HttpErrorResponse`.
 
 > **You might think:** `{{ drink.value()?.name }}` is safe, because of the `?.`.
 >
 > **Actually:** in the error state, `value()` does not return `undefined`; it **throws**: *Resource is
 > currently in an error state*. Check `hasValue()` or `error()` first, as in the template above.
 
-## Reloading
+## Reloading and options
 
-`drink.reload()` sends the same request again, for a **Try again** button. A resource also uses your
-interceptors: in the test, a reload passed through the log and auth interceptors like any other
-request.
+`drink.reload()` sends the same request again, for a **Try again** button. A resource also runs through
+your registered interceptors (such as logging and auth) like any other HTTP request.
+
+When you need query parameters or headers, return a request object instead of a string —
+`() => ({ url: '/api/drinks', params: { sort: this.sort() } })`. You can also pass an options object as
+the second argument: `defaultValue` supplies a fallback before data arrives, and `parse` lets you
+validate or transform the server's JSON at runtime.
 
 ## httpResource or HttpClient?
 

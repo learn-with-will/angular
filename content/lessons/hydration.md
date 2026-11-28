@@ -32,7 +32,8 @@ New projects created with `--ssr` already have it:
 provideClientHydration(),
 ```
 
-In Angular 22, this one call also turns on:
+Import `provideClientHydration` (and its `with*` feature functions below) from
+`@angular/platform-browser`. In Angular 22, this one call also turns on:
 
 | Feature | What it does |
 |---|---|
@@ -40,41 +41,45 @@ In Angular 22, this one call also turns on:
 | incremental hydration | lets parts of the page wait before they hydrate (below) |
 | event replay | records clicks made before hydration finished, and replays them after |
 
-In a test, the browser console reported: *Angular hydrated 4 component(s) and 36 node(s), 0
-component(s) were skipped.*
+When hydration succeeds, the browser console logs a summary such as: *Angular hydrated 4 component(s)
+and 36 node(s), 0 component(s) were skipped.*
 
 ## Mismatches
 
 > **Key idea:** hydration needs the browser's DOM to **match** what the server **rendered**.
 
 Angular expects each node where its template says. When the DOM differs, hydration fails for that
-component with an NG0500 error. In a test, a template contained a table without `<tbody>`:
+component with an `NG0500` error. A classic example is a `<table>` without `<tbody>`: omitting `<tbody>`
+is valid HTML5, so the browser implicitly inserts `<tbody>` when parsing the HTML, whereas Angular's
+server template did not create one:
 
 ```html
-<!-- Before: the browser adds <tbody> when it reads the HTML -->
+<!-- Before: valid HTML5, but the browser implicitly inserts <tbody> -->
 <table><tr><td>Latte</td></tr></table>
 ```
 
 ```html
-<!-- After: valid HTML, the same on server and browser -->
+<!-- After: explicit <tbody> matches what the browser creates -->
 <table><tbody><tr><td>Latte</td></tr></tbody></table>
 ```
 
-The console showed: *NG0500: During hydration Angular expected &lt;tr&gt; but found &lt;tbody&gt;.*
+The console shows: *NG0500: During hydration Angular expected &lt;tr&gt; but found &lt;tbody&gt;.*
 
 | Cause | Fix |
 |---|---|
-| invalid HTML that the browser repairs, such as a `<div>` inside a `<p>` | write valid HTML |
+| HTML that the browser normalizes or repairs, such as omitting `<tbody>` or putting a `<div>` inside a `<p>` | write explicit, valid HTML |
 | code that changes the DOM directly (`innerHTML`, `appendChild`) | let the template render it |
 | a script or library that rewrites markup | move it to `afterNextRender`, or mark the host `ngSkipHydration` |
 
 `ngSkipHydration` on a component's host makes Angular render that component again from scratch.
 It is a last resort: that part loses the benefit of hydration.
 
-> **You might think:** any difference between server and browser output is a mismatch.
+> **You might think:** the browser can freely render a different `@if` branch during hydration.
 >
-> **Actually:** in a test, an `@if` that chose a different branch in the browser hydrated without an
-> error. Mismatches come from the DOM structure not matching the template, not from values.
+> **Actually:** updating values **after** hydration (for example, inside `afterNextRender`, lesson 19.3)
+> is safe, whereas choosing different `@if` branches at hydration time forces Angular to tear down and
+> rebuild the server DOM — causing flicker and risking `NG0500`. Keep the initial server and browser
+> DOM structure identical.
 
 ## The HTTP transfer cache
 
@@ -90,13 +95,14 @@ srv -> br: HTML + the response in a script tag
 note br: HttpClient finds it: no second request
 ```
 
-In a test, the prerendered page contained `<script id="ng-state" type="application/json">` with the
-drinks, and the browser showed all four without calling the API.
+The server embeds the cached responses in `<script id="ng-state" type="application/json">` inside the
+HTML, so `HttpClient` reads them directly during startup without calling the API a second time.
 
-The cache covers `GET`, `HEAD` and `QUERY` requests, during the first load only. Requests with an
-`Authorization`, `Proxy-Authorization` or `Cookie` header are never cached, because their answers may
-be private, and the HTML can be read by anyone who loads the page. Configure it with
-`withHttpTransferCacheOptions(...)`, or turn it off with `withNoHttpTransferCache()`.
+The cache covers `GET`, `HEAD`, and `QUERY` (safe read requests with a body), during the first load
+only. Requests with an `Authorization`, `Proxy-Authorization` or `Cookie` header are never cached,
+because their answers may be private, and the HTML can be read by anyone who loads the page. Configure
+it globally with `withHttpTransferCacheOptions(...)`, opt out per request with `{ transferCache: false }`
+in `HttpClient` options, or turn it off with `withNoHttpTransferCache()` (from `@angular/platform-browser`).
 
 ## Incremental hydration
 
@@ -111,7 +117,8 @@ be private, and the HTML can be read by anyone who loads the page. Configure it 
 
 The server renders the reviews as HTML, so the customer sees them at once. Their JavaScript is
 downloaded and hydrated only when they scroll into view. Triggers work as in lesson 17.3, with
-`hydrate` in front.
+`hydrate` in front — including `@defer (hydrate never)` for purely static content that never needs to
+become interactive on the client.
 
 ## Common mistakes
 

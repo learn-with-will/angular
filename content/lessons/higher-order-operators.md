@@ -44,13 +44,15 @@ protected readonly results = toSignal(                        // ①
 ② For each term, start a request. When a new term arrives, `switchMap` **cancels** the request still
 running for the old one.
 
-**Result:** results always belong to the last term the customer typed, never to an older one.
+**Result:** results always belong to the last term the customer typed, never to an older one. (In
+production, also handle errors on the inner request with `catchError`, shown in lesson 15.5, so one
+failed search does not end the outer stream.)
 
 ## Four policies
 
 > **Key idea:** **switch**, **merge**, **concat** or **exhaust**: cancel the old, run all, queue, or ignore the new.
 
-In a test, a slow request for *la* (300 ms) was followed 50 ms later by a fast one for *lat* (100 ms):
+Suppose a slow request for *la* (300 ms) is followed 50 ms later by a fast one for *lat* (100 ms):
 
 | Operator | Policy | Results, in order |
 |---|---|---|
@@ -58,6 +60,8 @@ In a test, a slow request for *la* (300 ms) was followed 50 ms later by a fast o
 | `mergeMap` | run them all at once | `lat`, then `la` (the slow, old one last!) |
 | `concatMap` | wait for each to finish, in order | `la`, then `lat` |
 | `exhaustMap` | ignore new values while one is running | `la` only |
+
+In older RxJS code you may also see `flatMap` — it is a deprecated alias for `mergeMap`.
 
 ```tree
 What should happen when a new value arrives while the last one is still running?
@@ -90,18 +94,27 @@ constructor() {
 ① While an order request is running, further clicks are ignored, so a double-click places one order.
 ② Stop listening when the component is removed (lesson 15.5).
 
-The button calls `this.orderClicks.next()`.
+The button calls `this.orderClicks.next()`. Attach `catchError` inside the inner `this.api.order(...)`
+call (lesson 15.5) so one failed submission does not stop the button from working on the next click.
+
+**Never use `switchMap` for writes or mutations (`POST`, `PUT`, `DELETE`).** Cancelling the client
+subscription stops listening for the response, not necessarily what the server already processed, which
+can leave partial or duplicate writes. Use `exhaustMap` (ignore new clicks while saving) or `concatMap`
+(queue writes in order) instead.
 
 > **You might think:** `mergeMap` is the safe default, because it never drops anything.
 >
 > **Actually:** for searches it lets an old, slow answer arrive last and overwrite the right one, as
-> in the test above. Choose by the policy you need; for reading the latest data, that is `switchMap`.
+> shown in the table above. Choose by the policy you need: `switchMap` for reading the latest data,
+> `exhaustMap` or `concatMap` for writes.
 
 ## Common mistakes
 
 - **Old search results flash after new ones.** The chain uses `mergeMap`. Use `switchMap`.
 - **A double-click places two orders.** The click starts a request each time. Use `exhaustMap`, and
   disable the button while sending.
+- **Using `switchMap` for a `POST`, `PUT` or `DELETE`.** Cancelling a write leaves server state
+  uncertain. Use `exhaustMap` or `concatMap`.
 - **`subscribe` inside `subscribe`.** A request started inside another subscription cannot be cancelled
   or ordered. Use a mapping operator instead.
 

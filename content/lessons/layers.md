@@ -36,8 +36,8 @@ features -> core: may import
 | From | May import | Must not import |
 |---|---|---|
 | a feature | `shared`, `core`, libraries | another feature |
-| `shared` | other `shared` code, libraries | any feature |
-| `core` | libraries, its own files | any feature |
+| `shared` | other `shared` code, libraries | any feature, `core` services/state |
+| `core` | libraries, its own files | any feature, `shared` UI |
 
 Why forbid feature-to-feature imports?
 
@@ -75,10 +75,10 @@ from one feature to another, use routes, not imports.
 
 > **Key idea:** a rule only code review remembers will be broken; let a **linter** check it.
 
-ESLint plugins can fail the build when an import crosses a forbidden boundary. Two common ones are
-`eslint-plugin-boundaries` and, in Nx workspaces, `@nx/enforce-module-boundaries`. You describe the
-layers once, for example by folder, and every forbidden import becomes a lint error in the editor and
-in CI.
+Lint tools can fail the build when an import crosses a forbidden boundary. Common choices are
+`eslint-plugin-boundaries`, Sheriff (`@softarc/sheriff-core`), and—in Nx workspaces—`@nx/enforce-module-boundaries`.
+You describe the layers once, for example by folder, and every forbidden import becomes a lint error in
+the editor and in CI.
 
 ## Architecture smells
 
@@ -90,7 +90,7 @@ in CI.
 | `shared/` imports from a feature | a "shared" component needs a feature store | move it into that feature, or pass data by inputs |
 | every page imported eagerly in `app.routes.ts` | one big initial bundle | lazy routes per feature (lesson 12.3) |
 | per-feature state in `core/` | state leaks between features and never resets | provide it on the feature's route (lesson 21.3) |
-| circular imports | odd `undefined` values at startup | find the cycle and move the common part down |
+| circular imports | odd `undefined` values at startup (or `NG0200: Circular dependency in DI`) | find the cycle and move the common part down |
 
 > **You might think:** a `shared` component that injects the cart store is still shared, because two
 > features use it.

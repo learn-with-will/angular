@@ -66,15 +66,18 @@ A query is a signal. Before the view exists, there is nothing to find:
 | `viewChild.required('box')` | reading it is an error | the element |
 
 Read a required query in the constructor, and the build stops:
-`NG8118: 'box' is a required 'viewChild' and does not have a value in this context.` That is why the
-focus call sits inside `afterNextRender`. Use `viewChild()` without `.required` when the element is
-inside an `@if` and may be missing; then check for `undefined` before using it.
+`NG8118: 'box' is a required 'viewChild' and does not have a value in this context.` View queries are
+**also unavailable in `ngOnInit`** (the view is not built yet): an optional `viewChild()` returns
+`undefined`, and `viewChild.required()` throws runtime error `NG0950`. Read view queries in
+`ngAfterViewInit`, `afterNextRender`, an `effect()`, or an event handler. Use `viewChild()` without
+`.required` when the element is inside an `@if` and may be missing; then check for `undefined` before
+using it.
 
 ## Querying a child component
 
 > **Key idea:** query a **component class**, and you get the **component object** with its methods.
 
-The menu has a button *I have a promo code* that should put the cursor in the panel's field. The
+The menu has a button *Search drinks* that should put the cursor in the panel's field. The
 panel offers a public method:
 
 ```typescript
@@ -122,8 +125,13 @@ protected readonly cards = contentChildren(DrinkCard);
 <ng-content />
 ```
 
-**Result:** with two cards projected, the panel shows *2 drinks*. `contentChildren` gives a signal
-that holds a read-only list of all matches; `contentChild` gives the first one.
+**Result:** with two cards projected directly inside `<app-panel>`, the panel shows *2 drinks*.
+`contentChildren` gives a signal that holds a read-only list of all matches; `contentChild` gives the
+first one.
+
+By default, `contentChildren(DrinkCard)` only finds **direct projected children**. If the projected
+cards are wrapped inside another element (such as `<div class="cards">`), pass `{ descendants: true }`:
+`contentChildren(DrinkCard, { descendants: true })`.
 
 | | Searches | One / all |
 |---|---|---|
@@ -132,10 +140,13 @@ that holds a read-only list of all matches; `contentChild` gives the first one.
 
 ## Common mistakes
 
-- **`NG8118: … is a required 'viewChild' and does not have a value in this context.`** A required query
-  is read in the constructor. Read it in `afterNextRender`, in an event handler, or in `ngAfterViewInit`.
-- **The query stays `undefined`.** It searches the wrong place: projected content needs
-  `contentChild`, the component's own template needs `viewChild`. Check the `#name` too.
+- **`NG8118` (in the constructor) or runtime `NG0950` (in `ngOnInit`).** A required view query is
+  read before the template is built. Read it in `ngAfterViewInit`, `afterNextRender`, an `effect()`,
+  or an event handler.
+- **The query stays `undefined` or empty.** Check that you are searching the right place: projected
+  content needs `contentChild`/`contentChildren`, while the component's own template needs
+  `viewChild`/`viewChildren`. Also check the `#name` spelling, and pass `{ descendants: true }` if
+  projected matches sit inside a wrapper element.
 - **`TS2339: Property 'focus' does not exist on type 'ElementRef<HTMLInputElement>'`.** The code calls
   `this.box().focus()`. The element is inside the wrapper: `this.box().nativeElement.focus()`.
 

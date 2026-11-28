@@ -58,6 +58,7 @@ private readonly terms = new Subject<string>();          // ①
 
 protected readonly searches$ = this.terms.pipe(
   map((term) => term.trim()),
+  filter((term) => term.length > 1),
   debounceTime(300),                                     // ②
   distinctUntilChanged(),                                // ③
 );
@@ -67,23 +68,26 @@ onInput(term: string): void {
 }
 ```
 
-① A `Subject` is an Observable you can push values into with `next`, here from the input's event.
+① A `Subject` is an Observable you can push values into with `next`, here from the input's event (a
+`BehaviorSubject` works the same way, except it holds an initial value and replays the latest value to
+new subscribers).
 ② Pass a value only after 300 ms without a new one.
 ③ Skip a value equal to the previous one that passed.
 
-**Result:** in a test, typing *l*, *la*, *lat* quickly, pausing, then typing *latt* and back to *lat*,
-let exactly one value through: *lat*. The second *lat* was the same as the last one, so
-`distinctUntilChanged` dropped it.
+**Result:** typing *l*, *la*, *lat* quickly, pausing, then quickly typing *latt* and deleting back to
+*lat* within the 300 ms window lets exactly one value through: *lat*. Because the second settled value
+is still *lat*, `distinctUntilChanged` drops it.
 
 | Operator | Lets a value through | Good for |
 |---|---|---|
 | `debounceTime(ms)` | after `ms` of silence | search boxes |
 | `throttleTime(ms)` | the first one, then nothing for `ms` | a button pressed repeatedly |
 | `distinctUntilChanged()` | only if it differs from the previous one | avoiding repeats |
+| `startWith(x)` | `x` immediately, before the source emits | giving a stream an initial value |
 | `take(n)` | the first `n` values, then completes | "only the first click" |
 
-In a test, clicks at 0, 100, 200 and 400 ms through `throttleTime(300)` let through the first and the
-last.
+For example, clicks at 0, 100, 200 and 400 ms through `throttleTime(300)` let through only the first
+(0 ms) and the last (400 ms).
 
 ## Your own operator
 

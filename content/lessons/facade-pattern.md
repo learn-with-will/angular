@@ -68,7 +68,10 @@ export class OrdersFacade {
 
 The page now has no `HttpClient`, no `subscribe` and no error handling. It calls `orders.load()` once
 and reads `orders.orders()`. Because the facade is created once for the app, the dashboard widget reads
-the same list.
+the same list. Note that overlapping `load()` calls can race if a second call starts before the first
+finishes — for requests that can overlap, reach for `httpResource` or `switchMap` with `rxMethod`
+(lesson 16.4). A facade can also sit in front of an NgRx SignalStore (lesson 16.4) or NgRx Store
+(lesson 16.5), hiding the library behind the same front door.
 
 ## Optimistic updates
 
@@ -98,16 +101,25 @@ note facade: the order is put back, with a message @red
 ```typescript
 // src/app/orders/orders-facade.ts (inside the class)
 cancel(id: number): void {
-  const before = this.state().orders;                              // ①
-  this.patch({ orders: before.filter((o) => o.id !== id), error: null });
+  const orders = this.state().orders;
+  const index = orders.findIndex((o) => o.id === id);
+  if (index === -1) return;
+  const removed = orders[index];                                          // ①
+  this.patch({ orders: orders.filter((o) => o.id !== id), error: null });
   this.api.cancel(id).subscribe({
-    error: () => this.patch({ orders: before, error: 'Could not cancel the order.' }),   // ②
+    error: () =>
+      this.state.update((s) => ({                                         // ②
+        ...s,
+        orders: [...s.orders.slice(0, index), removed, ...s.orders.slice(index)],
+        error: 'Could not cancel the order.',
+      })),
   });
 }
 ```
 
-① Keep the old list. Because updates build new arrays, `before` is never changed.
-② On failure, put the old list back.
+① Keep only the removed order and its original index, not a snapshot of the whole array.
+② On failure, insert only that order back into the current list. Restoring a whole-array snapshot would
+race if the customer cancelled a second order while the first request was still in flight.
 
 Use optimistic updates for actions that usually succeed and are easy to undo, such as removing or
 renaming. Do not use them for payments, where the screen must not claim success before the server does.
@@ -116,12 +128,12 @@ renaming. Do not use them for payments, where the screen must not claim success 
 
 > **Key idea:** a facade helps only while it **hides** things; each leak gives the details back to the components.
 
-| Leak | Problem | Fix |
+| Leak or smell | Problem | Fix |
 |---|---|---|
 | `readonly orders = signal([])` (public, writable) | any component can call `set` | keep it private; expose `computed` or `asReadonly()` |
 | `getOrders()`, `postOrder()` | the names reveal HTTP | intent names: `load()`, `place()` |
 | returning the raw `Observable` of a request | components subscribe and map again | update state inside; expose signals |
-| one facade for the whole app | a huge class everyone depends on | one facade per feature |
+| one "god facade" for the whole app | over-broad scope: a huge class everyone depends on | one facade per feature |
 
 A quick test: read a component that uses the facade. If it mentions URLs, response shapes, `subscribe`
 or `set`, something leaked.
@@ -130,8 +142,9 @@ or `set`, something leaked.
 
 - **Two pages show different order lists.** One of them has the facade in its `providers` and got a
   second instance. Remove that entry.
-- **The undo puts back the wrong list.** The code changed the array in place (`splice`), so `before`
-  changed too. Build new arrays.
+- **The undo fails to update or restores stale items.** Mutating the array in place (`splice`) keeps the
+  same reference, and restoring a whole-list snapshot can overwrite other concurrent changes. Build new
+  arrays and restore only the failed item.
 - **Components still import `OrdersApi`.** They bypass the facade "just once". Add a method to the
   facade instead.
 

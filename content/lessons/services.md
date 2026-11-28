@@ -99,8 +99,8 @@ badge says *Cart: 2*, although the menu and the badge never talk to each other.
 > **You might think:** each component that calls `inject(Cart)` gets its own cart.
 >
 > **Actually:** Angular creates the service **once**, the first time someone asks, and gives every
-> component that same object. In a test, a service that counted how often it was created logged
-> `Cart created #1` once, and two badges showed the same count.
+> component that same object. If the constructor logs `Cart created`, it prints only once, and every
+> badge shows the same count.
 
 That is exactly what makes the badge work: the menu adds to *the* cart, and the badge reads *the*
 cart. Because the cart holds signals, every component that reads them updates by itself.

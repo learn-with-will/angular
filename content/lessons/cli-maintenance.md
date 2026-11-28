@@ -54,21 +54,22 @@ ng update @angular/core @angular/cli
 
 The steps that work well:
 
-1. Commit everything. In a test with uncommitted files, `ng update` stopped with *Repository is not
-   clean. Please commit or stash any changes before updating.* A clean tree also lets you review exactly
-   what it changed.
+1. Commit everything. With uncommitted files in the working tree, `ng update` stops with *Repository is
+   not clean. Please commit or stash any changes before updating.* A clean tree also lets you review
+   exactly what it changed.
 2. Update the Angular packages one major version at a time, for example 21 to 22, not 20 to 22.
 3. Read the changes the migrations made with `git diff`, build, and run the tests.
 4. Update other Angular libraries, such as `@angular/cdk` or NgRx, to their matching versions.
 
-The interactive guide at **update.angular.dev** lists the manual steps for each pair of versions.
+The interactive guide at **update.angular.dev** lists the required Node.js version and manual steps for
+each pair of versions.
 
 | Option | What it does |
 |---|---|
 | `--create-commits` | commits each update and migration separately |
 | `--next` | uses pre-release versions |
 | `--force` | ignores peer dependency mismatches; use with care |
-| `--migrate-only` | runs migrations again without changing versions |
+| `--migrate-only --from=21` | runs migrations for one package from the given version (`--from` is required) without changing package versions |
 
 > **You might think:** `npm install @angular/core@latest` does the same as `ng update`.
 >
@@ -77,7 +78,7 @@ The interactive guide at **update.angular.dev** lists the manual steps for each 
 
 ## Adding a library
 
-> **Key idea:** `ng add` = **install** + run the library's **setup** schematic.
+> **Key idea:** `ng add` = **install** + run the library's **setup** schematic (a code-generation script shipped with the library).
 
 ```bash
 # in the project folder
@@ -99,6 +100,10 @@ Run `ng add` with `--dry-run` first when you want to see which files it will tou
 ## Staying current
 
 - Update soon after each major release, when the jump is small and the migrations are fresh.
+- Run Angular's opt-in migrations to modernize older code automatically—such as
+  `ng generate @angular/core:signal-input-migration`, `ng generate @angular/core:control-flow`, and
+  migrating off the deprecated Angular 22 Webpack builder to `@angular/build:application`
+  (`ng update @angular/cli --name use-application-builder`).
 - Fix deprecation warnings as they appear: they become errors in a later version.
 - Keep tests running in CI, so an update that breaks something is caught at once.
 

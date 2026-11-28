@@ -31,6 +31,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
   const token = inject(Session).token();
+  if (!token) {
+    return next(req);
+  }
   return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
 };
 ```
@@ -42,8 +45,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 > **Actually:** the token then travels to the map and weather services too. Anyone who runs or watches
 > those services could act as your staff. A token belongs to one server.
 
-In the test, `/api/echo-headers` received `Bearer staff-123`, and a request to another origin received
-no token.
+With this allow-list, `/api/echo-headers` receives `Bearer staff-123`, while requests to external
+origins receive no token.
 
 ## Retry: only what can succeed next time
 
@@ -61,8 +64,10 @@ export const retryInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     retry({
       count: 2,                                             // ②
-      delay: (error: HttpErrorResponse, attempt) => {
-        if (error.status !== 0 && error.status < 500) throw error;   // ③
+      delay: (error: unknown, attempt) => {
+        if (!(error instanceof HttpErrorResponse) || (error.status !== 0 && error.status < 500)) {
+          throw error;                                      // ③
+        }
         return timer(200 * attempt);                        // ④
       },
     }),
@@ -73,15 +78,16 @@ export const retryInterceptor: HttpInterceptorFn = (req, next) => {
 ① Never retry a `POST` blindly: the first order may have reached the kitchen even though the answer
 failed, and a retry would order twice.
 ② At most two more attempts.
-③ A `404` will be a `404` again; give up at once. Status `0` (no answer, lesson 14.2) and 5xx may
-work on the next try.
-④ Wait 200 ms, then 400 ms, so a busy server can recover.
+③ A `404` will be a `404` again (and non-HTTP errors should not be retried); give up at once. Status
+`0` (no answer, lesson 14.2) and 5xx may work on the next try.
+④ `timer(ms)` (from `rxjs`) waits `ms` milliseconds before emitting once, so retries pause 200 ms, then
+400 ms, giving a busy server time to recover.
 
-**Result:** against an endpoint that answered `503` twice and then `200`, the console showed
-`retry 1 after 503`, `retry 2 after 503`, and the request succeeded on the third try.
+**Result:** against an endpoint that answers `503` twice and then `200`, the interceptor pauses 200 ms
+and 400 ms between attempts, and the request succeeds on the third try.
 
-Place it at the **end** of the list. In the test, a logging interceptor listed before it saw one
-request and one response; the retries happened behind it.
+Place it at the **end** of the list so interceptors listed before it (such as logging or loading) see
+one logical request and one response while the retries happen behind them.
 
 ## Loading: a counter, not a flag
 
@@ -131,7 +137,8 @@ provideHttpClient(withInterceptors([authInterceptor, loadingInterceptor, retryIn
   Check the address against your API first.
 - **An order was placed twice after a network error.** The retry covers `POST`. Retry only `GET`, or
   make the server ignore duplicate orders.
-- **The spinner never stops after an error.** `stop()` runs in `tap` on success only. Use `finalize`.
+- **The spinner never stops after an error.** `stop()` runs only in a success callback instead of
+  `finalize`. Always put `stop()` in `finalize`.
 
 ## Recap
 

@@ -67,15 +67,15 @@ timer or a stream of clicks may send values forever and never complete.
 
 > **You might think:** an Observable is just a Promise with a different name.
 >
-> **Actually:** in a test, a Promise's body ran the moment it was created, while the Observable's
-> producer waited for `subscribe`. And a Promise resolves once, while an Observable can send values
-> for as long as it lives.
+> **Actually:** a Promise's body runs the moment it is created, while an Observable's producer waits
+> for `subscribe`. And a Promise resolves once, while an Observable can send values for as long as it
+> lives.
 
 | | Promise | Observable |
 |---|---|---|
 | Starts | when created | when subscribed |
 | Values | exactly one | any number |
-| Cancel | not possible | `unsubscribe()` |
+| Cancel | not built in (needs an external `AbortController`) | built-in `unsubscribe()` |
 | Used in Angular for | `async`/`await` code | `HttpClient`, router events, forms' `valueChanges` |
 
 ## Creating Observables
@@ -90,14 +90,21 @@ You rarely write `new Observable`. RxJS has functions for the common sources:
 | `timer(ms)` | one 0 after `ms` milliseconds | `timer(500)` |
 | `fromEvent(el, 'click')` | each event on the element | clicks on a button |
 
-All of them are imported from `rxjs`. In a test, `of(3, 4)` sent 3 and 4, and `from([5, 6])` sent 5 and 6.
+All of them are imported from `rxjs`: `of(3, 4)` emits 3 and 4 then completes, and `from([5, 6])`
+emits each array element in order.
+
+Most Observables created this way — like `http.get()` in lesson 14.1 — are **cold**: each subscriber
+triggers its own fresh run of the producer. A **hot** Observable shares one source across subscribers,
+such as DOM clicks (`fromEvent`) or a **`Subject`** (an Observable you push values into with `next()`,
+used in lesson 15.2) and **`BehaviorSubject`** (a `Subject` that keeps a current value and replays it
+to new subscribers).
 
 ## Unsubscribing
 
 `subscribe` returns a **subscription**. Calling `unsubscribe()` on it stops the stream for that
-subscriber. In a test, an `interval(50)` stopped counting at 4 ticks once unsubscribed, and stayed at 4.
-Streams that never complete, such as `interval`, must be stopped when they are no longer needed;
-lesson 15.5 shows Angular's tools for that.
+subscriber — an `interval(50)` stops ticking as soon as you unsubscribe. Streams that never complete,
+such as `interval`, must be stopped when they are no longer needed; lesson 15.5 shows Angular's tools
+for that.
 
 ## Common mistakes
 

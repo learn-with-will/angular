@@ -82,8 +82,8 @@ row's input, as lesson 5.2 explained for `track drink.id`.
 
 > **You might think:** `order.reset()` empties the extras list.
 >
-> **Actually:** in a test with one extra added, `reset()` set every value back to its start, but the
-> array still had one control. To empty the list, call `order.controls.extras.clear()`.
+> **Actually:** when an extra has been added, `reset()` sets its value back to its start, but the
+> array still keeps that control. To empty the list, call `order.controls.extras.clear()`.
 
 | Code | Effect |
 |---|---|
@@ -94,7 +94,10 @@ row's input, as lesson 5.2 explained for `track drink.id`.
 | `extras.length` | the number of controls |
 
 Validators work per control, as usual (`this.fb.control('', Validators.required)`), and on the array
-itself, for rules such as "at most three extras".
+itself, for rules such as "at most three extras": `this.fb.array<string>([], Validators.maxLength(3))`.
+A `FormArray` can also hold `FormGroup`s — for example, each extra with both a name and a price. In the
+template, put `[formGroupName]="$index"` on each row's container and bind the inner fields with
+`formControlName`.
 
 ## Common mistakes
 

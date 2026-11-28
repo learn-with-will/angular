@@ -20,7 +20,7 @@ JavaScript outside the browser, one that creates and runs Angular apps, and an e
 in.
 
 You type most commands in a **terminal**: a window where you type a command and press Enter. On
-Windows, open **PowerShell**. On macOS, open **Terminal**.
+Windows, open **PowerShell**. On macOS or Linux, open **Terminal**.
 
 ## The tools
 
@@ -119,7 +119,7 @@ You will use a few more commands as the course goes on:
 | Command | What it does | Where you learn it |
 |---|---|---|
 | `ng generate component menu` | Creates the files of a new component | Lesson 3.2 |
-| `ng build` | Builds an optimized copy of the app into `dist/cafe/browser/`, ready to upload | Chapter 19 |
+| `ng build` | Builds an optimized copy of the app into `dist/` for deployment (chapter 19 covers server rendering modes) | Chapter 19 |
 | `ng update`, `ng add` | Updates Angular, adds libraries | Lesson 21.6 |
 
 ## Common mistakes

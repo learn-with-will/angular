@@ -35,18 +35,19 @@ preview bots do not run JavaScript. Rendering on the server sends real HTML at o
 | Server (SSR) | on the server, for each request | pages with changing or per-request data | a Node.js server must run |
 | Prerender (SSG) | once, at build time | pages that are the same for everyone | only as fresh as the last build |
 
-In a test app, the three looked like this:
+In practice, the three modes produce very different output:
 
-- the prerendered home page was a file in the build, already containing the drink list;
-- the server-rendered drink page showed a different "rendered at" time on each request;
-- the client-rendered account page arrived as an empty `<app-root></app-root>`.
+- the prerendered home page is written as a static HTML file at build time, already containing the drink list;
+- the server-rendered drink page renders fresh HTML on every request (for example, showing a new timestamp);
+- the client-rendered account page arrives as an empty `<app-root></app-root>` until JavaScript runs.
 
 ## Choosing per route
 
 > **Key idea:** **server routes** say how each path is rendered; your normal routes still say **what** it shows.
 
 Create a project with server rendering using `ng new cafe --ssr`, or add it to an existing one with
-`ng add @angular/ssr`. The CLI adds `app.routes.server.ts`:
+`ng add @angular/ssr`. The CLI adds `app.routes.server.ts` and registers it in `app.config.server.ts`
+with `provideServerRendering(withRoutes(serverRoutes))`:
 
 ```typescript
 // src/app/app.routes.server.ts
@@ -72,12 +73,17 @@ To prerender a route with a parameter, list its values at build time:
 {
   path: 'drink/:id',
   renderMode: RenderMode.Prerender,
+  fallback: PrerenderFallback.Server,                              // ①
   async getPrerenderParams() {
-    const ids = await inject(DrinkApi).allIds();     // e.g. ['1', '2', '3']
+    const ids = await firstValueFrom(inject(DrinkApi).allIds());   // ②
     return ids.map((id) => ({ id }));
   },
 },
 ```
+
+① Import `PrerenderFallback` from `@angular/ssr`. Setting `fallback: PrerenderFallback.Server` tells
+Angular to render any un-prerendered dynamic ID on the server at request time.
+② Import `firstValueFrom` from `'rxjs'` to await an `Observable` returned by `HttpClient`.
 
 ## Building and running
 
@@ -90,16 +96,16 @@ To prerender a route with a parameter, list its values at build time:
 | `dist/cafe/browser/` | JavaScript, CSS, and the prerendered HTML pages | any static host |
 | `dist/cafe/server/` | the server, started with `node dist/cafe/server/server.mjs` | a Node.js host |
 
-In the test, the build printed *Prerendered 1 static route*. If every route is prerendered or
-client-rendered, you can deploy `browser/` alone. One `RenderMode.Server` route means a Node.js server
-must run.
+The build reports how many static routes were prerendered (for example, *Prerendered 1 static route*).
+If every route is prerendered or client-rendered, you can deploy `browser/` alone. One
+`RenderMode.Server` route means a Node.js server must run.
 
 > **You might think:** the built server answers any request.
 >
-> **Actually:** in a test, every request failed with *Header "host" with value "localhost:4300" is not
-> allowed*. This protects against server-side request forgery. List your domain under
-> `security.allowedHosts` in the build options of `angular.json`, or set the `NG_ALLOWED_HOSTS`
-> environment variable.
+> **Actually:** by default the server rejects unknown hosts with an error such as *Header "host" with
+> value "localhost:4300" is not allowed* to protect against server-side request forgery. List your
+> domain under `security.allowedHosts` in the build options of `angular.json`, or set the
+> `NG_ALLOWED_HOSTS` environment variable.
 
 ## Common mistakes
 

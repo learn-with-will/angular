@@ -98,9 +98,10 @@ let count = 0;      // TypeScript infers: number
 count = 'two';      // TS2322: Type 'string' is not assignable to type 'number'.
 ```
 
-In VS Code, hover over `count` to see the type TypeScript chose. Write a type yourself in two cases:
-to check an object against a shape (`: Drink`), and when the value alone cannot say what will go in
-it, such as an empty list (`const cart: Drink[] = []`). Let inference do the rest.
+In VS Code, hover over `count` to see the type TypeScript chose. Write a type yourself in three
+cases: checking an object against a shape (`: Drink`), empty collections (`const cart: Drink[] = []`),
+and function parameters. Under strict TypeScript, parameters have no starting value to infer from.
+Let inference do the rest.
 
 ## Types disappear at runtime
 
@@ -130,8 +131,8 @@ The `interface` block and the `: Drink` label are gone.
 
 - **You expect the browser console to show a type error.** Type errors appear in the terminal and the
   editor, before the page runs. The browser only gets JavaScript.
-- **TypeScript says `TS1005: ',' expected.`** Inside an object, properties are separated by commas:
-  `{ id: 3, name: 'Latte' }`. Semicolons belong in the interface, not in the object.
+- **TypeScript says `TS1005: ',' expected.`** Inside an object literal, separate properties with
+  commas: `{ id: 3, name: 'Latte' }` (interfaces typically use semicolons).
 
 ## Recap
 

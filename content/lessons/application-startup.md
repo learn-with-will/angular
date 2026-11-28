@@ -83,7 +83,7 @@ actor app: App component | app.ts + app.html @primary
 note browser: Finds an empty <app-root> | nothing to show yet @neutral
 = The browser loads `index.html`. Inside `<body>` there is only the empty tag `<app-root>`.
 browser -> main: Runs the script
-= `index.html` loads the app's JavaScript, which starts with `main.ts`.
+= `index.html` loads the app's JavaScript, which starts with `main.ts`. Your `src/index.html` has no `<script>` tag in source: `ng serve` and `ng build` inject it automatically.
 main -> app: bootstrapApplication(App, appConfig)
 = `main.ts` tells Angular to start, with `App` as the first component.
 app -> browser: Fills <app-root> with app.html

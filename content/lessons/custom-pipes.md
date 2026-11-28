@@ -57,28 +57,31 @@ the argument may only be one of these two texts; `= 'ml'` makes it optional.
 
 ## Pure pipes
 
-> **Key idea:** a pure pipe runs again **only when its input is a new value**.
+> **Key idea:** a pure pipe runs again **only when its input or any of its arguments is a new value**.
 
-Pipes are **pure** by default. Angular remembers the last input, and while the input is the same,
-it reuses the last result without calling `transform`. In a test, a `sizeLabel` that logged each call
-ran once per use when the page opened, and never again after clicks elsewhere on the page.
+Pipes are **pure** by default. Angular remembers the last input and arguments, and while they are the
+same, it reuses the last result without calling `transform`. If you add `console.log` inside
+`sizeLabel`, it runs once per binding when the page opens, and stays quiet during clicks elsewhere
+on the page.
 
 "The same" means the same value for numbers and text, and the **same object** for lists and objects.
-Here is the catch, with a pipe that counts drinks:
+Here is the catch, with a signal list and a pipe that counts drinks:
 
 ```typescript
+protected readonly cart = signal(['Latte']);
+
 // Before: pushes into the same list; a pure pipe sees no change
 add(): void {
-  this.cart.push('Mocha');
+  this.cart().push('Mocha');
 }
 
-// After: a new list; every pure pipe notices
+// After: a new list; the signal and every pure pipe notice
 add(): void {
-  this.cart = [...this.cart, 'Mocha'];
+  this.cart.update((list) => [...list, 'Mocha']);
 }
 ```
 
-With `push`, `{{ cart | drinkCount }}` kept showing *1 drinks* after the click. It is the same rule as
+With `push`, `{{ cart() | drinkCount }}` kept showing *1 drink* after the click. It is the same rule as
 for signals (lesson 6.2): give Angular a **new** list, not a changed one.
 
 > **You might think:** marking the pipe `pure: false` is a good fix.
@@ -103,11 +106,13 @@ title, a file export or a message, `@angular/common` has functions that format l
 
 ```typescript
 // src/app/receipt/receipt.ts (inside the class)
-protected readonly total = formatCurrency(12.5, inject(LOCALE_ID), '$', 'USD');   // "$12.50"
+private readonly locale = inject(LOCALE_ID);
+protected readonly total = formatCurrency(12.5, this.locale, '$', 'USD');   // "$12.50"
 ```
 
-Import `formatCurrency` from `@angular/common`, and `inject` and `LOCALE_ID` from `@angular/core`.
-`LOCALE_ID` is the app's locale, which the pipes read by themselves.
+Import `formatCurrency` from `@angular/common`, and `inject` and `LOCALE_ID` from `@angular/core`
+(chapter 11 explains `inject`; keep it in a field or constructor, not a method). `LOCALE_ID` is the
+app's locale, which the pipes read by themselves.
 
 For a rule of your own, such as the size label, write it once as a plain function and call that
 function both from the pipe's `transform` and from your classes.
@@ -124,7 +129,7 @@ function both from the pipe's `transform` and from your classes.
 ## Recap
 
 - `@Pipe({ name })` plus `transform(value, ...args)` creates a pipe; import its class to use it.
-- Pipes are pure by default: they run again only when the input value or object changes.
+- Pipes are pure by default: they run again only when the input or any argument changes.
 - `pure: false` runs a pipe on every check; prefer new objects or `computed()`.
 - In TypeScript, use `formatCurrency`, `formatDate`, `formatNumber` and `formatPercent`.
 

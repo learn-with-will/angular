@@ -24,6 +24,11 @@ which the rest of the app never sees.
 
 ```typescript
 // src/app/staff/staff.routes.ts
+import { Routes } from '@angular/router';
+import { StaffOrders } from './staff-orders';
+import { StaffStock } from './staff-stock';
+import { StaffStore } from './staff-store';
+
 export const STAFF_ROUTES: Routes = [
   {
     path: '',
@@ -38,6 +43,8 @@ export const STAFF_ROUTES: Routes = [
 
 ```typescript
 // src/app/staff/staff-store.ts
+import { Service, signal } from '@angular/core';
+
 @Service({ autoProvided: false })                       // ③
 export class StaffStore {
   readonly selected = signal<number | null>(null);
@@ -55,25 +62,36 @@ In `app.routes.ts`, load the area lazily (lesson 12.3):
 { path: 'staff', loadChildren: () => import('./staff/staff.routes').then((m) => m.STAFF_ROUTES) },
 ```
 
-**Result:** in a test, a counter in a route-provided service was set to 2 on the first page, and the
-second page showed the same instance with the value 2.
+**Result:** setting a counter in `StaffStore` to `2` on the *Orders* page shows the same instance—still
+holding `2`—when you navigate to *Stock*.
 
 ## How long it lives
 
 > **Key idea:** by default a route's services **stay alive** after leaving; `withAutoCleanupInjectors()` destroys them.
 
-In the same test, the customer left the staff area and came back. The counter still said 2: it was the
-**same instance**. The router keeps a route's injector after navigating away.
+If the user leaves the staff area and comes back, the counter still says `2`: it is the **same
+instance**. By default, the router keeps a route's injector alive after navigating away.
 
 To get a fresh store on every visit, turn on automatic cleanup:
 
 ```typescript
-// src/app/app.config.ts (in providers)
-provideRouter(routes, withAutoCleanupInjectors()),
+// src/app/app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter, withAutoCleanupInjectors } from '@angular/router';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideRouter(routes, withAutoCleanupInjectors())],
+};
 ```
 
-With this option, leaving the area ran the service's `ngOnDestroy`, and coming back created a new
-instance starting at 0. The option exists since Angular 22.2.
+With this option enabled (available since Angular 22.2), leaving the area destroys the route injector—running
+the service's `ngOnDestroy` along with any `DestroyRef.onDestroy` callbacks and `takeUntilDestroyed()`
+subscriptions—so returning creates a fresh instance starting at 0.
+
+Keep in mind that `withAutoCleanupInjectors()` is **router-wide**: it affects every route injector in
+the app, not just `/staff`. Make sure no other feature relies on its route-provided services retaining
+state across visits.
 
 | Provided in | Instances | Destroyed |
 |---|---|---|
@@ -83,7 +101,7 @@ instance starting at 0. The option exists since Angular 22.2.
 
 > **You might think:** route providers work like component providers, destroyed when the page goes.
 >
-> **Actually:** without `withAutoCleanupInjectors()`, the instance survived leaving and returning. Do
+> **Actually:** without `withAutoCleanupInjectors()`, the instance survives leaving and returning. Do
 > not rely on a route service to reset its state by itself.
 
 ## When to use which

@@ -48,8 +48,8 @@ schedule -> check: next frame
 Even with Zone.js, the check in the third row skips OnPush components that were not marked, so the
 plain field still did not show in an OnPush component. Signals were already the reliable choice.
 
-In a test in a zoneless app, a `setTimeout` that changed a plain field left the old text on the page.
-The same timer setting a **signal** updated the page at once.
+In a zoneless app, a `setTimeout` that changes a plain field leaves the old text on the page, whereas
+the same timer setting a **signal** updates the page at once.
 
 > **You might think:** a zoneless app needs `markForCheck()` after every request.
 >
@@ -58,8 +58,10 @@ The same timer setting a **signal** updated the page at once.
 
 ## How you can tell
 
-A new project has no `zone.js` in `package.json`, and no `zone.js` entry under `polyfills` in
-`angular.json`. Older projects still list it; they keep working with Zone.js until they are migrated.
+A new project has no `zone.js` in `package.json`, no `zone.js` entry under `polyfills` in
+`angular.json`, and no `provideZoneChangeDetection()` in `app.config.ts`. Older projects still list
+`zone.js` and `provideZoneChangeDetection()` until they are migrated; apps migrated on Angular 20 may
+also explicitly call `provideZonelessChangeDetection()` (which became the default in v21).
 
 ## Moving code to zoneless
 
@@ -84,7 +86,8 @@ The steps for an existing app:
 1. Make components work with OnPush, which is also the default: no in-place changes of inputs.
 2. Store state that templates read in signals, or show it with the `async` pipe.
 3. Replace remaining field changes in callbacks with signals, or call `markForCheck()`.
-4. Remove Zone.js from `polyfills` and `package.json`, and test the app.
+4. Remove `provideZoneChangeDetection()` from `app.config.ts` (keeping it without Zone.js throws
+   `NG0908`), remove `zone.js` from `polyfills` in `angular.json` and `package.json`, and test the app.
 
 Code that used `NgZone.onStable` or `NgZone.run()` to wait for or trigger updates needs another
 approach: `afterNextRender()` for work after the next render (lesson 19.3), or signals.
@@ -99,8 +102,9 @@ approach: `afterNextRender()` for work after the next render (lesson 19.3), or s
 
 - **A value from a library callback never appears.** It is a plain field changed outside Angular's
   knowledge. Store it in a signal.
-- **An old tutorial's `NgZone.run()` "fix" does nothing.** In a test in a zoneless app, a field changed
-  inside `NgZone.run()` appeared only after the next click. Use a signal or `markForCheck()`.
+- **An old tutorial's `NgZone.run()` "fix" does nothing.** In a zoneless app, a plain field changed
+  inside `NgZone.run()` does not schedule a check and appears only after the next event targeting that
+  component (or its children). Use a signal or `markForCheck()`.
 - **Updates appear one click late.** A plain field changed in a callback is shown only at the next
   check. Use a signal.
 

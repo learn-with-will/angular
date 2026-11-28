@@ -67,6 +67,8 @@ Angular can only answer `inject()` while it is creating something. That moment i
 |---|---|
 | a field initializer: `private readonly cart = inject(Cart);` | yes |
 | the constructor | yes |
+| a factory function (`useFactory`, route guards, resolvers) | yes |
+| a function called with `runInInjectionContext()` | yes |
 | a method, such as a click handler | no |
 | a `setTimeout` callback | no |
 
@@ -95,7 +97,8 @@ add(drink: Drink): void {
 ```
 
 The same rule explains `NG0203` for `effect()` in lesson 6.4: `effect()` and `DestroyRef` use the
-injection context too.
+injection context too. If a dependency might not have a provider, `inject(Token, { optional: true })`
+returns `null` instead of throwing an error (lesson 11.3 covers all of `inject()`'s options).
 
 ## Constructor parameters
 

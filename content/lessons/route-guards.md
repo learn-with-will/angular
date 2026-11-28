@@ -25,7 +25,7 @@ Each one is a question the router asks at a navigation. Guards answer them.
 ## canActivate: may the user enter?
 
 ```typescript
-// src/app/staff.guard.ts
+// src/app/staff-guard.ts
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { Staff } from './staff';
@@ -54,12 +54,15 @@ A guard may return:
 | a `UrlTree` from `router.createUrlTree([...])` | the navigation goes there instead |
 
 Prefer a redirect to `false`: the user should know why the page did not open. Guards can use
-`inject()`, because the router calls them in an injection context.
+`inject()`, because the router calls them in an injection context, and they can be `async` (returning
+a `Promise`, or an `Observable` in chapter 15). Multiple guards in the same array run concurrently,
+and the first non-`true` result in listed order wins. To guard every child-to-child navigation under a
+parent route, use `canActivateChild`.
 
 ## canDeactivate: may the user leave?
 
 ```typescript
-// src/app/unsaved.guard.ts
+// src/app/unsaved-guard.ts
 export const unsavedGuard: CanDeactivateFn<Feedback> = (page) =>
   !page.dirty || confirm('Leave without sending your feedback?');
 ```
@@ -69,14 +72,20 @@ set when the customer typed. `confirm` shows the browser's yes/no box. Attach it
 `canDeactivate: [unsavedGuard]` on the feedback route.
 
 **Result:** after typing in the feedback field, clicking **Menu** asks first. **Cancel** keeps the
-customer on the form; **OK** leaves.
+customer on the form; **OK** leaves. Note that `canDeactivate` only guards in-app navigations;
+closing the browser tab or reloading the page requires listening to `window`'s `beforeunload` event.
 
 ## canMatch: should this route be used at all?
 
 ```typescript
+// src/app/beta-match-guard.ts
+export const betaMatch: CanMatchFn = () => inject(Staff).isTester();
+```
+
+```typescript
 // src/app/app.routes.ts (two routes with the same path)
 { path: 'menu', canMatch: [betaMatch], component: NewMenu },
-{ path: 'menu', redirectTo: '' },
+{ path: 'menu', redirectTo: '', pathMatch: 'full' },
 ```
 
 When `betaMatch` returns `false`, the router skips that route and tries the next one with the same
@@ -88,7 +97,7 @@ is lazy, its code is not even downloaded.
 > **Key idea:** a function that **returns** a guard lets one guard serve many rules.
 
 ```typescript
-// src/app/role.guard.ts
+// src/app/role-guard.ts
 export function roleGuard(role: string): CanActivateFn {
   return () => inject(Staff).hasRole(role) || inject(Router).createUrlTree(['/sign-in']);
 }

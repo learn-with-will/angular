@@ -26,7 +26,7 @@ when the form may be sent. Angular's forms track all of that for you.
 | | Template-driven | Reactive | Signal forms |
 |---|---|---|---|
 | The form lives in | the template (`ngModel`) | the class (`FormGroup`) | a signal (`form()`) |
-| Import | `FormsModule` | `ReactiveFormsModule` | `@angular/forms/signals` |
+| Import | `FormsModule` (`@angular/forms`) | `ReactiveFormsModule` (`@angular/forms`) | `FormField` / `form()` (`@angular/forms/signals`) |
 | Good for | small, simple forms | large forms, dynamic fields | new code that uses signals |
 | Lesson | 13.1, 13.2 | 13.3–13.5 | 13.6 |
 
@@ -52,9 +52,9 @@ export class Feedback {
   protected email = '';
   protected sent = '';
 
-  send(form: NgForm): void {
+  protected send(form: NgForm): void {
     this.sent = 'Thank you, ' + form.value.name;
-    form.resetForm();
+    form.resetForm({ name: '', email: '' });
   }
 }
 ```
@@ -88,6 +88,9 @@ fields are emptied.
 Angular attaches the `ngForm` directive to every `<form>` once `FormsModule` is imported. `#f="ngForm"`
 is the template reference variable form from lesson 4.4 that points at that directive instead of the
 element. `f.value` is an object with one key per field: `{ name: 'Mai', email: 'mai@cafe.com' }`.
+
+`[(ngModel)]` also works directly with a writable `signal('')`, which is recommended if the field can
+be updated asynchronously in zoneless Angular.
 
 > **Template-driven form:** a form described in the template, with `ngModel` on each field; Angular
 > builds the form's model from the template.

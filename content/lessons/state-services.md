@@ -76,7 +76,9 @@ protected readonly cart = inject(Cart);
 the header badge shows `cart.count()`. All three read the one cart, and all update together.
 
 Try to empty the cart from outside: `this.cart.drinks.set([])` fails with
-`TS2339: Property 'set' does not exist on type 'Signal<Drink[]>'`.
+`TS2339: Property 'set' does not exist on type 'Signal<Drink[]>'`. Typing the signal as
+`signal<readonly Drink[]>([])` goes one step further and prevents callers from mutating the returned
+array with `.push()` at compile time as well.
 
 ## The shape of a state service
 

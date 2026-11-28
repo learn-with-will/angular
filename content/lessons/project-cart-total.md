@@ -43,9 +43,9 @@ To pay $12
 Latte $4, Mocha $5). Add two signals: `cart`, a typed list of drinks that starts empty, and `promo`,
 text that starts as `''`.
 
-**Step 2. The computed signals.** Add four: `count` (the number of drinks in the cart), `total` (the
-sum of their prices), `discount` (`1` when `promo` is `'SPRING'` and the cart is not empty, otherwise
-`0`) and `toPay` (`total` minus `discount`).
+**Step 2. The computed signals.** Add four: `count` for the number of drinks, and `total` for the
+sum of their prices. Then add `discount` (`1` when `promo` is `'SPRING'` and the cart is not empty,
+otherwise `0`) and `toPay` (`total` minus `discount`).
 
 **Step 3. The effect.** In the constructor, create an effect that sets `document.title` to
 `Corner Café (` + the count + `)`.

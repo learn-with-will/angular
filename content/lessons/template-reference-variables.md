@@ -76,8 +76,10 @@ neither can other components; pass `code.value` to a method when the class needs
 > **Actually:** it exists only in the template. Writing `this.code` in the class fails, because the
 > class has no such field.
 
-Two more things to know for later:
+Three more things to know for later:
 
+- **On a component tag.** Placed on an Angular component such as `<app-drink-card #card />`, the
+  variable refers to the component instance rather than the DOM element.
 - **Inside blocks.** A name declared inside an `@if` or `@for` block (chapter 5) is visible only inside
   that block. Used outside it, the build fails with `TS2339: Property 'code' does not exist on type 'Menu'`.
 - **Other kinds of objects.** With `#form="ngForm"`, the name refers to a helper object instead of the

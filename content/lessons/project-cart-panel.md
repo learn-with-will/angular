@@ -39,8 +39,9 @@ computed `total` from `items`. Its template shows a heading *Your order*, one li
 **Remove** button that emits `$index`, an `@empty` message, the total, and a **Clear order** button.
 
 **Step 3. The smart menu.** In `Menu`, keep `drinks`, `cart`, `count`, the title effect, and the
-methods `add`, `remove` and `clear`. Remove everything else that the children now do. Import
-`DrinkCard` and `CartPanel`.
+methods `add`, `remove` and `clear`. Remove everything else that the children now do (the promo code
+from chapter 6 is intentionally omitted here to keep this refactor focused on component
+communication). Import `DrinkCard` and `CartPanel`.
 
 **Step 4. Connect them.** In the menu's template, place one `<app-drink-card>` per drink with its input
 and output, and one `<app-cart-panel>` with `[items]="cart()"` and both outputs. Put the cards and the
@@ -122,7 +123,7 @@ export class Menu {
   protected readonly count = computed(() => this.cart().length);
 
   constructor() {
-    effect(() => (document.title = `Corner Café (${this.count()})`));
+    effect(() => { document.title = `Corner Café (${this.count()})`; });
   }
 
   add(drink: Drink): void { this.cart.update((items) => [...items, drink]); }

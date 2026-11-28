@@ -30,7 +30,8 @@ protected readonly term = signal('');                    // ①
 protected readonly results = toSignal(                   // ③
   toObservable(this.term).pipe(                          // ②
     debounceTime(300),
-    switchMap((q) => this.api.search(q)),
+    distinctUntilChanged(),
+    switchMap((q) => this.api.search(q).pipe(catchError(() => of([])))),
   ),
   { initialValue: [] as Drink[] },
 );
@@ -38,7 +39,7 @@ protected readonly results = toSignal(                   // ③
 
 ```html
 <!-- src/app/search/search.html -->
-<input [value]="term()" (input)="term.set($any($event.target).value)" />
+<input #q [value]="term()" (input)="term.set(q.value)" />
 @for (drink of results(); track drink.id) {
   <p>{{ drink.name }}</p>
 }
@@ -62,15 +63,18 @@ is cancelled.
 | `initialValue: x` | the signal starts at `x` |
 | `requireSync: true` | the Observable must send a value at once, so there is no `undefined` |
 
-Like `takeUntilDestroyed`, `toSignal` must be called in the constructor or a field initializer.
+Like `takeUntilDestroyed`, `toSignal` must be called in the constructor or a field initializer, or pass
+`{ injector }`.
 
-In tests:
+Keep three behaviors in mind:
 
-- `toSignal(timer(10), { requireSync: true })` threw NG0601, because a timer does not send its value
-  at once.
-- A `Subject` that received `next(5)` was readable as `5` on the very next line.
-- When the source failed, **reading** the signal threw the error. Catch errors in the chain with
-  `catchError` (lesson 15.5) if the template must keep working.
+- `requireSync: true` works with synchronous sources such as `toSignal(of('Latte'), { requireSync: true })`
+  or `new BehaviorSubject('Latte')`, which emit immediately on subscribe. Passing an async source like
+  `toSignal(timer(10), { requireSync: true })` throws `NG0601`.
+- Emissions update the signal immediately: once a `Subject` receives `next(5)`, the signal reads `5` on
+  the very next line.
+- When the source fails, **reading** the signal throws the error. Catch errors in the chain with
+  `catchError` (lesson 15.5), as in the search example above, if the template must keep working.
 
 ## toObservable
 
@@ -78,9 +82,9 @@ In tests:
 
 > **You might think:** `toObservable` sends every value you `set`.
 >
-> **Actually:** it sends values from an effect. In a test, setting a signal to 1, 2 and 3 in one click
-> handler produced only `3`. For each change Angular sends the **latest** value, which suits state.
-> When every single event matters, such as each click, use a `Subject`.
+> **Actually:** it sends values from an effect. Setting a signal to 1, 2 and 3 in one click handler
+> produces only `3`. For each change Angular sends the **latest** value, which suits state. When every
+> single event matters, such as each click, use a `Subject`.
 
 `toObservable` sends the current value first, when subscribed. Like `toSignal`, it must be called where
 `inject` works, or be given an `injector` option.

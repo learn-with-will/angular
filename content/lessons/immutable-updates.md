@@ -52,24 +52,29 @@ then the new drink.
 > **Spread (`...`):** copies every item of a list into a new list. `[...items, drink]` is a new list
 > with all the old items and `drink` at the end.
 
-**Step 2. Show the cart.**
+**Step 2. Show the cart.** Replace only the `<p>Drinks in your order: …</p>` line in `menu.html`
+(keep the happy-hour banner and the drinks `@for` loop):
 
 ```html
-<!-- src/app/menu/menu.html -->
+<!-- src/app/menu/menu.html (replace the counter line; keep the drinks @for loop) -->
 <p>Drinks in your order: {{ cart().length }}</p>
 @for (item of cart(); track $index) {
   <p>{{ item.name }} ${{ item.price }}</p>
 }
 ```
 
-The same drink can be in the cart twice, so the rows are tracked by position here.
+We use `track $index` instead of `track item.id` because the same drink can be added to the cart
+twice—tracking by `id` would repeat keys, whereas `$index` tracks each row by its position.
 
 **Result:** click **Add** next to Cappuccino, then Latte. The page shows *Drinks in your order: 2*,
 then *Cappuccino $4* and *Latte $4*.
 
 ## New list or same list?
 
-> **Key idea:** `set()` and `update()` are the **only** ways to tell a signal something changed.
+> **Key idea:** `set()` and `update()` notify consumers **only when given a new reference**.
+
+Angular compares the old and new values with `Object.is`, so even mutating `items.push(drink)` inside
+`update()` and returning the same array still fails to notify anything—you must return a **new** list:
 
 ```typescript
 // Before: changes the list in place; the signal is not told
@@ -122,8 +127,9 @@ setNote(note: string): void {
 }
 ```
 
-① `{ ...o, note }` is a new object with all the properties of `o`, and `note` replaced. The round
-brackets around it tell JavaScript that the braces are an object, not a block of code.
+① `{ ...o, note }` (shorthand for `{ ...o, note: note }`) is a new object with all the properties of
+`o`, and `note` replaced. The round brackets around it tell JavaScript that the braces are an object,
+not a block of code.
 
 Writing `this.order().note = note` would change the old object in place, with the same problem as
 `push()`.

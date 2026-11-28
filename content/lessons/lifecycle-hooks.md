@@ -24,7 +24,8 @@ page, or just before the component disappears.
 > updated, and finally removed.
 
 > **Lifecycle hook:** a method with a special name, such as `ngOnInit`, that Angular calls at one
-> stage of the lifecycle if your component has it.
+> stage of the lifecycle if your component has it. Render callbacks such as `afterNextRender()` and
+> `afterEveryRender()` are not class methods—they are functions you call inside the `constructor`.
 
 ## The order
 
@@ -48,14 +49,14 @@ ngOnDestroy
 | Moment | Hook | Runs |
 |---|---|---|
 | The object is created | `constructor` | once; inputs are not set yet |
-| An input gets a new value | `ngOnChanges(changes)` | before `ngOnInit`, then on every input change |
+| An input gets a new value | `ngOnChanges(changes)` | before `ngOnInit`, then on every input change (only when the component has bound inputs) |
 | Inputs are ready | `ngOnInit()` | once |
 | The component's HTML is on the page | `ngAfterViewInit()` | once |
-| The browser has drawn it | `afterNextRender(fn)` | once, in the browser only |
+| The browser has drawn it | `afterNextRender(fn)` *(function called in `constructor`)* | once, in the browser only |
 | It is about to be removed | `ngOnDestroy()` | once |
 
-Angular has a few more hooks, such as `ngDoCheck` and `ngAfterContentInit`. You will rarely need
-them.
+Angular has a few more hooks, such as `ngDoCheck` (which runs on every change detection cycle) and
+`ngAfterContentInit`. You will rarely need them.
 
 ## Writing a hook
 
@@ -79,19 +80,31 @@ export class DrinkCard implements OnInit {
 `implements OnInit` tells TypeScript that the class must have an `ngOnInit` method, so a typo such as
 `ngOnInt` is caught. Angular would call the method without it, but the check is worth having.
 
+Unlike `ngOnInit`, `afterNextRender` (and `afterEveryRender`) is **not** a class method: import it
+from `@angular/core` and call it inside the `constructor`:
+
+```typescript
+constructor() {
+  afterNextRender(() => console.log('Card rendered in the browser'));
+}
+```
+
 ## Constructor or ngOnInit?
 
 > **Key idea:** inputs **do not exist yet** in the constructor.
 
 The constructor runs when Angular creates the object, before it sets the inputs. Read a required input
-there, and the build stops: `NG8118: 'name' is a required 'input' and does not have a value in this context.`
+there, and the build stops: `NG8118: 'drink' is a required 'input' and does not have a value in this context.`
 
 | Job | Where |
 |---|---|
-| Create effects, timers that do not need inputs | constructor (lesson 6.4) |
+| Create `effect()`s (even when they read inputs), or timers that do not need inputs | `constructor` (lesson 6.4) |
 | Work that needs input values, once | `ngOnInit` |
-| Work that needs the HTML elements of the template | `afterNextRender` (lesson 8.3) |
+| Work that needs the HTML elements of the template | `afterNextRender()` in `constructor` (lesson 8.3) |
 | Stopping what the component started | `ngOnDestroy` or `DestroyRef` (lesson 8.2) |
+
+Notice that `effect()` belongs in the `constructor` **even when it reads inputs**: effects run
+asynchronously after inputs are set, while calling `effect()` inside `ngOnInit` throws `NG0203`.
 
 ## Do you need a hook?
 

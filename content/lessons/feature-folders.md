@@ -38,6 +38,8 @@ src/app/                                        src/app/
     order-api.ts                                    order-form.ts
   models/                                           order-api.ts
     drink.ts                                        ordering.routes.ts
+                                                  core/
+                                                    models/drink.ts
 ```
 
 | Question | By type | By feature |
@@ -65,11 +67,14 @@ src/app
 | Folder | Contains | Example |
 |---|---|---|
 | a feature folder | pages, components, services, routes for one goal | `ordering/order-form.ts` |
-| `shared/` | presentational components, pipes, directives used by several features | `shared/price.pipe.ts` |
-| `core/` | services and setup the whole app needs once | `core/auth.ts`, `core/error-handler.ts` |
+| `shared/` | presentational components, pipes, directives used by several features | `shared/price-pipe.ts` |
+| `core/` | app-wide services, setup, and shared domain models used across features | `core/auth.ts`, `core/models/drink.ts` |
 
 A `shared` component takes data through inputs and reports through outputs (lesson 7.5). It never injects
-a feature's store, because then it would belong to that feature.
+a feature's store, because then it would belong to that feature. Domain models used by only one feature
+stay inside that feature folder, while shared models such as `drink.ts` go in `core/models/` (or
+`shared/models/`—pick one convention consistently). Larger apps with many features often group their
+feature folders under `src/app/features/` to keep `src/app/` tidy.
 
 ## Inside a feature
 

@@ -64,7 +64,7 @@ tag appeared in the page.
 | **Attribute directive** | changes how its host looks or behaves | `<p appHighlight>`, `appHint` |
 | **Structural directive** | adds or removes elements from the page | `<button *appUnless="soldOut">` |
 
-You already use Angular's own directives: `routerLink` (chapter 12) and `ngModel` (chapter 13) are
+You will soon use Angular's own directives: `routerLink` (chapter 12) and `ngModel` (chapter 13) are
 attribute directives. Before `@if` and `@for` existed, `*ngIf` and `*ngFor` were the built-in
 structural directives.
 
@@ -101,8 +101,9 @@ or other libraries. `ng generate directive highlight` creates `highlight.ts` wit
 `[appHighlight]` already written.
 
 Like components and pipes, a directive works only in templates of components that list it in
-`imports`. An attribute the template does not recognise is still valid HTML, so a forgotten import
-causes no error: the directive simply does nothing.
+`imports`. A plain attribute the template does not recognise (`appHint="..."`) is still valid HTML,
+so a forgotten import causes no error: the directive simply does nothing (unlike a property binding
+such as `[appHint]="..."`, which produces a template error).
 
 ## Common mistakes
 

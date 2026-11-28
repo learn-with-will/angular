@@ -35,6 +35,7 @@ import { Highlight } from '../highlight';
   hostDirectives: [
     { directive: Highlight, inputs: ['appHighlight: glow'] },   // ①
   ],
+  styles: ':host { display: block; }',                          // ②
   template: `<p>Today's special: {{ name() }}</p>`,
 })
 export class SpecialCard {
@@ -44,6 +45,8 @@ export class SpecialCard {
 
 ① Apply `Highlight` to every `<app-special-card>`, and expose its `appHighlight` input under the
 name `glow`.
+② Custom elements default to `display: inline`, so `:host { display: block; }` is required for the
+host element's background highlight to be visible.
 
 In the menu, with `SpecialCard` in its `imports` (`Highlight` is not needed there):
 
@@ -64,14 +67,15 @@ from outside:
 
 | In `hostDirectives` | In the parent's template |
 |---|---|
+| `hostDirectives: [Highlight]` (shorthand) | the directive runs with its defaults |
 | `inputs: ['appHighlight: glow']` | `glow="orange"` works |
-| nothing listed | the directive uses its defaults |
 | `inputs: ['appHighlight']` | `appHighlight="orange"` works, under the original name |
 
-Bind a name that was not exposed, from a component that does not import `Highlight` itself, and the
-build fails: `NG8002: Can't bind to 'appHighlight' since it isn't a known property of 'app-special-card'.`
+Bind a name that was not exposed — such as `[appHighlight]="'orange'"` from a component that does not
+import `Highlight` itself — and the build fails: `NG8002: Can't bind to 'appHighlight' since it isn't a known property of 'app-special-card'.`
 Outputs work the same way: `outputs: ['closed: dismissed']` would let the parent write
-`(dismissed)="…"`.
+`(dismissed)="…"`. Inside `SpecialCard`, the component can also inject its own host directive with
+`inject(Highlight)` (chapter 11).
 
 > **You might think:** a host directive needs to be imported wherever the component is used.
 >

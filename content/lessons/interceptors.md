@@ -38,6 +38,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);                                                              // ①
   }
   const token = inject(Session).token();
+  if (!token) {
+    return next(req);
+  }
   return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));    // ②
 };
 ```
@@ -49,21 +52,23 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
 ```typescript
 // src/app/app.config.ts (inside providers)
-provideHttpClient(withInterceptors([logInterceptor, authInterceptor])),
+provideHttpClient(withInterceptors([authInterceptor])),
 ```
 
-**Result:** a test endpoint that echoes the request's `Authorization` header answered
-`Bearer staff-123`. Requests to other origins were left untouched.
+**Result:** an endpoint that echoes the request's `Authorization` header answers `Bearer staff-123`.
+Requests to other origins — or when no token is present — are left untouched.
 
 ## The pipeline
 
 > **Key idea:** requests go through interceptors **in list order**; responses come back in **reverse**.
 
-With `[logInterceptor, authInterceptor]`, where each one logs, a request produced:
+With two interceptors registered as `[logInterceptor, authInterceptor]`, where each logs on the way out
+and on the way back, a request produces:
 
 ```text
 A: request GET /api/drinks       ← logInterceptor
 B: request /api/drinks           ← authInterceptor
+B: response /api/drinks          ← back through authInterceptor
 A: response /api/drinks          ← back through logInterceptor
 ```
 
@@ -87,7 +92,10 @@ that adds the token before one that logs headers, and the log shows the token.
 
 ## Reacting to responses
 
-`next(req)` returns an Observable of the response. Operators (chapter 15) let you act on it:
+`next(req)` returns an Observable of the response. `.pipe(...)` chains RxJS operators onto that stream
+so you can react to it as it finishes (chapter 15 covers operators in full). Here is `logInterceptor`,
+which you can register ahead of `authInterceptor` via
+`withInterceptors([logInterceptor, authInterceptor])`:
 
 ```typescript
 // src/app/log.interceptor.ts
@@ -105,8 +113,9 @@ export const logInterceptor: HttpInterceptorFn = (req, next) => {
 
 > **Key idea:** `HttpContext` carries **flags** from a call to the interceptors.
 
-A public request, such as the café's opening hours, should not get the token. Create a token for the
-flag, and read it in the interceptor:
+A public request, such as the café's opening hours, should not get the token. Import `HttpContext` and
+`HttpContextToken` from `@angular/common/http`, create a token for the flag, and read it in the
+interceptor:
 
 ```typescript
 // src/app/auth.interceptor.ts (additions)

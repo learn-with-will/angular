@@ -40,16 +40,21 @@ protected choose(size: Size): void {
 `linkedSignal` from `@angular/core`.
 ② The customer can still change the size.
 
-**Result:** in a test, the size started at *M*. Setting it to *L* worked. Choosing another drink reset
-it to that drink's default, *S*.
+**Result:** `size()` starts at *M*. Calling `choose('L')` updates it to *L*. Switching `drink` to an
+espresso resets `size()` to *S*, that drink's default.
 
-Give `linkedSignal` a type, as above. Without one, TypeScript inferred only the values the function
-can return, `'M' | 'S'`, and `size.set('L')` failed with TS2345.
+Pass an explicit type argument like `linkedSignal<Size>(...)` whenever the computation returns a
+narrower type than all values you might later pass to `.set()` — for example, `null` or only `'M' | 'S'`
+when the user can also pick `'L'`. Otherwise TypeScript infers the narrower return type and
+`size.set('L')` fails with `TS2345`.
 
 | | `computed` | `signal` | `linkedSignal` |
 |---|---|---|---|
 | Can be set | no | yes | yes |
 | Follows a source | yes | no | yes, it resets |
+
+`linkedSignal` replaces the anti-pattern of syncing one writable signal to another inside an `effect()`,
+which adds extra update cycles and risks stale intermediate values.
 
 ## Keeping the previous value
 
@@ -60,20 +65,21 @@ back to the first drink if it is not:
 
 ```typescript
 // src/app/menu/menu-page.ts (inside the class)
-protected readonly selected = linkedSignal<Drink[], Drink>({
-  source: this.menu,                                                     // ①
+protected readonly selected = linkedSignal<Drink[], Drink | undefined>({
+  source: this.menu,                                                      // ①
   computation: (drinks, previous) =>
-    drinks.find((d) => d.id === previous?.value.id) ?? drinks[0],        // ②
+    drinks.find((d) => d.id === previous?.value?.id) ?? drinks[0],        // ②
 });
 ```
 
 ① `source` is the signal to follow; here, the list of drinks.
 ② `computation` gets the new source value and `previous`, which holds the previous `source` and
-`value`. On the first run `previous` is `undefined`.
+`value`. On the first run `previous` is `undefined`, and when `drinks` is empty `previous.value` can
+also be `undefined`, so use `previous?.value?.id`.
 
-**Result:** in a test, the customer chose *Mocha $5*. The menu reloaded with a new price, and the
-selection became *Mocha $6*, the fresh object. When the next menu no longer had a mocha, the
-selection fell back to *Latte*.
+**Result:** if the customer chooses *Mocha $5* and the menu reloads with a new price, `selected()`
+becomes *Mocha $6* (the fresh object with the same `id`). If the reloaded menu no longer includes a
+mocha, `selected()` falls back to *Latte* (or `undefined` if the menu is empty).
 
 ## untracked
 
@@ -95,10 +101,11 @@ constructor() {
 
 ① A dependency: the effect runs again when the count changes.
 ② Read without depending: a change of name alone does not run the effect. Import `untracked` from
-`@angular/core`.
+`@angular/core`. Because a signal is already a zero-argument function, you can also pass it directly as
+a shorthand: `untracked(this.session.name)`.
 
-**Result:** in a test, changing only the untracked signal did not run the effect. The next change to
-the tracked one ran it, and it read the newest untracked value.
+**Result:** changing `session.name` alone does not run the effect. The next change to `cart.count` runs
+it and reads the newest customer name.
 
 `untracked` is also useful when an effect calls a method of a service. If that method reads signals,
 those reads would become dependencies of the effect; wrapping the call in `untracked` prevents that.

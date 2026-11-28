@@ -47,7 +47,7 @@ protected readonly total = computed(() =>
 <p>Total ${{ total() }}</p>
 ```
 
-**Result:** add Cappuccino, Latte and Mocha. The page shows *Drinks in your order: 3* and *Total $13*.
+**Result:** add Espresso, Cappuccino and Latte. The page shows *Drinks in your order: 3* and *Total $11*.
 
 You read a computed signal like any signal: `count()`, `total()`.
 
@@ -76,7 +76,9 @@ protected readonly toPay = computed(() => this.total() - this.discount());
 ```
 
 `toPay` depends on `total` and `discount`, which depend on `cart`, `promo` and `count`. Change any of
-them, and everything above it in the chain stays correct.
+them, and everything downstream of it in the chain stays correct. Dependencies are tracked
+dynamically: while `promo()` is not `'SPRING'`, `&&` short-circuits before reading `count()`, so
+`discount` does not even recalculate on cart changes until the promo matches.
 
 ## Lazy and cached
 
@@ -117,8 +119,9 @@ the data really changed. A method called from the template would run on every ch
 A computed signal has no `set()` or `update()`. Its value always comes from its function. To show a
 total of 0, empty the cart: `this.cart.set([])`.
 
-Keep the function **pure**: it should only read signals and return a value. Logging, saving or
-changing other signals belongs in an effect, the subject of lesson 6.4.
+Keep the function **pure**: it should only read signals and return a value. Writing to another signal
+inside `computed()` throws runtime error `NG0600`. Side effects such as logging or saving belong in
+an `effect()` (lesson 6.4); changing state in response to user actions belongs in your methods.
 
 ## Common mistakes
 

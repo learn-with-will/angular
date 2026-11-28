@@ -65,9 +65,10 @@ export const CartActions = createActionGroup({
 export const cartFeature = createFeature({
   name: 'cart',
   reducer: createReducer(
-    { items: [] as Drink[], orderId: null as string | null },
+    { items: [] as Drink[], orderId: null as string | null, error: null as string | null },
     on(CartActions.addDrink, (state, { drink }) => ({ ...state, items: [...state.items, drink] })),
-    on(CartActions.checkoutSucceeded, (state, { orderId }) => ({ ...state, items: [], orderId })),
+    on(CartActions.checkoutSucceeded, (state, { orderId }) => ({ ...state, items: [], orderId, error: null })),
+    on(CartActions.checkoutFailed, (state) => ({ ...state, error: 'Checkout failed.' })),
   ),
 });
 ```
@@ -76,9 +77,11 @@ export const cartFeature = createFeature({
 ② Each event becomes a function in camelCase: `CartActions.addDrink({ drink })`. Its type is
 `[Cart] Add Drink`.
 
-`createFeature` also creates selectors. In a test it produced `selectCartState`, `selectItems` and
-`selectOrderId`: one for the whole feature and one per property. All these functions come from
-`@ngrx/store`, which you install with `npm install @ngrx/store @ngrx/effects`.
+`createFeature` also generates selectors (`selectCartState`, `selectItems`, `selectOrderId` and
+`selectError`): one for the whole feature and one per property. For derived values, add
+`extraSelectors` to `createFeature` or combine selectors with `createSelector`. All of the action,
+reducer and feature functions above come from `@ngrx/store`. Install both packages with
+`npm install @ngrx/store @ngrx/effects`.
 
 ## Reading and dispatching
 
@@ -99,6 +102,10 @@ protected add(drink: Drink): void {
 
 ```typescript
 // src/app/cart/cart-effects.ts
+import { inject } from '@angular/core';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { catchError, exhaustMap, map, of } from 'rxjs';
+
 export const checkout = createEffect(
   (actions = inject(Actions), api = inject(OrderApi)) =>
     actions.pipe(
@@ -114,11 +121,13 @@ export const checkout = createEffect(
 );
 ```
 
-① React only to this action.
+① React only to this action (`Actions`, `createEffect`, and `ofType` come from `@ngrx/effects`;
+`exhaustMap`, `map`, `catchError`, and `of` come from `rxjs`).
 ② The effect returns new actions, which the reducer handles. Errors are caught inside, so the effect
 keeps working (lesson 15.5).
 
-Register everything in `app.config.ts`:
+Register everything in `app.config.ts` (`provideStore` and `provideState` from `@ngrx/store`;
+`provideEffects` from `@ngrx/effects`):
 
 ```typescript
 // src/app/app.config.ts (in providers)
@@ -127,13 +136,17 @@ provideState(cartFeature),
 provideEffects({ checkout }),
 ```
 
-**Result:** in a test, two `addDrink` actions put two drinks in the cart. `checkoutStarted` ran the
-effect, and the cart became empty with order *A1*.
+To inspect every action and state diff in Redux DevTools during development, install
+`@ngrx/store-devtools` and add `provideStoreDevtools()` to your providers.
+
+**Result:** dispatching `addDrink` twice puts two drinks in the cart. Dispatching `checkoutStarted`
+runs the `checkout` effect, which calls the API and dispatches `checkoutSucceeded` so the cart empties
+and stores the new `orderId`.
 
 > **You might think:** a reducer can just change the state it receives.
 >
-> **Actually:** in development NgRx freezes the state. In a test, a reducer that emptied the array in
-> place failed with *TypeError: Cannot assign to read only property 'length'*. Return new objects.
+> **Actually:** in development NgRx freezes the state, so a reducer that mutates the array in place
+> throws *TypeError: Cannot assign to read only property 'length'*. Always return new objects.
 
 ## When to choose it
 

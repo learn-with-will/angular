@@ -32,7 +32,6 @@ A **Yes/No** toggle that works with reactive and template-driven forms:
 // src/app/toggle/toggle.ts
 import { Component, forwardRef, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-
 @Component({
   selector: 'app-toggle',
   template: `<button type="button" [disabled]="disabled()" (click)="toggle()" (blur)="onTouched()">{{ on() ? 'Yes' : 'No' }}</button>`,
@@ -48,21 +47,22 @@ export class Toggle implements ControlValueAccessor {
   registerOnChange(fn: (value: boolean) => void): void { this.onChange = fn; }      // ③
   registerOnTouched(fn: () => void): void { this.onTouched = fn; }                  // ④
   setDisabledState(isDisabled: boolean): void { this.disabled.set(isDisabled); }    // ⑤
-
   protected toggle(): void {
     this.on.update((v) => !v);
     this.onChange(this.on());                                                       // ⑥
+    this.onTouched();
   }
 }
 ```
 
 ① Registers this component as its own value accessor. `forwardRef` lets the class name be used before
-the class is defined; `multi: true` adds it to a list instead of replacing it.
+the class is defined; `multi: true` is required because Angular Forms expects an array of accessors
+(omitting it throws a runtime error).
 ② The form gives the component a new value, for example from `setValue(true)`.
 ③ The form hands over a function to call when the user changes the value.
 ④ The same, for "the user has left the control".
 ⑤ The form disables or enables the control.
-⑥ Tell the form about the user's change.
+⑥ Tell the form about the user's change and mark the control touched.
 
 Use it like an input:
 
@@ -117,15 +117,19 @@ export class Stars implements FormValueControl<number> {
 }
 ```
 
-`<app-stars [formField]="review.rating" />` connects it to a signal form: the `value` model (lesson
-7.3) carries the value both ways. **Result:** with a model rating of 3, the stars show ★★★☆☆; clicking the
-fifth star sets the model's rating to 5.
+`<app-stars [formField]="feedback.rating" />` connects it to a signal form: the `value` model (lesson
+7.3) carries the value both ways. `FormValueControl` also supports optional signals such as
+`disabled = input(false)` and `touched = model(false)` when your control needs disabled or touched
+state. **Result:** with a model rating of 3, the stars show ★★★☆☆; clicking the fifth star sets the
+model's rating to 5.
 
-> **You might think:** you need a separate star component for each kind of form.
+> **You might think:** you should implement both `ControlValueAccessor` and `FormValueControl` on the
+> same component so it works everywhere.
 >
-> **Actually:** one component can implement both: `ControlValueAccessor` for `formControl` and
-> `ngModel`, and `FormValueControl` for `[formField]`. Signal forms also accept `ControlValueAccessor`
-> components, for older controls.
+> **Actually:** choose **one**. Implement `FormValueControl` for new signal-form controls, or
+> `ControlValueAccessor` when supporting reactive and template-driven forms — `[formField]` already
+> supports `ControlValueAccessor` components natively, so implementing both on one class is unnecessary
+> and can conflict.
 
 ## Common mistakes
 

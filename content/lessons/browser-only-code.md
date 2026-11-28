@@ -27,13 +27,13 @@ is produced.
 protected readonly saved = localStorage.getItem('name') ?? 'Guest';
 ```
 
-In a test with this field on a server-rendered route, the server logged:
+On a server-rendered route, that field immediately makes the server log:
 
 ```text
 ERROR ReferenceError: localStorage is not defined
 ```
 
-and the customer received an error page instead of the account page.
+and the customer receives an error page instead of the account page.
 
 ## Try it
 
@@ -54,16 +54,20 @@ constructor() {
 ② `afterNextRender` runs **only in the browser**, once, after the next render. Import it from
 `@angular/core`.
 
-**Result:** in a test, the server-rendered HTML contained the default value, and the server logged no
-error. The callback's log message appeared only in the browser console, never on the server.
+**Result:** the server renders the default *Guest* with no error, and `afterNextRender` runs only in
+the browser to read `localStorage` and update `name`.
 
 | Where code runs | Server | Browser |
 |---|---|---|
 | constructor, field initializers | yes | yes |
 | `ngOnInit`, `effect` | yes | yes |
-| `afterNextRender`, `afterEveryRender` | no | yes |
+| `afterNextRender`, `afterEveryRender`, `afterRenderEffect` | no | yes |
 
-`afterEveryRender` runs after every render instead of once. Use it rarely, because it runs often.
+`afterEveryRender` runs after every render instead of once (use it rarely, because it runs often).
+`afterRenderEffect` is Angular's browser-only reactive counterpart to `effect()`: it tracks the signals
+you read inside it and re-runs after rendering in the browser only. All three (`afterNextRender()`,
+`afterEveryRender()`, and `afterRenderEffect()`) must be called inside an **injection context** (such as
+the constructor), or given `{ injector }` explicitly.
 
 ## Platform checks
 
@@ -81,7 +85,8 @@ export class Storage {
 }
 ```
 
-① `isPlatformBrowser` comes from `@angular/common`; `PLATFORM_ID` from `@angular/core`.
+① `isPlatformBrowser` (and its counterpart `isPlatformServer`) comes from `@angular/common`;
+`PLATFORM_ID` comes from `@angular/core`.
 ② On the server, return a safe value instead of touching `localStorage`.
 
 For the document itself, inject `DOCUMENT` from `@angular/core` instead of using the global
@@ -94,12 +99,23 @@ Some libraries, such as chart or map libraries, use `window` as soon as they are
 dynamic import, so the server never runs them:
 
 ```typescript
-// src/app/map/store-map.ts (inside the constructor)
-afterNextRender(async () => {
-  const { drawMap } = await import('./map-library');
-  drawMap(this.host.nativeElement);
-});
+// src/app/map/store-map.ts (inside the class)
+private readonly host = inject(ElementRef);
+private readonly destroyRef = inject(DestroyRef);
+
+constructor() {
+  let destroyed = false;
+  this.destroyRef.onDestroy(() => (destroyed = true));
+
+  afterNextRender(async () => {
+    const { drawMap } = await import('./map-library');
+    if (!destroyed) drawMap(this.host.nativeElement);
+  });
+}
 ```
+
+Checking `destroyed` after `await` avoids drawing into a detached element if the user navigates away
+while the library is still downloading.
 
 > **You might think:** `@if (isBrowser)` around the template is enough.
 >
@@ -110,8 +126,8 @@ afterNextRender(async () => {
 
 - **ReferenceError: localStorage (or window) is not defined.** Browser code runs in a constructor,
   field initializer or `ngOnInit`. Move it into `afterNextRender`.
-- **An effect writes to `localStorage` and crashes the server.** Effects also run on the server. Guard
-  it with `isPlatformBrowser`, or set the value from `afterNextRender`.
+- **An effect writes to `localStorage` and crashes the server.** `effect()` runs on the server too. Use
+  `afterRenderEffect()` for browser-only reactive side effects, or guard with `isPlatformBrowser`.
 - **The page flashes from the default to the real value.** That is the cost of a safe default. Store
   values the server needs, such as a theme, in a cookie the server can read.
 

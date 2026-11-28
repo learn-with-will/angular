@@ -43,12 +43,12 @@ separate file, loaded when the chart is about to be shown.
 Keep `SalesChart` in the component's `imports` as usual. Angular moves it into its own file because it
 is used only inside `@defer`.
 
-**Result:** in a test, the page showed the button. One click showed *Loading chart…*, and then the
-chart. The production build listed the chart as a separate file:
+**Result:** the page initially renders only the button. Clicking it shows *Loading chart…*, then loads
+and renders the chart. The production build lists the chart as a separate lazy chunk:
 
 ```text
 Lazy chunk files    | Names       |  Raw size
-chunk-EPE4RC5K.js   | heavy-chart | 388 bytes
+chunk-EPE4RC5K.js   | sales-chart | 388 bytes
 ```
 
 ## The blocks
@@ -73,7 +73,7 @@ loaded normally, with the page.
 |---|---|
 | `on idle` (the default) | the browser is idle |
 | `on viewport` | the placeholder scrolls into view |
-| `on interaction` | the user clicks or types in the placeholder |
+| `on interaction` | the user clicks or presses a key (`keydown`) on the placeholder |
 | `on hover` | the pointer is over the placeholder |
 | `on timer(2s)` | after a delay |
 | `on immediate` | right after the page is rendered |
@@ -84,21 +84,25 @@ You can combine them, and add **prefetch**: download the code early, show it lat
 ```html
 @defer (on interaction; prefetch on idle) {
   <app-sales-chart />
+} @placeholder {
+  <button>Show sales chart</button>
 }
 ```
 
 Here the code downloads while the browser is idle, so the click shows the chart without waiting.
 
-The triggers `on viewport`, `on interaction` and `on hover` watch the placeholder. Give the placeholder
-a single root element, as the button above.
+The triggers `on viewport`, `on interaction` and `on hover` watch the placeholder by default (give the
+placeholder a single root element, as the button above), or you can target a template reference variable
+outside the block, such as `on interaction(showBtn)`.
 
 ## What stops deferring
 
-> **Key idea:** a component is deferred only if it is used **nowhere else** in the same template.
+> **Key idea:** a component is deferred only if it is **standalone** and used **nowhere else** in the same component.
 
-In a test, the chart was also placed once outside the `@defer` block. The next build had no separate
-file for it: the code was back in the main bundle. The same happens when the component class is
-referenced elsewhere in the component's TypeScript, for example by `viewChild(SalesChart)`.
+Deferred components, directives and pipes must be standalone (the default in modern Angular). If the
+chart is also placed once outside the `@defer` block, the build stops producing a separate chunk and
+folds it back into the main bundle. The same happens when the component class is referenced elsewhere in
+the component's TypeScript, for example by `viewChild(SalesChart)`.
 
 > **You might think:** `ng serve` shows whether deferring works.
 >
@@ -118,9 +122,9 @@ referenced elsewhere in the component's TypeScript, for example by `viewChild(Sa
 
 ## Recap
 
-- `@defer` moves components into a separate file, loaded when a trigger fires.
+- `@defer` moves standalone components into a separate file, loaded when a trigger fires.
 - `@placeholder`, `@loading` and `@error` cover the time before, during and after a failed load.
 - Triggers: `on idle` (default), `viewport`, `interaction`, `hover`, `timer`, `immediate`, and `when`.
-- Deferred components must not be used elsewhere in the same template; check with `ng build`.
+- Deferred components must not be used elsewhere in the same component; check with `ng build`.
 
 **You can now load parts of a page on demand.** Next, lesson 17.4 covers images and heavy work.

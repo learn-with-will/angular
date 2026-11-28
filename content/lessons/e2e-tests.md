@@ -60,7 +60,10 @@ The template marks the elements the test needs:
 <button data-cy="add" (click)="add.emit(drink())">Add</button>
 ```
 
-`npx cypress run` runs all tests without a window, for example on a build server.
+`npx cypress run` runs all tests without a window, for example on a build server. In CI, start the
+Angular dev server and wait for it to listen before running `npx cypress run` (a helper such as
+`start-server-and-test` handles both in one command). Other E2E tools such as Playwright follow the same
+principles—stable test selectors, auto-retrying assertions, network stubbing, and isolated sessions.
 
 ## Selectors and retries
 
@@ -103,7 +106,7 @@ state. Use real responses in a few tests and stubs in the rest.
 ```typescript
 // cypress/support/commands.ts
 Cypress.Commands.add('addDrink', (name: string) => {
-  cy.contains('app-drink-card', name).find('[data-cy=add]').click();
+  cy.contains('[data-cy=drink-card]', name).find('[data-cy=add]').click();
 });
 
 declare global {
@@ -113,24 +116,34 @@ declare global {
     }
   }
 }
+
+export {};
 ```
 
-Tests then write `cy.addDrink('Mocha')`. The `declare global` part tells TypeScript about the command.
+Tests can then write `cy.addDrink('Mocha')`. The `declare global` block tells TypeScript about the
+command, and `export {}` marks the file as an external module so `declare global` compiles cleanly
+without a `TS2669` error.
 
 Signing in through the form in every test is slow. `cy.session` runs a setup function once, saves the
 cookies, `localStorage` and `sessionStorage` it produced, and restores them in later tests that use the
-same name:
+same name—usually inside `beforeEach`:
 
 ```typescript
-// cypress/e2e/account.cy.ts (inside a test)
-cy.session('customer', () => {
-  cy.visit('/sign-in');
-  cy.get('[data-cy=email]').type('ada@example.com');
-  cy.get('[data-cy=password]').type('test-password');
-  cy.get('[data-cy=submit]').click();
-  cy.url().should('include', '/account');
+// cypress/e2e/account.cy.ts
+beforeEach(() => {
+  cy.session('customer', () => {
+    cy.visit('/sign-in');
+    cy.get('[data-cy=email]').type('ada@example.com');
+    cy.get('[data-cy=password]').type('test-password');
+    cy.get('[data-cy=submit]').click();
+    cy.url().should('include', '/account');
+  });
+  cy.visit('/account');
 });
 ```
+
+Cypress resets the browser page to `about:blank` after `cy.session()` finishes, so always call
+`cy.visit()` afterward to open the page you want to test.
 
 ## Flaky tests
 

@@ -61,7 +61,7 @@ each field with `{{ }}`, and put a `$` in front of the price.
 - The page shows the menu heading and three boxed cards, each with *Latte*, the description and
   *$4* in bold brown.
 - The terminal shows no error and no warning.
-- In the developer tools, each `<app-drink-card>` tag carries its own `_nghost-…` attribute.
+- In the developer tools, each `<app-drink-card>` tag carries the card's `_nghost-…` attribute.
 - Change the colour in `.price` and save: only the price lines change.
 - Add `p { color: red; }` to `menu.css`: the card's paragraphs stay as they were. Remove the rule
   again.

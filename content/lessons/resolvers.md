@@ -23,7 +23,7 @@ decision belongs, you need the steps the router goes through.
 
 > **Key idea:** match, check guards, resolve data, **then** show the page.
 
-In a test that logged every router event while opening `/drinks/1`, the router reported:
+When navigating to `/drinks/1`, the router emits events in this order:
 
 ```text
 NavigationStart → RoutesRecognized → GuardsCheckStart → … → GuardsCheckEnd
@@ -31,8 +31,8 @@ NavigationStart → RoutesRecognized → GuardsCheckStart → … → GuardsChec
 ```
 
 ```flow
-match: Match | find the route @blue
-guards: Guards | canMatch, canDeactivate, canActivate @amber
+match: Match | find the route (canMatch) @blue
+guards: Guards | canDeactivate, canActivate @amber
 resolve: Resolve | load the page's data @primary
 show: Show | create the component @green
 match -> guards
@@ -49,20 +49,21 @@ that the page cannot work without belongs in resolvers, and `ngOnInit` runs only
 ## Try it
 
 ```typescript
-// src/app/drink.resolver.ts
+// src/app/drink-resolver.ts
 import { inject } from '@angular/core';
 import { RedirectCommand, ResolveFn, Router } from '@angular/router';
 import { Drink } from './drink';
 import { Drinks } from './drinks';
 
-export const drinkResolver: ResolveFn<Drink | RedirectCommand> = (route) => {
+export const drinkResolver: ResolveFn<Drink> = (route) => {
   const drink = inject(Drinks).find(Number(route.paramMap.get('id')));
   return drink ?? new RedirectCommand(inject(Router).parseUrl('/not-found'));   // ①
 };
 ```
 
 ① When the drink exists, return it. When it does not, return a `RedirectCommand`, which tells the
-router to go to `/not-found` instead.
+router to go to `/not-found` instead. A resolver can also return a `Promise` (or an `Observable` in
+chapter 15), and the router waits for it before opening the page.
 
 ```typescript
 // src/app/app.routes.ts (the drink route)
@@ -83,10 +84,9 @@ readonly drink = input.required<Drink>();
 
 > **Key idea:** an **error** in a resolver **cancels** the navigation.
 
-Data often comes from a server (chapter 14), and servers fail. In a test, a resolver that threw
-*Menu server is down* made the router report `NavigationError`. The address went back to `/`, the menu
-stayed on screen, and the only sign was an error in the console. To the customer, the click did
-nothing.
+Data often comes from a server (chapter 14), and servers fail. When a resolver throws an error such
+as *Menu server is down*, the router emits `NavigationError`, reverts the address to `/`, and leaves
+the menu on screen with only a console error. To the customer, the click did nothing.
 
 | Problem | Better outcome |
 |---|---|

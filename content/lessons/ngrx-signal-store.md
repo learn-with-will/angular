@@ -33,7 +33,7 @@ npm install @ngrx/signals @ngrx/operators
 
 ```typescript
 // src/app/menu/menu-store.ts
-import { computed, inject } from '@angular/core';
+import { computed } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 
 export const MenuStore = signalStore(
@@ -58,9 +58,15 @@ state.
 `signalStore` returns a class. Provide and inject it like a service:
 
 ```typescript
-// src/app/menu/menu-page.ts (inside the @Component and class)
-providers: [MenuStore],
-protected readonly store = inject(MenuStore);
+// src/app/menu/menu-page.ts (partial)
+@Component({
+  selector: 'app-menu-page',
+  providers: [MenuStore],
+  template: `…`,
+})
+export class MenuPage {
+  protected readonly store = inject(MenuStore);
+}
 ```
 
 **Result:** the template reads `store.count()` and calls `store.setQuery('lat')`. From outside, there is
@@ -70,10 +76,15 @@ no way to set the state directly.
 
 > **Key idea:** `rxMethod` turns an **RxJS chain** into a **method** you can call with a value.
 
-First add `loading: false` and `error: null as string | null` to `withState`. Then:
+First add `loading: false` and `error: null as string | null` to `withState`, and add `inject` to your
+`@angular/core` import. Then:
 
 ```typescript
 // src/app/menu/menu-store.ts (inside withMethods)
+import { pipe, tap, switchMap } from 'rxjs';
+import { rxMethod } from '@ngrx/signals/rxjs-interop';
+import { tapResponse } from '@ngrx/operators';
+
 withMethods((store, api = inject(DrinkApi)) => ({                    // ①
   load: rxMethod<string>(                                            // ②
     pipe(
@@ -92,16 +103,17 @@ withMethods((store, api = inject(DrinkApi)) => ({                    // ①
 ```
 
 ① Default parameters are a place to `inject` services.
-② `rxMethod<string>` creates a method that takes a string and sends it through the chain. Import it from
-`@ngrx/signals/rxjs-interop`.
-③ `tapResponse` handles success and error, and keeps the chain alive after an error. Import it from
-`@ngrx/operators`.
+② `rxMethod<string>` creates a method that takes a string and sends it through the standalone RxJS
+`pipe(...)` chain.
+③ `tapResponse` handles success and error, and keeps the chain alive after an error.
 
-**Result:** `store.load('a')` loaded two drinks. In a test, `store.load('bad')` set the error message,
-and the next `store.load('a')` worked again: the method survived the failure.
+**Result:** `store.load('a')` loads matching drinks. If a request fails, `error` is set, and the next
+`store.load('a')` still works because `tapResponse` kept the outer stream alive.
 
-`rxMethod` also accepts a signal: `store.load(this.query)` runs the chain each time the signal
-changes. It unsubscribes when the store is destroyed.
+`rxMethod` also accepts a signal: `store.load(this.query)` runs the chain each time the signal changes
+and unsubscribes when the store is destroyed. If a `providedIn: 'root'` store receives a component's
+signal via `rxMethod`, pass `{ injector: this.injector }` as the second argument so the subscription
+cleans up when the component is destroyed.
 
 ## Scope
 
@@ -115,13 +127,15 @@ export const SessionStore = signalStore(
 );
 ```
 
-In a test, two widgets that each listed `MenuStore` in `providers` had their own state: both showed
-0 drinks while the page's own store held 2.
+When two widgets each list `MenuStore` in their `providers`, each gets its own isolated state, separate
+from any instance provided on the page. You can also add `withHooks({ onInit(store) { ... }, onDestroy(store) { ... } })`
+to run setup or cleanup tied to the store's lifetime.
 
 > **You might think:** `patchState(store, (s) => { s.drinks.push(x); return s; })` adds a drink.
 >
-> **Actually:** in a test, it threw no error but the view did not update: the state object was the same,
-> so no signal changed. Return new objects: `(s) => ({ drinks: [...s.drinks, x] })`.
+> **Actually:** it throws no error, yet the view does not update: the `drinks` array kept the same
+> reference, so the `drinks` signal did not change. Return a new array instead:
+> `(s) => ({ drinks: [...s.drinks, x] })`.
 
 ## Common mistakes
 

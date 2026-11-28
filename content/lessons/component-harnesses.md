@@ -49,7 +49,9 @@ export class DrinkCardHarness extends ComponentHarness {
 
 ① The component's selector: how a harness finds the component on a page.
 ② `locatorFor` returns a function that finds an element inside the component.
-③ Every harness method is `async`. Element methods such as `text()` and `click()` return Promises.
+③ Every harness method is `async`, and element methods such as `text()` and `click()` return Promises.
+That keeps harnesses environment-agnostic so the same API works both in synchronous `TestBed` tests and
+in asynchronous end-to-end browsers.
 
 Use it in a test:
 
@@ -67,7 +69,7 @@ it('shows the name', async () => {
 
 ① Creates a harness for the fixture's own component.
 
-**Result:** the test passed, although it never called `whenStable`. Harness methods run change
+**Result:** the test passes even though it never calls `whenStable`. Harness methods run change
 detection and wait for the component to be stable before they read or click.
 
 ## Harnesses in a page
@@ -87,13 +89,17 @@ expect(TestBed.inject(CartStore).count()).toBe(1);
 ② `getAllHarnesses` returns one harness per matching component. `getHarness` returns the first, and
 fails if there is none.
 
-**Result:** in a test, the menu page rendered two cards; the harness for the second one read *Mocha*,
-and its `add()` put one drink in the cart.
+**Result:** the menu page renders two cards; the harness for the second one reads *Mocha*, and its
+`add()` puts one drink in the cart.
+
+To avoid brittle array indexing like `cards[1]`, many harnesses expose a static `.with({ ... })` filter
+backed by `HarnessPredicate`—for example, `await loader.getHarness(MatButtonHarness.with({ text: 'Add' }))`
+finds the exact button regardless of position.
 
 | Method on a harness class | Finds |
 |---|---|
-| `locatorFor('css')` | exactly one element; fails if none |
-| `locatorForOptional('css')` | one element or `null` |
+| `locatorFor('css')` | the first matching element; fails if none |
+| `locatorForOptional('css')` | the first matching element, or `null` if none |
 | `locatorForAll('css')` | all matching elements |
 
 > **You might think:** harnesses are only for Angular Material.

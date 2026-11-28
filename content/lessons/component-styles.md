@@ -41,7 +41,8 @@ p {
 
 Then put a paragraph in the card's template, `<p>Espresso with steamed milk.</p>`.
 
-**Result:** *Today's drinks:* is red. The paragraph inside the drink card stays black.
+**Result:** *Today's drinks:* is red. The paragraph inside the drink card stays black. Remove
+`p { color: red; }` from `menu.css` before continuing so it does not stay in your menu styles.
 
 > **You might think:** a component's CSS also styles the components inside it.
 >
@@ -101,6 +102,9 @@ lesson 3.1. Inside a component's CSS, `:host` selects it:
 `display: block` matters. The browser treats an unknown tag such as `<app-drink-card>` like a
 `<span>`: inline, so width, padding and margins behave strangely. Most components that draw a box
 start their CSS with `:host { display: block; }`.
+
+Note that inheritable CSS properties set on `:host` (such as `color` or `font-family`) still inherit
+into child components through normal CSS inheritance, even though selectors stay scoped.
 
 ## Global styles
 

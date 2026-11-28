@@ -4,7 +4,7 @@ title: "Rendering performance"
 topic: change-detection
 kind: task
 summary: "Load images well with NgOptimizedImage, avoid repeated work in templates with computed and pure pipes, and move heavy calculations into a Web Worker."
-goal: "Use NgOptimizedImage with sizes and priority, replace template method calls with computed signals, and run a heavy calculation in a Web Worker."
+goal: "Use NgOptimizedImage with dimensions and priority, replace template method calls with computed signals, and run a heavy calculation in a Web Worker."
 requires: [deferrable-views]
 aliases: [ng-optimized-image, pure-pipe-memoization, heavy-work-tools, web-worker-basics]
 api: ["NgOptimizedImage", "computed()", "Worker"]
@@ -18,11 +18,12 @@ related: [custom-pipes, computed-signals, deferrable-views]
 The menu page shows twenty drink photos, a total that is recalculated in the template, and a report that
 sorts thousands of past orders. The photos load in random order and push the text around. The total is
 computed again on every check. While the report sorts, the page ignores clicks. Each problem has a
-standard Angular tool.
+standard Angular tool — always measure first with **Chrome DevTools Performance** and the **Angular
+DevTools Profiler** so you target real bottlenecks.
 
 ## Try it
 
-> **Key idea:** for images, `ngSrc` instead of `src` gives you **lazy loading**, **sizes**, and **priority** for the main image.
+> **Key idea:** for images, `ngSrc` instead of `src` gives you **lazy loading**, **dimensions**, and **priority** for the main image.
 
 ```typescript
 // src/app/menu/drink-card.ts (in the @Component)
@@ -32,22 +33,25 @@ template: `<img [ngSrc]="drink().photo" width="320" height="240" [alt]="drink().
 
 ① Import `NgOptimizedImage` from `@angular/common`. It works on any `<img>` with `ngSrc`.
 
-`width` and `height` are required: the browser reserves the space, so the text no longer jumps. In a
-test, an image without them failed with:
+`width` and `height` are required: the browser reserves the space, so the text no longer jumps. Omitting
+them throws:
 
 > NG02954: The NgOptimizedImage directive … has detected that these required attributes are missing:
 > "width", "height".
 
-For an image that fills its container, use the `fill` attribute instead of `width` and `height`.
+For an image that fills its container, use the `fill` attribute instead of `width` and `height`. The
+parent container must have `position: relative` (or `fixed`/`absolute`) and explicit dimensions,
+otherwise Angular warns (`NG02952`) or the image overflows its container.
 
-**Result:** in a test, the rendered image got `loading=lazy`: the browser downloads it only when it is
-close to the screen. Add `priority` to the most important image near the top, such as the hero photo:
+**Result:** `NgOptimizedImage` adds `loading="lazy"` automatically, so the browser downloads the image
+only when it is close to the viewport. Add `priority` to the most important image near the top, such as
+the hero photo:
 
 ```html
 <img ngSrc="/hero.jpg" width="1200" height="600" priority alt="Our café" />
 ```
 
-The same test gave that image `loading=eager` and `fetchpriority=high`, so it loads first.
+Adding `priority` sets `loading="eager"` and `fetchpriority="high"`, so the hero image loads first.
 
 ## Repeated work in templates
 
@@ -67,11 +71,12 @@ protected readonly total = computed(() =>
 );
 ```
 
-In a test, a method in an Eager component's template ran 12 times during a few clicks, once per
-check, although its result never changed. A `computed` caches its result and recalculates only when a signal it reads changes.
+A method in an Eager component's template runs on every single check, even when its inputs never
+changed. A `computed` caches its result and recalculates only when a signal it reads changes.
 
 A **pure pipe** does the same for a value in a template (lesson 9.2). It runs again only when its input
-is a new value, so `{{ orders() | sortByDate }}` sorts once per new list, not on every check.
+is a new value, so `@for (order of orders() | sortByDate; track order.id)` sorts once per new list, not
+on every check.
 
 | Tool | Caches until |
 |---|---|
@@ -109,20 +114,28 @@ Replace the body with the heavy work, and start the worker from a component:
 
 ```typescript
 // src/app/report/report-page.ts (inside the class)
+private readonly destroyRef = inject(DestroyRef);
 protected readonly result = signal('');
 
 protected run(): void {
-  const worker = new Worker(new URL('../report.worker', import.meta.url));   // ①
-  worker.onmessage = ({ data }) => this.result.set(data);                     // ②
+  if (typeof Worker === 'undefined') return;                                  // ①
+  const worker = new Worker(new URL('../report.worker', import.meta.url));    // ②
+  this.destroyRef.onDestroy(() => worker.terminate());
+  worker.onmessage = ({ data }) => {
+    this.result.set(data);                                                    // ③
+    worker.terminate();
+  };
   worker.postMessage('orders');
 }
 ```
 
-① This form lets the build bundle the worker file.
-② The answer arrives as a message; storing it in a signal updates the page.
+① Guard with `typeof Worker !== 'undefined'` so SSR or unsupported environments do not crash.
+② This URL form lets the build bundle the worker file. Terminate the worker once its answer arrives (and
+on `DestroyRef.onDestroy`) so background threads do not leak.
+③ The answer arrives as a message; storing it in a signal updates the page.
 
-**Result:** in a test, the page logged *worker response to hello*. A worker cannot touch the DOM; it
-only receives and sends data.
+**Result:** `result()` becomes *worker response to orders*. A worker cannot touch the DOM; it only
+receives and sends data.
 
 ## Common mistakes
 

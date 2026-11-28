@@ -47,6 +47,7 @@ export class OrderForm {
   });
 
   submit(): void {
+    if (this.order.invalid) return;
     console.log(this.order.getRawValue());
     this.order.reset();
   }
@@ -94,8 +95,9 @@ order | FormGroup @primary
 ```
 
 `[formGroup]` connects the `<form>` to `order`; `formControlName` and `formGroupName` connect each
-element to the entry with that name. Every control has the state from lesson 13.2: `order.valid`,
-`order.controls.customer.touched`, and so on.
+element to the entry with that name. For a single field outside a group, bind a standalone `FormControl`
+directly with `[formControl]="extraHot"` (used in lesson 13.7). Every control has the state from lesson
+13.2: `order.valid`, `order.controls.customer.touched`, and so on.
 
 The form is **typed**. TypeScript knows that `quantity` holds a number, so
 `this.order.controls.quantity.setValue('two')` fails with
@@ -111,13 +113,17 @@ The form is **typed**. TypeScript knows that `quantity` holds a number, so
 | `order.getRawValue()` | every field, disabled ones too |
 | `order.controls.drink.disable()` | locks a field; it is left out of `value` |
 | `order.patchValue({ drink: 'Mocha' })` | changes some fields |
+| `order.setValue({ ... })` | replaces every field (all keys required) |
 | `order.reset()` | back to the starting values (with `nonNullable`) |
 
-In a test, after `drink` was disabled, `order.value` had no `drink` key, while `getRawValue()` still
-had `"drink": "Latte"`. Send `getRawValue()` when locked fields must be part of the order.
+Use `patchValue()` for partial updates and `setValue()` when you want Angular and TypeScript to enforce
+that every key in the group is provided. Once `drink` is disabled, `order.value` leaves out the `drink`
+key, while `getRawValue()` still includes `"drink": "Latte"`. Send `getRawValue()` when locked fields
+must be part of the order.
 
-Every control also has `valueChanges`, a stream of its values as the user types. Lesson 15.6 turns it
-into a signal: `toSignal(this.order.controls.drink.valueChanges)`.
+Every control also exposes `valueChanges` (a stream of values as the user types) and a unified `events`
+stream (Angular 18+) that emits value, status, touched, pristine and reset changes together. Lesson 15.6
+turns a control's stream into a signal: `toSignal(this.order.controls.drink.valueChanges)`.
 
 > **You might think:** a reactive form needs to be rebuilt when its data changes, for example in an
 > `effect()`.
@@ -130,7 +136,9 @@ into a signal: `toSignal(this.order.controls.drink.valueChanges)`.
 - **`NG8002: Can't bind to 'formGroup' since it isn't a known property of 'form'`.** `ReactiveFormsModule`
   is missing from `imports`.
 - **The form is reset to `null` values.** The form was built with `inject(FormBuilder)` without
-  `.nonNullable`. Add it, or give each control `{ nonNullable: true }`.
+  `.nonNullable`. Use `inject(FormBuilder).nonNullable` (or `inject(NonNullableFormBuilder)`), or
+  create individual controls with `new FormControl('Latte', { nonNullable: true })` — you cannot pass
+  `{ nonNullable: true }` inside a `fb.group` tuple.
 - **A locked field is missing from what is sent.** `value` leaves disabled fields out. Use
   `getRawValue()`.
 

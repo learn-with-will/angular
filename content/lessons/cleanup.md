@@ -17,8 +17,8 @@ related: [effects, lifecycle-hooks]
 
 The café shows a countdown during happy hour: *Happy hour ends in 60 s*. The component starts a timer
 that ticks every second. When happy hour is over, an `@if` removes the countdown from the page. The
-countdown disappears, but in a test the console kept logging `tick 39`, `tick 38`, `tick 37`… after
-the component was gone.
+countdown disappears, yet the console keeps logging `tick 39`, `tick 38`, `tick 37`… long after
+the component is gone.
 
 Angular removed the component, but `setInterval` belongs to the browser, and the browser knows
 nothing about components. The timer runs on, and it keeps the old component in memory with it.
@@ -50,8 +50,9 @@ export class Countdown {
 }
 ```
 
-Show it in the menu with `@if (happyHour()) { <app-countdown /> }`, and add a button that sets
-`happyHour` to `false`.
+In `Menu`, import `Countdown` and add it to `imports`, add `protected readonly happyHour = signal(true);`,
+show it with `@if (happyHour()) { <app-countdown /> }`, and add a button that sets `happyHour` to
+`false`.
 
 **Result:** after the button removes the countdown, the console still logs a tick every second.
 
@@ -61,10 +62,13 @@ Show it in the menu with `@if (happyHour()) { <app-countdown /> }`, and add a bu
 // src/app/countdown/countdown.ts (the class)
 export class Countdown implements OnDestroy {
   protected readonly seconds = signal(60);
-  private readonly id = setInterval(() => this.seconds.update((s) => s - 1), 1000);   // ①
+  private readonly id = setInterval(() => {          // ①
+    this.seconds.update((s) => s - 1);
+    console.log('tick', this.seconds());
+  }, 1000);
 
   ngOnDestroy(): void {
-    clearInterval(this.id);                                                          // ②
+    clearInterval(this.id);                          // ②
   }
 }
 ```
@@ -72,7 +76,7 @@ export class Countdown implements OnDestroy {
 ① `setInterval` returns an id for the timer; keep it in a field.
 ② Right before the component is removed, stop that timer. Import `OnDestroy` from `@angular/core`.
 
-**Result:** after the button removes the countdown, the console stays quiet.
+**Result:** after the button removes the countdown, the console stops logging ticks.
 
 ## DestroyRef
 
@@ -87,7 +91,10 @@ export class Countdown {
   protected readonly seconds = signal(60);
 
   constructor() {
-    const id = setInterval(() => this.seconds.update((s) => s - 1), 1000);
+    const id = setInterval(() => {
+      this.seconds.update((s) => s - 1);
+      console.log('tick', this.seconds());
+    }, 1000);
     inject(DestroyRef).onDestroy(() => clearInterval(id));
   }
 }
@@ -97,6 +104,11 @@ export class Countdown {
 `inject`), and `onDestroy(fn)` registers a function that runs when the component is removed. Import
 `DestroyRef` and `inject` from `@angular/core`. Both ways work; `DestroyRef` is handy when several
 pieces of setup each need their own cleanup.
+
+Like `effect()`, `inject(DestroyRef)` must be called in an injection context (the constructor or a
+field initializer)—calling it inside `ngOnInit` or a method throws `NG0203`. If you need it later in
+a method, store `private readonly destroyRef = inject(DestroyRef);` as a field and call
+`this.destroyRef.onDestroy(…)` there.
 
 ## What needs cleanup
 

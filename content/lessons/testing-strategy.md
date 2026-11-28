@@ -17,9 +17,9 @@ related: [unit-tests, e2e-tests]
 
 The café team wants confidence that a release does not break ordering. One developer writes only
 end-to-end tests that click through the whole site: they catch real problems, but take ten minutes and
-fail now and then for no clear reason. Another writes only tiny unit tests: they run in two seconds, but
-the app broke anyway, because the pieces did not fit together. The **test pyramid** describes a
-balance between the two.
+are **flaky** — failing now and then for no clear reason. Another writes only tiny unit tests: they run
+in two seconds, but the app broke anyway, because the pieces did not fit together. The **test pyramid**
+describes a balance between the two.
 
 > **Test:** code that runs your code with known inputs and checks the result automatically.
 
@@ -40,12 +40,15 @@ How much of the app does the test run?
 | Kind | Runs | Proves | Speed | Tool here |
 |---|---|---|---|---|
 | unit | one function, pipe, or service | the logic is right | very fast | Vitest |
-| component | a component and its template, in a simulated DOM | the template shows the right things and reacts to clicks | fast | Vitest + TestBed |
+| component | a component and its template, in a simulated DOM (by default) | the template shows the right things and reacts to clicks | fast | Vitest + TestBed |
 | integration | several real pieces together, with fake HTTP | the pieces fit together | fast | TestBed + `HttpTestingController` |
-| end-to-end (E2E) | the built app in a browser | a user can complete a task | slow | Cypress |
+| end-to-end (E2E) | the built app in a browser | a user can complete a task | slow | Cypress (or Playwright) |
 
 Angular projects run unit and component tests with `ng test`, which uses **Vitest** in new projects.
-Lessons 20.2 to 20.4 use it. Lesson 20.5 adds Cypress for end-to-end tests.
+Pure unit tests for plain functions or pipes can run directly in Vitest without `TestBed`, while
+components and services that rely on dependency injection or templates use `TestBed`. Lessons 20.2 to
+20.4 cover Vitest and `TestBed`; lesson 20.5 uses Cypress for end-to-end tests (Playwright is another
+mainstream E2E choice that follows the same principles).
 
 ## What to test
 

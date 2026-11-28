@@ -66,11 +66,12 @@ export class OrderStatus {
 
 ① Import `AsyncPipe` from `@angular/common`.
 
-In a test, a stream shown with the `async` pipe ran its teardown code as soon as its component was
+A stream shown with the `async` pipe runs its teardown code automatically as soon as its component is
 removed. The pipe also shows `null` until the first value arrives.
 
-**`takeUntilDestroyed()`** is for subscriptions you write in code. It must be called where `inject`
-works: in the constructor or a field initializer. In a test, calling it in `ngOnInit` threw:
+**`takeUntilDestroyed()`** is for subscriptions you write in code. Place it **last** in `.pipe(...)`
+so it tears down every operator above it. It must be called where `inject` works: in the constructor
+or a field initializer. Calling it in `ngOnInit` throws:
 
 > NG0203: takeUntilDestroyed() can only be used within an injection context such as a constructor…
 
@@ -85,8 +86,10 @@ ngOnInit(): void {
 }
 ```
 
-Streams that complete on their own, such as one HTTP request, end by themselves. Endless ones, such as
-`interval`, a `Subject` or `valueChanges`, need one of these tools.
+Streams that complete on their own, such as one HTTP request, end by themselves — though adding
+`takeUntilDestroyed()` is still useful when you want an in-flight HTTP request to cancel if the
+component is destroyed mid-request. Endless streams, such as `interval`, a `Subject` or `valueChanges`,
+always need one of these tools.
 
 ## Where catchError goes
 
@@ -111,9 +114,10 @@ this.terms.pipe(
 );
 ```
 
-In a test, three searches were sent and the second failed. With `catchError` outside, the results were
-*ok*, *fallback*, then the stream **completed**: the third search was never run. With `catchError`
-inside, the results were *ok*, *fallback*, *ok*: the search box kept working.
+Suppose three searches are sent and the second fails. With `catchError` outside, the stream emits *ok*
+and *fallback*, then **completes**: the third search never runs. With `catchError` inside, it emits
+*ok*, *fallback* and *ok*: the search box keeps working. To ignore a failed inner request without
+emitting any fallback value, return `EMPTY` (imported from `rxjs`): `catchError(() => EMPTY)`.
 
 The same rule applies to `mergeMap`, `concatMap` and `exhaustMap`. Catch the error on the inner
 request, so only that request is replaced.
@@ -122,8 +126,8 @@ request, so only that request is replaced.
 
 - **Work keeps running after leaving a page.** An endless stream was subscribed without cleanup. Use the
   `async` pipe or `takeUntilDestroyed()`.
-- **NG0203 when calling `takeUntilDestroyed()`.** It was called outside the constructor. Pass an
-  injected `DestroyRef`.
+- **NG0203 when calling `takeUntilDestroyed()`.** It was called outside an injection context
+  (constructor or field initializer). Pass an injected `DestroyRef`.
 - **The search stops working after one error.** `catchError` sits on the outer stream. Move it inside
   the mapping operator.
 - **`subscribe` inside `subscribe`.** The inner subscription is never cleaned up or cancelled. Use
@@ -135,7 +139,8 @@ request, so only that request is replaced.
 
 - A subscription runs until it completes or is stopped, even after its component is removed.
 - The `async` pipe subscribes in the template and unsubscribes on destroy.
-- `takeUntilDestroyed()` ends a stream on destroy; outside the constructor, pass it a `DestroyRef`.
+- `takeUntilDestroyed()` (placed last in `.pipe()`) ends a stream on destroy; outside an injection
+  context, pass it a `DestroyRef`.
 - An error ends a stream: put `catchError` on the inner request to keep the outer stream alive.
 
 **You can now keep streams tidy and alive.** Next, lesson 15.6 connects RxJS with signals.

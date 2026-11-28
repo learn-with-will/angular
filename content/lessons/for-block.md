@@ -16,8 +16,8 @@ related: [project-menu-page]
 > **Key idea:** write the HTML for **one** item; `@for` repeats it for **every** item.
 
 The menu lists drinks. Writing one `<li>` per drink by hand means changing the HTML every time the
-café adds a drink. Instead, keep the drinks in an array in the class, and let the template repeat one
-row for each of them.
+café adds a drink. Instead, keep the drinks in an **array** (a list of values in TypeScript) in the
+class, and let the template repeat one row for each of them.
 
 ## Try it
 
@@ -69,6 +69,9 @@ Choose a value that is **unique** and **stays the same** for an item:
 | Objects with an id | the id: `track drink.id` |
 | Unique strings or numbers | the value itself: `track name` |
 | A list that never changes | the position: `track $index` |
+
+If two items produce the same `track` value, Angular logs runtime warning `NG0955` and cannot reuse
+their DOM rows reliably.
 
 > **You might think:** `track $index` is a safe default for any list.
 >
@@ -122,6 +125,11 @@ means a drink may leave it out), and mark Cappuccino with `soldOut: true`. Then:
 ```
 
 **Result:** only Cappuccino's row says *sold out*.
+
+## Old syntax you will meet
+
+Older codebases use `*ngFor` with an optional `trackBy` function instead of `@for` and `track`; the
+built-in `@for` block needs no import and is what this course uses.
 
 ## Common mistakes
 

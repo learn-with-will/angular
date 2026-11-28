@@ -32,10 +32,10 @@ const ok: Size = 'M';
 const bad: Size = 'XL';      // error
 ```
 
-In a test, the last line failed with *TS2322: Type '"XL"' is not assignable to type 'Size'*. A union of
+The last line fails to compile with *TS2322: Type '"XL"' is not assignable to type 'Size'*. A union of
 literal values is a precise list of what is allowed, checked while you type.
 
-`Drink | null` is a union too. In strict mode, using it without a check fails: `d.price` gave
+`Drink | null` is a union too. In strict mode, using it without a check fails: `d.price` produces
 *TS18047: 'd' is possibly 'null'*.
 
 ## Narrowing
@@ -54,8 +54,9 @@ function priceLabel(d: Drink | null): string {
 
 | Check | Narrows to |
 |---|---|
-| `x === null`, `x !== undefined` | without null or undefined |
+| `x !== null`, `x !== undefined` (or `x != null`) | without `null` or `undefined` |
 | `typeof x === 'string'` | `string` |
+| `err instanceof HttpErrorResponse` | instances of that class |
 | `Array.isArray(x)` | an array |
 | `'price' in x` | the members that have `price` |
 | `x.status === 'ready'` | the union member with that `status` |
@@ -89,12 +90,24 @@ function label(state: OrderState): string {
 }
 ```
 
-Without a check, the fields are not available: `state.drinks` failed with *TS2339: Property 'drinks'
+Without a check, the fields are not available: `state.drinks` fails with *TS2339: Property 'drinks'
 does not exist on type 'OrderState'*. That is the protection: you cannot read drinks from a state that
 has none.
 
-In a component, keep the state in one signal: `state = signal<OrderState>({ status: 'loading' })`, and
-use `@switch (state().status)` in the template.
+In a component, keep the state in one signal: `state = signal<OrderState>({ status: 'loading' })`. In
+an Angular template, `@switch (state().status)` does **not** narrow later `state()` calls—capture the
+signal once with `@let` so each `@case` sees the narrowed type (and add `@default never;` for
+template-level exhaustiveness):
+
+```html
+@let current = state();
+@switch (current.status) {
+  @case ('loading') { <p>Loading…</p> }
+  @case ('ready') { <p>{{ current.drinks.length }} drinks</p> }
+  @case ('failed') { <p>{{ current.error }}</p> }
+  @default never;
+}
+```
 
 ## Exhaustive checks with never
 
@@ -109,7 +122,7 @@ default: {
 ```
 
 `never` is the type with no values. If every case is handled, nothing is left in `default`, and the
-assignment compiles. In a test, one `switch` forgot `'failed'` and failed with *TS2322: Type '{ status:
+assignment compiles. If a `switch` forgets `'failed'`, TypeScript fails with *TS2322: Type '{ status:
 "failed"; error: string; }' is not assignable to type 'never'*: the error names the missing case.
 
 ## unknown instead of any
@@ -122,21 +135,33 @@ narrow it:
 ```typescript
 // src/app/storage.ts
 function isDrink(value: unknown): value is Drink {                          // ①
-  return typeof value === 'object' && value !== null && 'name' in value && 'price' in value;
+  if (typeof value !== 'object' || value === null) return false;
+  const d = value as Record<string, unknown>;
+  return (
+    typeof d['id'] === 'number' &&
+    typeof d['name'] === 'string' &&
+    typeof d['price'] === 'number'
+  );
 }
 
-const saved: unknown = JSON.parse(localStorage.getItem('favourite') ?? 'null');
+let saved: unknown = null;
+try {
+  saved = JSON.parse(localStorage.getItem('favourite') ?? 'null');          // ②
+} catch { /* ignore invalid JSON */ }
 if (isDrink(saved)) {
-  console.log(saved.price);                                                 // ②
+  console.log(saved.price);                                                 // ③
 }
 ```
 
 ① A **type guard**: a function whose `value is Drink` return type tells TypeScript what a `true` result
-means.
-② Inside the `if`, `saved` is a `Drink`.
+means. TypeScript **does not verify** the body of a type guard—it trusts your checks, so check every
+required field's `typeof` explicitly rather than stopping at `'price' in value`.
+② Wrap `JSON.parse` in `try/catch` because malformed storage throws at runtime. For complex payloads,
+reach for a runtime schema validator such as Zod or Valibot.
+③ Inside the `if`, `saved` is a `Drink`.
 
-In tests, reading a property of an `unknown` value without a check failed with *TS18046: 'value' is of
-type 'unknown'*, while the same code with `any` compiled and would crash at runtime.
+Reading a property of an `unknown` value without a check fails at compile time with *TS18046: 'value' is
+of type 'unknown'*, while the same code with `any` compiles and crashes at runtime.
 
 > **You might think:** `any` and `unknown` are the same: both accept anything.
 >
@@ -152,7 +177,7 @@ type 'unknown'*, while the same code with `any` compiled and would crash at runt
 ## Recap
 
 - A union `A | B` allows exactly the listed types or values.
-- Checks such as `===`, `typeof`, `in` and a discriminant field narrow a union inside a branch.
+- Checks such as `!==`, `typeof`, `instanceof`, `in` and a discriminant field narrow a union inside a branch.
 - Discriminated unions model states; a `never` default makes missing cases a compile error.
 - Type outside data as `unknown` and narrow it with type guards.
 

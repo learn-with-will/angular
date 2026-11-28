@@ -77,7 +77,7 @@ Mind the round brackets: `happyHour` is the box, and `happyHour()` gives you wha
 ```typescript
 // src/app/menu/menu.ts
 import { Component, signal } from '@angular/core';      // ①
-import { Drink } from './drink';
+import { Drink } from '../drink';
 
 @Component({
   selector: 'app-menu',
@@ -126,8 +126,8 @@ and the page shows *Drinks in your order: 2*.
 
 > **You might think:** every field in a component should be a signal.
 >
-> **Actually:** only data that **changes** and is **shown** needs one. `drinks` never changes, so it
-> stays a plain array.
+> **Actually:** only data that **changes** and drives the template, a `computed()`, or an
+> `effect()` needs one. `drinks` never changes, so it stays a plain array.
 
 ## Dependency tracking
 
@@ -168,7 +168,8 @@ Do not rely on that luck. If a value changes and the page shows it, keep it in a
 > the old one.
 
 `happyHour.set(true)` and `count.set(0)` (to empty the order) do not need the old value.
-`count.update((n) => n + 1)` does: it means "add one to whatever is there".
+`count.update((n) => n + 1)` does: it means "add one to whatever is there". Angular compares the old
+and new values with `Object.is`, so setting the same value does not notify anything.
 
 ## Common mistakes
 
@@ -176,8 +177,9 @@ Do not rely on that luck. If a value changes and the page shows it, keep it in a
   shows the box. The build also warns `NG8109: count is a function and should be invoked: count()`.
   Write `{{ count() }}`.
 - **The build fails with `TS2365: Operator '+' cannot be applied to types 'WritableSignal<number>'
-  and 'number'`.** The code adds 1 to the box: `this.count.set(this.count + 1)`. Read the value
-  first, `this.count() + 1`, or use `this.count.update((n) => n + 1)`.
+  and 'number'`.** The code adds 1 to the box (`WritableSignal<number>` is TypeScript's type for a
+  signal holding a `number`): `this.count.set(this.count + 1)`. Read the value first,
+  `this.count() + 1`, or use `this.count.update((n) => n + 1)`.
 
 ## Recap
 

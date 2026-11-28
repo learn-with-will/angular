@@ -27,11 +27,11 @@ requests. Angular's `HttpClient` sends them and gives you the answers.
 
 > **Key idea:** in Angular 22, `HttpClient` is **ready to inject**; no setup is required.
 
-`HttpClient` is provided in the root by default, and it uses the browser's `fetch` API. In a test app
-with no HTTP setup at all, `inject(HttpClient)` worked and requests reached the server. You add
-`provideHttpClient(...)` to `app.config.ts` only to switch on features, such as interceptors (lesson
-14.3). Older guides call `provideHttpClient()` or `provideHttpClient(withFetch())` everywhere;
-`withFetch()` is deprecated now that `fetch` is the default.
+`HttpClient` is provided in the root by default, and it uses the browser's `fetch` API, so
+`inject(HttpClient)` works out of the box with no extra configuration. You add `provideHttpClient(...)`
+to `app.config.ts` only to switch on features, such as interceptors (lesson 14.3). Older guides call
+`provideHttpClient()` or `provideHttpClient(withFetch())` everywhere; `withFetch()` is deprecated now
+that `fetch` is the default.
 
 ## Try it
 
@@ -62,7 +62,10 @@ export class DrinksApi {
 }
 ```
 
-① `get<Drink[]>` says what the answer will contain. `HttpParams` builds `?sort=price`.
+① `get<Drink[]>` says what the answer will contain. `HttpParams` builds `?sort=price` — note that
+`HttpParams` is **immutable**, so `params.set(...)` returns a new instance rather than modifying it in
+place (for simple queries you can also pass a plain object: `{ params: { sort } }`). Custom headers work
+the same way with `HttpHeaders` (or `{ headers: { ... } }`).
 ② `post(address, body)` sends the body as JSON.
 
 **Step 2. Use it.**
@@ -77,7 +80,8 @@ load(): void {
 }
 ```
 
-③ `subscribe(fn)` sends the request; `fn` runs with the data when the answer arrives.
+③ `subscribe(fn)` sends the request; `fn` runs with the data when the answer arrives. Trigger it from
+the template with `<button (click)="load()">Load</button>` and display `drinks()` with `@for`.
 
 The addresses start with `/api`, on the same address as the app; lesson 14.2 shows how the dev server
 forwards them to the café's API server during development.
@@ -101,8 +105,8 @@ when someone subscribes. Chapter 15 explains Observables fully.
 
 > **You might think:** calling `this.api.list()` loads the menu.
 >
-> **Actually:** without `subscribe`, no request leaves the browser. And in a test that subscribed
-> twice to the same `list()` result, the server log showed **two** `GET /api/drinks` requests.
+> **Actually:** without `subscribe`, no request leaves the browser. Subscribing twice to the same
+> `list()` Observable sends **two** separate `GET /api/drinks` requests to the server.
 
 The type in `get<Drink[]>` is a promise **you** make about the data; TypeScript does not check what the
 server really sends (lesson 2.1). Treat server data with care, and handle failures (lesson 14.2).

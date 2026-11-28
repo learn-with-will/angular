@@ -35,20 +35,20 @@ protected readonly label$ = combineLatest([this.sizes, this.milks]).pipe(   // �
 ① `combineLatest` takes an array of Observables. Import it from `rxjs`.
 ② It sends an array with the **latest** value of each, in the same order.
 
-**Result:** in a test, choosing size *S*, then milk *oat*, then size *L* produced *S+oat* and then
-*L+oat*. Nothing came out after the first choice alone: `combineLatest` waits until **every** stream
-has sent at least one value.
+**Result:** choosing size *S*, then milk *oat*, then size *L* produces `"S with oat"` and then
+`"L with oat"`. Nothing comes out after the first choice alone: `combineLatest` waits until **every**
+stream has sent at least one value.
 
 ## Four ways to combine
 
 > **Key idea:** **combineLatest** on every change, **forkJoin** once at the end, **zip** in pairs, **withLatestFrom** only when the main stream fires.
 
-| Function | Sends | Test result | Good for |
+| Function | Sends | Example output | Good for |
 |---|---|---|---|
-| `combineLatest([a, b])` | the latest of each, whenever any of them changes | `S+oat`, `L+oat` | filters, form choices |
-| `forkJoin([a, b])` | the last value of each, once, when **all have completed** | `["menu","hours"]` | several requests at once |
-| `zip([a, b])` | the 1st with the 1st, the 2nd with the 2nd… | `[1,"a"]`, `[2,"b"]` | pairing matching items |
-| `a.pipe(withLatestFrom(b))` | when `a` sends, with the latest of `b` | `[2]` | a click that needs the current state |
+| `combineLatest([a, b])` | the latest of each, whenever any of them changes | `"S with oat"`, `"L with oat"` | filters, form choices |
+| `forkJoin([a, b])` | the last value of each, once, when **all have completed** | `["menu", "hours"]` | several requests at once |
+| `zip([a, b])` | the 1st with the 1st, the 2nd with the 2nd… | `[1, "a"]`, `[2, "b"]` | pairing matching items |
+| `a.pipe(withLatestFrom(b))` | when `a` sends, a tuple `[aValue, latestB]` | `["click", 2]` | a click that needs the current state |
 
 ```typescript
 // src/app/home/home.ts (inside the class)
@@ -62,16 +62,20 @@ constructor() {
 }
 ```
 
-① Both requests start at once. The callback runs once, after the slower one has answered.
+① Both requests start at once. The callback runs once, after the slower one has answered. `forkJoin`
+also accepts an object — `forkJoin({ menu: this.api.menu(), hours: this.api.hours() })` — which emits
+`{ menu, hours }` instead of a tuple. If any input fails, the whole `forkJoin` errors unless you catch
+the error on that inner request (lesson 15.5).
 
 > **You might think:** `forkJoin` works with any Observable.
 >
 > **Actually:** it waits for every input to **complete**. An HTTP request completes after its response,
 > so it fits. A `Subject` or an `interval` never completes, so `forkJoin` would never send anything.
 
-In the `withLatestFrom` test, the first click came before the cart had any value, so it was dropped:
-only the second click came through, with the cart size 2. `zip` stopped after two pairs, because the
-second stream had only two values.
+For the remaining examples in the table: `zip([of(1, 2, 3), of('a', 'b')])` stops after `[1, "a"]` and
+`[2, "b"]` because the second stream has only two values. With `clicks$.pipe(withLatestFrom(cartCount$))`,
+a `'click'` sent before `cartCount$` has emitted is dropped; once `cartCount$` emits `2`, the next
+`'click'` emits the 2-element tuple `["click", 2]`.
 
 ## Sharing one request
 
@@ -95,8 +99,15 @@ export class MenuStore {
 ① The first subscriber starts the request. Later subscribers get the same response, replayed from
 memory: `1` means "keep the last value".
 
-**Result:** in a test, an Observable with `shareReplay(1)` and two subscribers ran its producer
-**once**. Without it, the producer runs once per subscriber.
+**Result:** with `shareReplay(1)`, two subscribers run the HTTP request only **once**. Without it, the
+request runs once per subscriber.
+
+Watch out for two `shareReplay(1)` caveats:
+- **Endless streams can leak:** plain `shareReplay(1)` keeps the source subscribed even after every
+  subscriber leaves. For endless streams (such as timers or WebSockets), pass
+  `shareReplay({ bufferSize: 1, refCount: true })` so it unsubscribes when no subscribers remain.
+- **Errors are cached forever:** if the HTTP request fails, `shareReplay(1)` replays that same error to
+  every future subscriber until you create a fresh Observable.
 
 Because the service is created once for the app, every component gets the cached menu. To load fresh
 data, the component must ask for a new request, for example through a method that returns a new
@@ -107,7 +118,7 @@ Observable.
 - **`forkJoin` never sends anything.** One of its inputs never completes. Use `combineLatest`, or end
   that stream with `take(1)`.
 - **`combineLatest` sends nothing at first.** One stream has not sent a value yet. Give it a starting
-  value with `startWith(...)`.
+  value with `startWith(...)` (imported from `rxjs`).
 - **The same request is sent twice.** Two places subscribe to it. Share it with `shareReplay(1)`, or
   read it once into a signal (lesson 15.6).
 

@@ -66,7 +66,8 @@ export class App {}
 > "wherever a template says `<app-menu>`, draw this component".
 
 Selectors start with `app-` so they never clash with real HTML tags such as `<menu>`. One more field
-appears in most components: `imports`, the list of other components that this template uses.
+appears in most components: `imports`, the list of other components (and, later in the course, pipes
+and directives) that this template uses.
 
 ## Example: a menu component
 
@@ -132,6 +133,9 @@ export class App {}
 
 ① Import the class from its file.
 ② List it in `imports`, so the template of `App` may use `<app-menu>`.
+
+When nothing goes inside a component's tag, Angular lets you write the self-closing shorthand
+`<app-menu />` instead of `<app-menu></app-menu>`.
 
 **Result:** the page shows *Welcome*, a brown heading *Corner Café menu*, and the two drinks. *Welcome*
 stays black: the colour in `menu.css` applies only inside the menu.

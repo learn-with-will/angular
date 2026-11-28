@@ -68,7 +68,7 @@ no library: private writable signals, public read-only signals, and methods.
 
 > **You might think:** a serious app must use a store library.
 >
-> **Actually:** the libraries add conventions, not new powers. Choose one when a team needs the same
+> **Actually:** the libraries add structure, conventions, and tooling (such as Redux DevTools action logs), rather than new Angular reactivity primitives. Choose one when a team needs the same
 > structure everywhere, or a history of why state changed. Many apps never need more than services.
 
 ## Where a store lives
@@ -81,11 +81,11 @@ The same store class can be one for the whole app or one per component. Only the
 | Provided in | Instances | Destroyed when |
 |---|---|---|
 | root (`@Service()`, or `providedIn: 'root'`) | one for the app | never |
-| a route's `providers` (lesson 21.3) | one for the route and its child pages | never by default; on leaving, with `withAutoCleanupInjectors()` |
+| a route's `providers` | one for the route and its child pages | never by default; when leaving the route if `withAutoCleanupInjectors()` is enabled on the router (lesson 21.3) |
 | a component's `providers` | one per component instance | the component is removed |
 
 ```typescript
-// src/app/menu/menu-filter.ts
+// src/app/menu/menu-filter.ts (partial)
 @Component({
   selector: 'app-menu-filter',
   providers: [FilterStore],         // ①
@@ -98,9 +98,9 @@ export class MenuFilter {
 
 ① Each `<app-menu-filter>` gets its own `FilterStore`, and it is destroyed with the component.
 
-In a test, two widgets with the store in their `providers` each kept their own count, separate from
-the page's store. Child components of the widget inject the same instance, because injectors look
-upwards.
+When two widgets each list the store in their `providers`, each keeps its own state, separate from
+any store provided on the page. Child components of a widget still inject that widget's instance,
+because injectors look upwards.
 
 ## Common mistakes
 

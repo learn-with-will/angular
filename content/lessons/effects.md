@@ -50,7 +50,8 @@ constructor() {
 
 Like a computed signal, an effect records the signals it reads, here `count`. Unlike a computed
 signal, it is not lazy: Angular runs it once, shortly after the component is created, and then each
-time a signal it read has changed.
+time a signal it read has changed. When the component is destroyed, Angular automatically destroys
+the `effect()` too so it stops running.
 
 Effects run a little later than the change itself, together with Angular's update of the page. When
 several changes happen at once, the effect runs once for all of them: a button that adds two drinks
@@ -76,7 +77,10 @@ effect(() => {
 ```
 
 `localStorage` is storage that the browser keeps for your site. `JSON.stringify` turns the list into
-text so it can be stored.
+text so it can be stored. Remember that `effect()` runs once at startup with the signal's initial
+value. Initialize `cart` from `localStorage.getItem('cart')` (for example,
+`signal<Drink[]>(JSON.parse(localStorage.getItem('cart') ?? '[]'))`) so a reload does not overwrite
+the saved cart with `'[]'`.
 
 Other typical uses: logging, drawing on a `<canvas>`, and updating a chart or map library that does
 not know about signals.
@@ -119,9 +123,9 @@ protected readonly totalCopy = computed(() => this.total());
 
 > **You might think:** an effect that sets another signal is fine, because it works.
 >
-> **Actually:** Angular allows it, but the copy is updated later than its source, so for a moment it
-> is out of date, and it adds extra work. A value calculated from signals is exactly what `computed()`
-> is for.
+> **Actually:** Angular allows it, but the copy updates later than its source and adds extra work.
+> Reading and writing the **same** signal inside an effect can also trigger an infinite loop. A value
+> calculated from signals is exactly what `computed()` is for.
 
 ## Common mistakes
 

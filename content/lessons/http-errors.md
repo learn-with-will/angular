@@ -28,6 +28,7 @@ and `HttpClient` tells you which one it is.
 protected readonly error = signal('');
 
 load(id: number): void {
+  this.error.set('');
   this.api.one(id).subscribe({
     next: (drink) => this.drink.set(drink),
     error: (e: HttpErrorResponse) => {                       // ①
@@ -46,7 +47,7 @@ load(id: number): void {
 
 ## Reading the error
 
-In tests against a small café API, failed requests arrived like this:
+Typical failed requests against the café API arrive like this:
 
 | Situation | `status` | `error` (the body) | `message` |
 |---|---|---|---|
@@ -72,32 +73,35 @@ The status groups tell you what to do:
 > says so, with an `Access-Control-Allow-Origin` header.
 
 The app runs at `http://localhost:4200` and the API at `http://127.0.0.1:3000`: two origins. A request
-from the app to the API without CORS headers failed with status `0`.
+from the app to the API without CORS headers fails with status `0`.
 
 > **You might think:** status `0` means the request never reached the server.
 >
-> **Actually:** in the test, the server's log **did** show the request. The server answered; the
-> **browser** refused to hand the answer to the app, because CORS headers were missing.
+> **Actually:** the request **does** reach the server and the server answers; the **browser** refuses
+> to hand the answer to the app, because CORS headers are missing.
 
 ## The dev-server proxy
 
 > **Key idea:** a proxy makes the API look like it is on the **same origin** as the app.
 
-During development, let the Angular dev server forward requests to the API:
+During development, let the Angular dev server forward requests to the API by creating
+`proxy.conf.json` next to `angular.json`:
 
 ```json
-// proxy.conf.json (next to angular.json)
 {
   "/api": {
     "target": "http://127.0.0.1:3000",
-    "secure": false
+    "secure": false,
+    "changeOrigin": true
   }
 }
 ```
 
-Point the dev server at it in `angular.json`, under `projects → cafe → architect → serve → options`:
-`"proxyConfig": "proxy.conf.json"`. Restart `ng serve`. Now the app calls `/api/drinks`, the dev server
-forwards it to `http://127.0.0.1:3000/api/drinks`, and the browser sees only one origin.
+Include `"changeOrigin": true` when the target server checks the `Host` header (common for remote or
+virtual-hosted APIs). Point the dev server at this file in `angular.json`, under
+`projects → cafe → architect → serve → options`: `"proxyConfig": "proxy.conf.json"`. Restart
+`ng serve`. Now the app calls `/api/drinks`, the dev server forwards it to
+`http://127.0.0.1:3000/api/drinks`, and the browser sees only one origin.
 
 **Result:** the same request now succeeds, with no CORS headers on the server.
 

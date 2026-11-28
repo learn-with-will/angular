@@ -35,30 +35,34 @@ export interface Drink {
 }
 
 export type NewDrink = Omit<Drink, 'id'>;                // ①
-export type DrinkPatch = Partial<Drink>;                 // ②
+export type DrinkPatch = Partial<Omit<Drink, 'id'>>;     // ②
 export type DrinkSummary = Pick<Drink, 'id' | 'name'>;   // ③
 ```
 
 ① Every field except `id`: what the form sends to the server.
-② Every field optional: what an update request may change.
+② Every editable field optional: composing `Partial<Omit<Drink, 'id'>>` lets callers update any field without accidentally patching `id` (which plain `Partial<Drink>` would allow).
 ③ Only `id` and `name`: what a list needs.
 
-**Result:** in a test, `{ id: 1, name: 'Latte', price: 4 }` as a `DrinkSummary` failed with *TS2353:
+**Result:** assigning `{ id: 1, name: 'Latte', price: 4 }` to `DrinkSummary` fails with *TS2353:
 Object literal may only specify known properties, and 'price' does not exist in type 'DrinkSummary'*.
-Adding a field to `Drink` adds it to `NewDrink` and `DrinkPatch` automatically.
+Adding a field to `Drink` updates `NewDrink` and `DrinkPatch` automatically.
 
 | Utility | Result | Café example |
 |---|---|---|
 | `Partial<T>` | all properties optional | an update with only `price` |
-| `Required<T>` | all properties required | a form after validation |
+| `Required<T>` | removes optional `?` modifiers (keeps `\| null` / `\| undefined`) | a form model with all keys present |
 | `Pick<T, K>` | only the listed keys | a summary row |
 | `Omit<T, K>` | all except the listed keys | a drink before it has an id |
 | `Record<K, V>` | an object with keys `K` and values `V` | millilitres per size |
-| `Readonly<T>` | properties cannot be reassigned | a drink in a signal |
+| `Readonly<T>` | top-level properties cannot be reassigned (shallow) | a drink in a signal |
 
-`Record` with a union of keys requires every key: `Record<'S' | 'M' | 'L', number>` without `L` failed
-with *TS2741: Property 'L' is missing*. `Readonly` stops reassignments: `frozen.price = 5` failed with
-*TS2540*.
+`Record` with a union of keys requires every key: `Record<'S' | 'M' | 'L', number>` without `L` fails
+with *TS2741: Property 'L' is missing*. `Readonly<T>` stops top-level reassignments (`frozen.price = 5`
+fails with *TS2540*), but it is **shallow**—nested objects or arrays inside `T` can still be mutated
+unless they are readonly too.
+
+Other built-in utilities you will use often include `NonNullable<T>` (removes `null` and `undefined`
+from a union, unlike `Required<T>`), `Exclude<T, U>`, `ReturnType<Fn>`, and `Parameters<Fn>`.
 
 ## satisfies
 
@@ -77,9 +81,9 @@ const paths = { home: '/', menu: '/menu' } satisfies Record<string, string>;
 paths.mnu;          // error: Property 'mnu' does not exist
 ```
 
-In tests, the misspelled key compiled with the annotation and failed with *TS2339* with `satisfies`.
-A wrong value is still caught: `{ home: '/', menu: 5 } satisfies Record<string, string>` failed with
-*TS2322: Type 'number' is not assignable to type 'string'*.
+With the wide annotation, the misspelled key compiles; with `satisfies`, it fails immediately with
+*TS2339*. A wrong value is still caught: `{ home: '/', menu: 5 } satisfies Record<string, string>` fails
+with *TS2322: Type 'number' is not assignable to type 'string'*.
 
 ## as const
 
@@ -94,10 +98,11 @@ export type Size = (typeof SIZES)[number];                  // ②
 ① The array's type is `readonly ["S", "M", "L"]`, not `string[]`.
 ② Indexing with `number` gives the union of its items: `'S' | 'M' | 'L'`.
 
-Now the list of sizes for a dropdown and the `Size` type come from one place. In tests,
-`const size: Size = 'XL'` failed with *TS2322*, and `SIZES.push('XL')` failed with *TS2339: Property
-'push' does not exist on type 'readonly ["S", "M", "L"]'*. Without `as const`, the item type was just
-`string`, and any text was accepted.
+Now the list of sizes for a dropdown and the `Size` type come from one place: `const size: Size = 'XL'`
+fails with *TS2322*, and `SIZES.push('XL')` fails with *TS2339: Property 'push' does not exist on type
+'readonly ["S", "M", "L"]'*. Without `as const`, the item type is just `string`, and any text is
+accepted. You can also combine both idioms—`as const satisfies Record<string, string>`—to freeze exact
+literal values while validating their shape.
 
 ## Annotate or infer?
 

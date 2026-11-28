@@ -63,8 +63,8 @@ customer moves around.
 
 > **Key idea:** you build an Angular app from **components**, small pieces of the page.
 
-> **Component:** one piece of the page, such as the menu or the cart. It has its own HTML and its own
-> code.
+> **Component:** one piece of the page, such as the menu or the cart. It has its own HTML, its own
+> code, and its own styles.
 
 The HTML of a component is called its **template**. Chapter 3 shows how components are made and
 fitted together.
@@ -94,9 +94,9 @@ Older guides may show things your new project does not have:
 
 | In an older guide | In your project | Since |
 |---|---|---|
-| `NgModule` and `standalone: true` | Components list what they use in their own `imports` | 19 |
+| `NgModule` or `standalone: true` | Standalone by default (no `standalone: true`); list what a component uses in `imports` | 17 / 19 |
 | `menu.component.ts`, class `MenuComponent` | `menu.ts`, class `Menu` | 20 |
-| `zone.js` in `package.json` | No Zone.js: signals tell Angular what changed | 21 |
+| `zone.js` in `package.json` | No Zone.js: signals and template events tell Angular what changed | 21 |
 | Karma and Jasmine for tests | Vitest | 21 |
 
 When a guide disagrees with what the CLI created for you, check the guide's Angular version before
@@ -124,7 +124,7 @@ The course has three tracks:
 
 - Angular is a framework that keeps the page in step with your data.
 - An Angular app is a single-page app: one page, with content that Angular changes by itself.
-- You build it from components, each with its own template and code.
+- You build it from components, each with its own template, code and styles.
 - Guides written for older versions, or for AngularJS, look different from your project.
 
 **You now know what Angular is for.** Next, lesson 1.2 installs the tools and creates your first app.

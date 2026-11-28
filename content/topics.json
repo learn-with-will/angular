@@ -158,7 +158,7 @@
   {
     "id": "forms",
     "title": "Forms",
-    "blurb": "Collect and validate user input with template-driven and reactive forms.",
+    "blurb": "Collect and validate user input with template-driven, reactive, and signal forms.",
     "order": 13,
     "track": "real-apps",
     "lessons": [

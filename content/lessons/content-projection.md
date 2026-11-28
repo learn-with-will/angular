@@ -26,7 +26,7 @@ between the component's tags.
 
 ## Try it
 
-**Step 1. A panel with one slot.** Generate `ng g c panel` and write:
+**Step 1. A panel with one slot.** Generate `ng g c panel --inline-template --inline-style` and write:
 
 ```typescript
 // src/app/panel/panel.ts
@@ -100,6 +100,10 @@ element that has one. Everything that matches no `select` goes to the `<ng-conte
 **Result:** a panel without a `panel-footer` element shows **Close**; the panel above shows its own
 **Order now** instead.
 
+Angular decides whether to show fallback content **statically at compile/creation time**, not
+dynamically at runtime. Wrapping projected HTML in `@if` in the parent does **not** trigger the
+fallback when the condition is `false`—the `@if` block itself occupies the slot.
+
 ## Whose content is it?
 
 > **Key idea:** projected HTML **belongs to the parent** that wrote it, wherever it is drawn.
@@ -112,10 +116,12 @@ for styles: the menu's CSS styles the menu's projected HTML.
 > not created until the panel opens.
 >
 > **Actually:** projected content is created by the **parent**, together with the parent's own
-> template. In a test, a component placed in such a slot logged its constructor as soon as the page
-> loaded, with the panel still closed. The `@if` only decides whether it is attached to the page.
+> template. A component placed in such a slot runs its constructor as soon as the page loads, even
+> while the panel is still closed. The `@if` only decides whether it is attached to the page.
 
-To delay creating content until it is needed, chapter 17 shows `@defer`.
+When the **child** needs to control whether projected markup is instantiated (like inside
+`@if (open())`), pass an `<ng-template>` and render it with `ngTemplateOutlet`. To defer loading
+content in the **parent** template until it is needed, chapter 17 shows `@defer`.
 
 ## Wrapped content
 
@@ -133,8 +139,9 @@ not the title slot. Tell Angular what the wrapper should count as with `ngProjec
 - **`TS2339: Property 'close' does not exist on type 'Menu'`.** The menu projects
   `<button (click)="close()">` and expects the panel's `close()`. Projected content uses the parent's
   class. Put that button in the panel's own template, or give the menu its own method.
-- **The fallback does not show, although the slot looks empty.** Something was projected into the
-  slot, even if it shows nothing. Fallback appears only when the slot receives no content at all.
+- **The fallback does not show, although the slot looks empty.** Fallback is chosen statically at
+  compile/creation time, so an `@if` block whose condition is `false` still occupies the slot and
+  hides the fallback. Fallback appears only when the parent template puts nothing in that slot.
 
 ## Recap
 

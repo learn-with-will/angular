@@ -46,6 +46,8 @@ braces appears when it is true; the HTML after `@else` appears otherwise.
 
 > **Key idea:** Angular checks the conditions **in order** and shows the **first** branch that fits.
 
+Add `protected hour = 10;` to `menu.ts`, then use `@else if` in the template:
+
 ```html
 <!-- src/app/menu/menu.html -->
 @if (hour < 8) {
@@ -77,8 +79,8 @@ the top of the file):
 protected readonly special: Drink | null = { id: 9, name: 'Pumpkin latte', price: 5 };
 ```
 
-`Drink | null` means "a `Drink`, or nothing". When there is no special, the field is `null`, and a
-`null` value counts as false in a condition:
+`Drink | null` means "a `Drink`, or nothing". `@if` checks JavaScript **truthiness**, so `null`,
+`undefined`, `0` and `''` all count as false:
 
 ```html
 <!-- src/app/menu/menu.html -->
@@ -111,8 +113,9 @@ and choose the message with `@switch`:
 }
 ```
 
-**Result:** *Closing in 30 minutes*. Each `@case` compares with `===`, and `@default` shows when no
-case matches. Without `@default`, nothing shows in that situation.
+**Result:** *Closing in 30 minutes*. Each `@case` compares with `===`, and unlike JavaScript's
+`switch`, `@switch` has **no fall-through**—you never write `break`. `@default` shows when no case
+matches; without it, nothing shows.
 
 Use `@if` for one or two unrelated conditions, and `@switch` when you keep testing the **same value**
 against different answers.

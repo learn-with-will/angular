@@ -83,8 +83,8 @@ component inside the outlet is swapped.
 > **You might think:** `<a href="/orders">` does the same as `routerLink="/orders"`.
 >
 > **Actually:** `href` makes the browser load the page again from the server. The whole app restarts
-> and the cart is lost. In a test, a value stored before clicking an `href` link was gone after it;
-> with `routerLink` it stayed.
+> and the cart is lost—any in-memory state disappears after an `href` click, whereas `routerLink`
+> keeps it intact.
 
 ## routerLinkActive
 
@@ -112,8 +112,10 @@ placeOrder(): void {
 
 `navigate` takes the address as a list of parts. Lesson 12.2 adds parts such as a drink's id.
 
-A route can also forward one address to another, `{ path: 'menu', redirectTo: '' }`, so old links
-keep working.
+A route can also forward one address to another, `{ path: 'menu', redirectTo: '', pathMatch: 'full' }`,
+so old links keep working. `pathMatch: 'full'` tells the router to match only when the entire
+remaining URL matches (especially critical for `path: ''`, which otherwise matches every URL as a
+prefix).
 
 ## Common mistakes
 
@@ -123,6 +125,11 @@ keep working.
   `RouterLinkActive` is not in `imports`. Import it, together with `RouterLink`.
 - **Every address shows *Page not found*.** The `**` route is first in the list. The router uses the
   first route that matches, so the wildcard must come last.
+- **`NG04014: Invalid configuration of route '/orders': path cannot start with a slash.`** Route
+  `path` values never begin with `/`. Write `path: 'orders'`, not `path: '/orders'`.
+- **Clicking a `routerLink` does nothing at all.** `RouterLink` is missing from the component's
+  `imports`. A plain `routerLink="/orders"` attribute is valid HTML, so Angular reports no error — add
+  `RouterLink` to `imports`.
 
 ## Recap
 

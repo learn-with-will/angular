@@ -64,7 +64,8 @@ export class DrinkDetail {
 ② Parameters are always **text**, even `'2'`, so convert with `Number()` before comparing with ids.
 `Drinks` is a small service with a `find(id)` method; `?.` shows nothing while no drink is found.
 
-**Step 4. Link to it.** Build the address from parts:
+**Step 4. Link to it.** Make sure `RouterLink` is in `MenuPage`'s `imports`, then build the address
+from parts:
 
 ```html
 <!-- src/app/menu-page/menu-page.html -->
@@ -73,7 +74,10 @@ export class DrinkDetail {
 }
 ```
 
-**Result:** clicking *Cappuccino* opens `/drinks/2`, which shows *Cappuccino* and *Price: 4*.
+**Result:** clicking *Cappuccino* opens `/drinks/2`, which shows *Cappuccino* and *Price: 4*. Note
+that child routes (lesson 12.3) do not inherit a parent route's `:id` input by default — pass
+`withRouterConfig({ paramsInheritanceStrategy: 'always' })` to `provideRouter()` if child pages need
+parent parameters as inputs.
 
 ## Query parameters
 
@@ -91,16 +95,18 @@ With input binding on, query parameters arrive as inputs too. A link sets them w
 <a [routerLink]="[]" [queryParams]="{ sort: 'price' }">By price</a>
 ```
 
-`[routerLink]="[]"` means "this same page". The address becomes `/?sort=price`.
+`[routerLink]="[]"` means "this same page". The address becomes `/?sort=price`. By default,
+`[queryParams]` replaces all existing query parameters; add `queryParamsHandling="merge"` to preserve
+existing ones (such as `page=2`) when updating a single parameter.
 
 Watch the defaults. When the address has no `sort`, the router sets the input to `undefined`, which
-replaces your default value. In a test, `input('name')` showed *Sorted by ,* instead of *Sorted by
+replaces your default value: plain `input('name')` renders *Sorted by ,* instead of *Sorted by
 name*. A transform restores the default:
 
 ```typescript
 // src/app/menu-page/menu-page.ts (inside the class)
 readonly sort = input('name', { transform: (v: string | undefined) => v ?? 'name' });
-readonly page = input(1, { transform: (v: string | undefined) => (v ? Number(v) : 1) });
+readonly page = input(1, { transform: (v: string | undefined) => Number(v) || 1 });
 ```
 
 **Result:** `/` shows *Sorted by name, page 1*; `/?sort=price&page=2` shows *Sorted by price, page 2*.
@@ -124,8 +130,8 @@ ngOnInit(): void {
 > **You might think:** each new address creates a new `DrinkDetail`, so `ngOnInit` runs again.
 >
 > **Actually:** both addresses match the same route, so Angular **keeps** the component and only
-> changes the parameter. In a test, a **Next drink** link went from `/drinks/1` to `/drinks/2`: the input
-> showed *2*, but the value read from the snapshot still said *1*.
+> updates the parameter. Clicking a **Next drink** link from `/drinks/1` to `/drinks/2` updates the
+> input to *2*, while the value read once from `snapshot` stays stuck at *1*.
 
 Inputs update by themselves, so prefer them. If you need `ActivatedRoute`, read `paramMap` as a stream
 (chapter 15) rather than the one-time `snapshot`.

@@ -49,10 +49,11 @@ export class Queue {
 ```
 
 ① `cdkDropList` marks the container. `cdkDropListDropped` fires when an item is dropped in it.
-② `cdkDrag` makes each item draggable.
+② `cdkDrag` makes each item draggable. This example tracks strings (`track drink`) because the names are
+unique; when duplicate names are possible, store objects with unique IDs and use `track item.id`.
 ③ `moveItemInArray` moves an item **in place**, so copy the list first, then `set` the copy.
 
-**Result:** in a test, dragging *Latte* below *Espresso* produced `["Mocha","Espresso","Latte"]`.
+**Result:** dragging *Latte* below *Espresso* produces `["Mocha", "Espresso", "Latte"]`.
 
 The drop event tells you what happened:
 
@@ -103,20 +104,33 @@ private setList(id: string, list: string[]): void {
 }
 ```
 
-① `transferArrayItem` removes the item from one array and inserts it into the other, both in place.
+① `transferArrayItem` (imported from `@angular/cdk/drag-drop`) removes the item from one array and
+inserts it into the other, both in place.
 
-**Result:** in a test, dragging *Mocha* to the Ready column produced a queue of `["Espresso","Latte"]`
-and a ready list of `["Mocha"]`.
+**Result:** dragging *Mocha* from `["Latte", "Mocha", "Espresso"]` to the Ready column leaves the queue
+as `["Latte", "Espresso"]` and updates the ready list to `["Mocha"]`.
+
+For several columns, wrap them in a `cdkDropListGroup` container to connect every `cdkDropList` inside
+automatically. To restrict dragging to a grip icon instead of the whole card, put `cdkDragHandle` on
+that inner element.
 
 ## Styling the drag
 
-While dragging, the CDK adds CSS classes you can style in the component:
+While dragging, the CDK adds CSS classes you can style:
 
 | Class | On |
 |---|---|
 | `.cdk-drag-preview` | the copy that follows the pointer |
 | `.cdk-drag-placeholder` | the gap where the item will land |
 | `.cdk-drag-animating` | an item moving to its final place |
+
+By default, the CDK appends `.cdk-drag-preview` directly to `document.body`, outside your component's
+view encapsulation. Put `.cdk-drag-preview` styles in global `styles.css`, or set
+`cdkDragPreviewContainer="parent"` on the `cdkDrag` element so component styles apply.
+
+> **Accessibility:** `@angular/cdk/drag-drop` handles mouse and touch only — it does **not** include
+> built-in keyboard drag-and-drop. Always provide keyboard-accessible Move or Action buttons alongside
+> drag-and-drop so keyboard and screen-reader users can perform the same reorder and move actions.
 
 > **You might think:** dropping the item updates your array by itself.
 >
@@ -129,7 +143,12 @@ While dragging, the CDK adds CSS classes you can style in the component:
   missing. Update the data.
 - **The list does not update on screen.** `moveItemInArray` changed the signal's own array in place.
   Copy, move, then `set`.
-- **Items cannot leave their list.** The lists are not connected. Add `cdkDropListConnectedTo`.
+- **Items cannot leave their list.** The lists are not connected. Add `cdkDropListConnectedTo` (or wrap
+  them in `cdkDropListGroup`).
+- **`.cdk-drag-preview` styles do not apply.** The preview is appended to `document.body`, outside
+  component view encapsulation. Style it in global `styles.css` or set `cdkDragPreviewContainer="parent"`.
+- **Keyboard users cannot reorder items.** CDK drag-and-drop supports mouse and touch only. Provide
+  keyboard-accessible Move/Action buttons alongside it.
 
 ## Recap
 

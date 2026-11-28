@@ -22,7 +22,8 @@ copies one into the other. Angular has a shorter way for exactly this case.
 
 ## Try it
 
-**Step 1. A stepper component with a model input.** Generate it with `ng g c qty-stepper` and write:
+**Step 1. A stepper component with a model input.** Generate it with
+`ng g c qty-stepper --inline-template` and write:
 
 ```typescript
 // src/app/qty-stepper/qty-stepper.ts
@@ -41,8 +42,10 @@ export class QtyStepper {
 }
 ```
 
-① `model(1)` declares an input named `value`, with a default of `1`, that the child may also
-**change** with `set()` and `update()`.
+① `model(1)` declares a writable signal input named `value`, with a default of `1`, that the child
+can read with `()` and **change** with `set()` and `update()`. If a parent leaves `value` unbound,
+the stepper still works using its own local value starting at `1`. When a parent must provide the
+value, use `model.required<number>()`.
 
 **Step 2. Bind it two ways from the menu.** Import `QtyStepper` in the menu, add a signal, and use
 square **and** round brackets together:

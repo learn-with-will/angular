@@ -32,12 +32,16 @@ Drinks in your order: 2
 - Each **Add** click raises the counter at the top.
 - An empty list shows *No drinks today.*
 
+Each row is a plain `<li>` here; in chapter 7, once components can accept inputs, you will switch
+these rows back to `<app-drink-card />`.
+
 ## Steps
 
 **Step 1. The data.** Make sure `drink.ts` has the optional property `soldOut?: boolean`. In
-`menu.ts`, keep `cafeName`. Add a `status` field set to `'open'` and a `count` field set to `0`.
-Then add a `drinks` array: Espresso ($3), Cappuccino ($4), Latte ($4) and Mocha ($5, sold out), each
-with its own `id`.
+`menu.ts`, keep `cafeName`. Add `protected status = 'open';` (leave off `readonly`—otherwise
+TypeScript narrows `status` to the literal type `'open'` and raises `TS2678` on
+`@case ('closing-soon')`) and `protected count = 0;`. Then add a `drinks` array: Espresso ($3),
+Cappuccino ($4), Latte ($4) and Mocha ($5, sold out), each with its own `id`.
 
 **Step 2. The Add method.** Add a method `add(drink: Drink)` that raises `count` by one and logs
 `Added` with the drink's name to the console.

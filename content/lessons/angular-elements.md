@@ -36,9 +36,12 @@ The component is an ordinary component:
 
 ```typescript
 // src/app/rating/rating.ts
+import { Component, ViewEncapsulation, input, numberAttribute, output } from '@angular/core';
+
 @Component({
   selector: 'app-rating',
   encapsulation: ViewEncapsulation.ShadowDom,                          // ①
+  styles: 'p { color: crimson; }',
   template: `
     <p>{{ drink() }}: {{ maxStars() }} stars</p>
     <button (click)="rated.emit({ stars: 4 })">Rate</button>
@@ -46,12 +49,13 @@ The component is an ordinary component:
 })
 export class Rating {
   readonly drink = input('');
-  readonly maxStars = input(5);
+  readonly maxStars = input(5, { transform: numberAttribute });        // ②
   readonly rated = output<{ stars: number }>();
 }
 ```
 
-① Shadow DOM keeps the page's CSS out of the widget, and the widget's CSS out of the page.
+① Shadow DOM keeps the page's CSS out of the widget, and keeps the widget's crimson text style out of the page.
+② HTML attributes are always strings, so `numberAttribute` (and `booleanAttribute` for flags) coerces string attributes safely into numbers or booleans. Pass objects and arrays as JavaScript properties.
 
 Register it as a custom element:
 
@@ -62,14 +66,16 @@ import { createCustomElement } from '@angular/elements';
 import { Rating } from './app/rating/rating';
 
 createApplication().then((app) => {                                      // ①
-  const RatingElement = createCustomElement(Rating, { injector: app.injector });   // ②
-  customElements.define('cafe-rating', RatingElement);                     // ③
+  if (!customElements.get('cafe-rating')) {                              // ②
+    const RatingElement = createCustomElement(Rating, { injector: app.injector });
+    customElements.define('cafe-rating', RatingElement);                 // ③
+  }
 });
 ```
 
 ① Starts Angular without a root component, to get an injector.
-② Wraps the component in a custom element class.
-③ Registers the tag name with the browser.
+② Guards against duplicate-registration errors if the script loads more than once.
+③ Wraps the component in a custom element class and registers the tag name with the browser.
 
 ## Using the element
 
@@ -88,9 +94,9 @@ createApplication().then((app) => {                                      // ①
 ① A property can be set from JavaScript, with any type.
 ② The output's value arrives in the event's `detail`.
 
-**Result:** in a test, the element first showed *Latte: 3 stars*. Setting the property showed *Latte: 10
-stars*. Clicking **Rate** fired a `rated` event whose `detail` was `{ stars: 4 }`. The widget's own red
-text colour applied inside its shadow root.
+**Result:** the element first shows *Latte: 3 stars* (coerced to a number by `numberAttribute`). Setting
+the `maxStars` property updates it to *Latte: 10 stars*. Clicking **Rate** fires a `rated` event whose
+`detail` is `{ stars: 4 }`, and the widget's crimson text colour stays scoped inside its shadow root.
 
 | Angular | Custom element |
 |---|---|
@@ -100,14 +106,16 @@ text colour applied inside its shadow root.
 
 > **You might think:** the attribute keeps the input's name, `maxStars`.
 >
-> **Actually:** attribute names are dashed. In the test, setting `maxstars` changed nothing; `max-stars`
-> worked. Attribute values are always strings, so pass numbers and objects as properties.
+> **Actually:** attribute names are dashed—setting `maxstars` changes nothing, while `max-stars` works.
+> Attribute values are always strings, so use `numberAttribute` or `booleanAttribute` for primitives and
+> pass objects or arrays as JavaScript properties.
 
 ## Shipping it
 
-Build the project as usual with `ng build`. The host page loads the generated JavaScript and CSS files
-with `<script>` and `<link>` tags. For micro frontends, deploy each version to its own URL
-(lesson 21.4).
+Build the project as usual with `ng build`. Because Angular 22 emits ES modules, the host page loads the
+generated JavaScript with `<script type="module" src="...">` (and any global styles with `<link>`). Use
+`--output-hashing=none` if the host expects fixed filenames, or serve hashed filenames through versioned
+URLs or a manifest (lesson 21.4).
 
 Keep the element's public surface small: a few inputs and events form its contract with every page that
 uses it.
@@ -116,8 +124,8 @@ uses it.
 
 - **The tag shows nothing.** `customElements.define` never ran, or the script is not loaded on the page.
   Check the console and the network tab.
-- **`"cafe" is not a valid custom element name`.** In a test, `customElements.define('cafe', …)` failed
-  with this message: the name has no hyphen. Use one, such as `cafe-rating`.
+- **`"cafe" is not a valid custom element name`.** Calling `customElements.define('cafe', …)` throws
+  this error because the name has no hyphen. Always include one, such as `cafe-rating`.
 - **An attribute is ignored.** It used the camelCase input name. Use the dashed name, or set the property.
 - **The page's CSS changes the widget.** Use `ViewEncapsulation.ShadowDom`.
 

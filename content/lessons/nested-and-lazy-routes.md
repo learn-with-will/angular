@@ -61,6 +61,10 @@ The frame has its own outlet, where the child appears:
 **Result:** `/staff` opens *Staff area* with *Open orders* below it. Click **Stock**: the address is
 `/staff/stock`, *Stock levels* replaces *Open orders*, and the title and tabs stay where they are.
 
+If a parent route carries parameters and child pages need them as inputs, enable
+`withRouterConfig({ paramsInheritanceStrategy: 'always' })` in `provideRouter()`. To scope feature
+services to just a section's routes, use route-level `providers` (lesson 21.3).
+
 ```tree
 router-outlet in App @primary
   StaffLayout | title and tabs @blue
@@ -95,8 +99,16 @@ That file is downloaded the first time someone opens `/orders`, not when the app
 
 > **Lazy loading:** splitting the app's code so that parts of it are downloaded only when needed.
 
-For a whole section with several pages, `loadChildren: () => import('./staff/staff.routes').then((m) => m.STAFF_ROUTES)`
-loads a separate list of routes, and with it all their pages.
+For a whole section with several pages, `loadChildren` loads a separate routes file (`staff.routes.ts`)
+and all of its pages on demand:
+
+```typescript
+// src/app/app.routes.ts (lazy-loading staff.routes.ts)
+{
+  path: 'staff',
+  loadChildren: () => import('./staff/staff.routes').then((m) => m.STAFF_ROUTES),
+},
+```
 
 > **You might think:** lazy loading makes the lazy page itself faster.
 >

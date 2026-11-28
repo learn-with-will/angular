@@ -73,7 +73,7 @@ The host and a part are built separately, so the compiler cannot check that they
 contract and keep it small:
 
 ```typescript
-// contracts/loyalty.ts: a types-only package both sides install
+// contracts/loyalty.ts: a tiny shared contract package both sides install
 export interface LoyaltyWidgetInputs {
   customerId: string;
 }
@@ -110,11 +110,16 @@ note cdn: never overwritten, cached for a long time
 
 If every release overwrote `/loyalty/main.js`, browsers and CDNs could keep serving old copies, a broken
 release would reach every host at once, and there would be nothing to roll back to. With versioned
-URLs, rolling back means pointing the version list at the previous number.
+URLs, rolling back means pointing the version list at the previous number. Unlike the versioned bundles
+themselves, the version manifest (`host -> list`) must **not** be long-cached (serve it with
+`Cache-Control: no-cache`), and contract changes should stay backward-compatible while old and new
+releases overlap during rolling deploys.
 
-Tools such as Module Federation or Native Federation load remote parts at runtime and share libraries
-such as Angular between them. They help with loading; the decisions above still have to be made by the
-teams.
+Tools such as Module Federation or **Native Federation** load remote parts at runtime and share
+libraries such as Angular between them. Because Angular 22 deprecated its Webpack builders in favor of
+the esbuild-based `application` builder, Native Federation (built on standard ES modules and import
+maps) is the natural Angular 22 fit over classic Webpack Module Federation. They help with loading; the
+decisions above still have to be made by the teams.
 
 ## Common mistakes
 

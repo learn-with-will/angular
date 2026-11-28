@@ -23,8 +23,8 @@ messages to appear only after the customer has been in a field, not the moment t
 
 ## Try it
 
-**Step 1. Add validators as attributes.** With `FormsModule` imported, the HTML attributes
-`required`, `minlength` and `email` become Angular validators:
+**Step 1. Add validators as attributes.** With `FormsModule` imported, HTML attributes such as
+`required`, `minlength`, `maxlength`, `email` and `pattern` become Angular validators:
 
 ```html
 <!-- src/app/feedback/feedback.html -->
@@ -43,7 +43,11 @@ messages to appear only after the customer has been in a field, not the moment t
 
 **Result:** the page opens with **Send** disabled and no message. Click in the name field and leave it:
 *Name is required.* Type *M*: *At least 2 letters.* Type *Mai*: the message goes. Type *mai@* as the
-email: **Send** stays disabled until the address is complete.
+email: **Send** stays disabled until the address includes a domain (note that Angular's built-in `email`
+validator accepts domains without a TLD, such as `mai@cafe`).
+
+Alongside `[disabled]="f.invalid"` on the button, guard `if (form.invalid) return;` inside `send(form)`
+so the form cannot be submitted even if the button is re-enabled in devtools or submitted from code.
 
 ## Control state
 
@@ -59,7 +63,8 @@ email: **Send** stays disabled until the address is complete.
 | `errors` | an object with one key per failed rule, such as `{ required: true }`; `null` when valid |
 
 The form, `f`, has the same properties for all fields together: `f.invalid` is true while any field is
-invalid.
+invalid. Note that while a control is `PENDING` (waiting on an async check, lesson 13.4) or `DISABLED`,
+both `valid` and `invalid` are `false`.
 
 ```sequence
 @steps
@@ -101,8 +106,8 @@ input.ng-touched.ng-invalid {
   out. Use `touched` to react to leaving the field.
 - **`TS2339: Property 'invalid' does not exist on type 'HTMLInputElement'`.** The reference was written
   `#nameCtrl` without `="ngModel"`, so it points at the element. Write `#nameCtrl="ngModel"`.
-- **The form can be sent while fields are wrong.** The button is not bound to the form's state. Add
-  `[disabled]="f.invalid"`.
+- **The form can be sent while fields are wrong.** Bind `[disabled]="f.invalid"` on the button, and
+  check `if (form.invalid) return;` inside `send(form)`.
 
 ## Recap
 

@@ -52,8 +52,10 @@ parent **must** set.
 <p class="price">${{ drink().price }}</p>
 ```
 
-**Step 3. Pass a drink from the menu.** Inside the menu's `@for`, use the card and bind its input with
-square brackets, as in property binding:
+**Step 3. Pass a drink from the menu.** In `menu.ts`, import `DrinkCard` from
+`../drink-card/drink-card` and add `imports: [DrinkCard]` to `@Component` (otherwise
+`<app-drink-card>` fails to compile with `NG8001`). Then, inside the menu's `@for`, use the card and
+bind its input with square brackets, as in property binding:
 
 ```html
 <!-- src/app/menu/menu.html -->
@@ -62,8 +64,8 @@ square brackets, as in property binding:
 }
 ```
 
-**Result:** one card per drink: *Espresso $3*, *Cappuccino $4*, *Latte $4*. The same component now
-shows different data each time.
+**Result:** one card for each of the drinks on the menu (*Espresso $3*, *Cappuccino $4*, *Latte $4*,
+*Mocha $5*). The same component now shows different data each time.
 
 ## Inputs are signals
 
@@ -91,11 +93,13 @@ When the parent passes a different drink, `drink` changes, and `label` follows b
 | `input(false, { transform: booleanAttribute })` | a bare attribute means `true` | `<app-drink-card highlight />` |
 
 Without square brackets, `note="extra hot"` passes the plain text `extra hot`. With them,
-`[highlight]="$first"` passes the value of an expression. `booleanAttribute` comes from
-`@angular/core`, like `input`.
+`[highlight]="$first"` passes the value of an expression. `booleanAttribute` (and `numberAttribute`,
+which turns a string attribute like `count="3"` into a `number`) come from `@angular/core`, like
+`input`.
 
-Prefer `input.required` for data the component cannot work without: forgetting it then fails the
-build instead of showing an empty card.
+Prefer `input.required` for data the component cannot work without: forgetting it in a template fails
+the build (`NG8008`), and reading an unset required input at runtime throws `NG0950` instead of
+silently showing an empty card.
 
 ## Data flows down
 
@@ -107,9 +111,10 @@ parent's own object, and TypeScript does not stop you from changing it.
 
 > **You might think:** `this.drink().price = 5` is a handy way for the card to change a price.
 >
-> **Actually:** it changes the **parent's** object behind its back, and the signal is not told. In a
-> test of exactly this, the menu showed the new price while the card itself kept showing the old one.
-> A child that wants a change should **ask** the parent with an output (lesson 7.2).
+> **Actually:** it mutates the **parent's** object behind its back without giving the signal a new
+> reference. `computed()` signals like `label()` and other `OnPush` components holding the same object
+> never know it changed and keep showing stale data. A child that wants a change should **ask**
+> the parent with an output (lesson 7.2).
 
 ## Common mistakes
 
